@@ -45,7 +45,10 @@ await page.route('**/api/**', async route => {
   await route.fulfill({ status: data ? 200 : 404, json: data ?? { error: 'Unknown endpoint' } });
 });
 const waitReady = () => page.waitForFunction(() => !document.querySelector('#step').disabled);
-const capture = name => page.screenshot({ path: resolve(evidence, `${name}.png`), fullPage: true });
+const capture = async name => {
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.screenshot({ path: resolve(evidence, `${name}.png`), fullPage: true });
+};
 const check = message => console.log(`PASS ${message}`);
 
 try {
@@ -55,6 +58,11 @@ try {
   assert.equal(await page.locator('.station-marker').count(), 25);
   assert.equal(await page.locator('.city-block').count(), 16);
   assert.match(await page.locator('#metrics').innerText(), /Scooters remaining/);
+  assert.match(await page.locator('#metrics').innerText(), /Actual distance/);
+  assert.match(await page.locator('#metrics>div').nth(2).innerText(), /0 km/);
+  assert.deepEqual(await page.locator('#operation-facts dd').allTextContents(), ['2 min', '28 min', '12 scooters', '1 / 4', '1×', 'No events']);
+  assert.equal(await page.locator('.station-marker.deficit').count(), 5);
+  assert.equal(await page.locator('.station-marker.balanced').count(), 10);
   assert.equal(external.length, 0);
   await capture('desktop');
   assert.equal(await page.locator('.station-label').evaluateAll(labels => {
@@ -66,6 +74,13 @@ try {
   await page.locator('#step').click();
   await waitReady();
   assert.equal(state.minute, 1);
+  assert.match(await page.locator('#metrics>div').nth(2).innerText(), /0.5 km/);
+  assert.match(await page.locator('#inspector-content').innerText(), /Arrival at[\s\S]*4 min from start/);
+  assert.match(await page.locator('#inspector-content').innerText(), /Next junction at 2 min/);
+  assert.match(await page.locator('#inspector-content').innerText(), /In 3 min/);
+  await page.locator('[data-sheet="executed"]').click();
+  assert.match(await page.locator('#route-table').innerText(), /In progress/);
+  await page.locator('[data-sheet="remaining"]').click();
   const marker = page.locator('.truck-marker[data-id="van-01"]');
   const before = await marker.getAttribute('transform');
   const stock = { ...state.inventory };
@@ -96,6 +111,8 @@ try {
   await page.getByRole('button', { name: 'Apply traffic', exact: true }).click();
   await waitReady();
   assert.deepEqual(calls.at(-1).body, { kind: 'traffic', edge_ids: ['n21_n31'], factor: 1.75 });
+  assert.match(await page.locator('#operation-facts').innerText(), /1–1.75×/);
+  assert.match(await page.locator('#operation-facts').innerText(), /1.1 ms/);
   await page.getByRole('button', { name: 'Reopen', exact: true }).click();
   await waitReady();
   assert.equal(state.closed.includes('n21_n31'), false);
@@ -150,9 +167,15 @@ try {
   for (let index = 0; index < 4; index++) { await page.locator('#step').click(); await waitReady(); }
   await page.locator('[data-sheet="executed"]').click();
   assert.match(await page.locator('#route-table').innerText(), /service-1/);
+  assert.equal(await page.locator('#route-table tbody tr').count(), 3);
+  assert.match(await page.locator('#route-table').innerText(), /Actual duration/);
+  await capture('execution-ledger');
   const executedDownload = page.waitForEvent('download');
   await page.locator('#export-route').click();
-  assert.match(await readFile(await (await executedDownload).path(), 'utf8'), /executed_minute/);
+  const executedCsv = await readFile(await (await executedDownload).path(), 'utf8');
+  assert.match(executedCsv, /actual_duration_minutes,entered_distance_km/);
+  assert.match(executedCsv, /road,Completed,n11_n21,n11,n21,,,0,2,2,1,,,6/);
+  assert.match(executedCsv, /service,Completed,,,,s8,service-1,4,4,0,0,0,6,0/);
   const snapshotDownload = page.waitForEvent('download');
   await page.locator('#export-state').click();
   assert.equal(JSON.parse(await readFile(await (await snapshotDownload).path(), 'utf8')).minute, 4);
@@ -189,6 +212,7 @@ try {
   await capture('projector');
   assert.equal(await page.locator('#play').evaluate(element => element.getBoundingClientRect().bottom <= innerHeight), true, '1080p projector controls fit');
   await page.setViewportSize({ width: 1280, height: 720 });
+  await capture('projector-720');
   assert.equal(await page.locator('#play').evaluate(element => element.getBoundingClientRect().bottom <= innerHeight), true, '720p projector controls fit');
   await page.locator('#projector').click();
   for (const [width, height, name] of [[768, 1024, 'tablet'], [390, 844, 'mobile']]) {
@@ -224,6 +248,31 @@ try {
   assert.deepEqual(errors, []);
   assert.deepEqual(external, []);
   check('service failure preserves last state, pauses writes, reconnects without reset, keyboard road inspection, zero console errors');
+  state = { ...makeSnapshot(1), status: 'incomplete', closed: ['n10_n00', 'n01_n00'] };
+  await page.reload();
+  await page.locator('.station-marker.inaccessible').waitFor();
+  assert.match(await page.locator('#run-status').innerText(), /Unresolved demand/);
+  assert.match(await page.locator('#operation-facts').innerText(), /Unresolved/);
+  assert.equal(await page.locator('.station-marker.inaccessible[data-id="s0"]').count(), 1);
+  await page.locator('.station-marker[data-id="s0"] .station-ring').click();
+  assert.match(await page.locator('#inspector-content').innerText(), /Inaccessible/);
+  assert.match(await page.locator('#inspector-content').innerText(), /6 scooters needed/);
+  assert.match(await page.locator('#inspector-content').innerText(), /No open directed path/);
+  assert.equal(await page.locator('.station-marker.balanced').count(), 10);
+  assert.equal(await page.locator('#play').isDisabled(), true);
+  await capture('incomplete-inventory');
+  await page.locator('.station-marker[data-id="s1"] .station-ring').click();
+  assert.match(await page.locator('#inspector-content').innerText(), /Unresolved/);
+  await page.setViewportSize({ width: 390, height: 844 });
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  await capture('incomplete-mobile');
+  state = { ...state, metrics: { ...state.metrics, traveled_km: undefined }, vehicles: state.vehicles.map(vehicle => ({ ...vehicle, destination_eta: undefined })) };
+  await page.reload();
+  await page.locator('.station-marker.inaccessible').waitFor();
+  assert.match(await page.locator('#metrics>div').nth(2).innerText(), /Committed distance[\s\S]*1 km/);
+  assert.match(await page.locator('#inspector-content').innerText(), /Arrival at[\s\S]*— min from start/);
+  assert.doesNotMatch(await page.locator('#inspector-content').innerText(), /In 1 min · destination/);
+  check('incomplete inventory keeps real residuals, distinguishes unreachable from unresolved, and never shows a zero completion estimate');
   const offline = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   await offline.goto(url);
   await offline.locator('#notice').waitFor({ state: 'visible' });
@@ -234,15 +283,20 @@ try {
   await offline.screenshot({ path: resolve(evidence, 'no-service.png'), fullPage: true });
   await offline.close();
   check('missing service shows an honest empty state with no production fixture or fabricated metrics');
-  const coverage = (await page.coverage.stopJSCoverage()).filter(entry => entry.url.startsWith(url) && entry.source).map(entry => {
+  const sourceCoverage = new Map();
+  for (const entry of (await page.coverage.stopJSCoverage()).filter(entry => entry.url.startsWith(url) && entry.source)) {
     const covered = new Uint8Array(entry.source.length);
     const ranges = entry.functions.flatMap(fn => fn.ranges).sort((a, b) => (b.endOffset - b.startOffset) - (a.endOffset - a.startOffset));
     for (const range of ranges) covered.fill(range.count > 0 ? 1 : 0, range.startOffset, range.endOffset);
+    const file = new URL(entry.url).pathname, previous = sourceCoverage.get(file);
+    sourceCoverage.set(file, previous ? covered.map((value, index) => value || previous[index]) : covered);
+  }
+  const coverage = [...sourceCoverage].map(([file, covered]) => {
     const used = covered.reduce((sum, count) => sum + count, 0);
-    return { file: new URL(entry.url).pathname, sourceUnits: entry.source.length, coveredSourceUnits: used, percent: Math.round(used / entry.source.length * 1000) / 10 };
+    return { file, sourceUnits: covered.length, coveredSourceUnits: used, percent: Math.round(used / covered.length * 1000) / 10 };
   });
   console.log('Browser V8 source coverage', JSON.stringify(coverage));
-  await writeFile(resolve(evidence, 'browser-report.json'), JSON.stringify({ fixture: true, viewportChecks: [1440, 768, 390], errors, externalRequests: external, calls, checksPassed: 10, coverage }, null, 2));
+  await writeFile(resolve(evidence, 'browser-report.json'), JSON.stringify({ fixture: true, viewportChecks: [1440, 768, 390], errors, externalRequests: external, calls, checksPassed: 11, coverage }, null, 2));
 } finally {
   await browser.close();
   await new Promise(resolve => server.close(resolve));

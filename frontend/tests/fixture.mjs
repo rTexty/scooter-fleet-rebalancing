@@ -29,8 +29,8 @@ export function makeSnapshot(minute = 0, options = {}) {
   return {
     scenario: { ...scenario, period: options.period ?? 'morning' }, algorithm, minute, status: 'running', inventory,
     vehicles: [
-      { id: 'van-01', node: current?.from ?? 'n31', load: serviced ? 0 : 6, edge_id: current?.id ?? null, progress: current ? (minute % 2) / 2 : 0, destination: serviced ? null : 's8', eta: serviced ? null : itinerary.length * 2 },
-      ...scenario.trucks.slice(1).map(truck => ({ id: truck.id, node: truck.start_node_id, load: truck.initial_load, edge_id: null, progress: 0, destination: null, eta: null })),
+      { id: 'van-01', node: current?.from ?? 'n31', load: serviced ? 0 : 6, edge_id: current?.id ?? null, progress: current ? (minute % 2) / 2 : 0, destination: serviced ? null : 's8', eta: serviced ? null : (index + 1) * 2, destination_eta: serviced ? null : itinerary.length * 2 },
+      ...scenario.trucks.slice(1).map(truck => ({ id: truck.id, node: truck.start_node_id, load: truck.initial_load, edge_id: null, progress: 0, destination: null, eta: null, destination_eta: null })),
     ],
     routes: [
       { truck_id: 'van-01', stops: serviced ? [] : [{ station_id: 's8', pickup: 0, drop: 6, edge_ids: itinerary.slice(index + 1) }] },
@@ -38,7 +38,7 @@ export function makeSnapshot(minute = 0, options = {}) {
       { truck_id: 'van-03', stops: [{ station_id: 's1', pickup: 6, drop: 0, edge_ids: ['n30_n20', 'n20_n10'] }, { station_id: 's0', pickup: 0, drop: 6, edge_ids: ['n10_n00'] }] },
       { truck_id: 'van-04', stops: [{ station_id: 's20', pickup: 0, drop: 2, edge_ids: ['n03_n04'] }] },
     ], trace, closed, traffic,
-    metrics: { distance_km: Math.min(minute / 2, itinerary.length), makespan_minutes: minute, remaining: scenario.stations.reduce((sum, station) => sum + Math.max(0, station.target - inventory[station.id]), 0), balanced: scenario.stations.filter(station => inventory[station.id] === station.target).length, utilization: (serviced ? 6 : 12) / 40, deadline_ok: true, planned_distance_km: detour ? 14 : 12, planned_makespan_minutes: detour ? 32 : 28 },
+    metrics: { distance_km: trace.filter(item => item.type === 'enter').length, traveled_km: Math.min(minute / 2, itinerary.length), makespan_minutes: Math.min(index + 1, itinerary.length) * 2, remaining: scenario.stations.reduce((sum, station) => sum + Math.max(0, station.target - inventory[station.id]), 0), balanced: scenario.stations.filter(station => inventory[station.id] === station.target).length, utilization: (serviced ? 6 : 12) / 40, deadline_ok: true, planned_distance_km: detour ? 14 : 12, planned_makespan_minutes: detour ? 32 : 28 },
     inspector: { algorithm, latency_ms: 8.4, unassigned: 0, expanded: ['n11', 'n21', 'n22', 'n32', 'n31'], history: [18.5, 16, 16, 14.4, 12].map((distance_km, iteration) => ({ iteration, distance_km, makespan_minutes: 30 - iteration, accepted: iteration !== 2 })) },
     incidents: options.incidents ?? [],
   };

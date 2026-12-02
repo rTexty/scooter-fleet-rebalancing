@@ -1,7 +1,7 @@
 import { request, validateSnapshot, validateBenchmark } from './api.js';
 import { NetworkMap } from './map.js';
 import { roadIds, incidentRoad } from './geometry.js';
-import { escapeHTML as esc, icon, ALGORITHMS, csv, download, remainingRows } from './format.js';
+import { escapeHTML as esc, icon, ALGORITHMS, csv, download, remainingRows, executionRows } from './format.js';
 import * as view from './views.js';
 
 const $ = selector => document.querySelector(selector);
@@ -259,7 +259,7 @@ $('#export-state').addEventListener('click', () => { if (snapshot) download(`swi
 $('#export-benchmark').addEventListener('click', () => { if (benchmarkResults) download('switchyard-benchmark.json', JSON.stringify(benchmarkResults, null, 2)); });
 $('#export-route').addEventListener('click', () => {
   if (!snapshot || !sheetVehicle) return;
-  const rows = sheetMode === 'remaining' ? [['stop', 'station', 'pickup', 'drop', 'projected_load', 'remaining_distance_km', 'edge_ids'], ...remainingRows(snapshot, sheetVehicle).map(row => [row.stop, row.station, row.pickup, row.drop, row.load, row.distance, row.edge_ids.join(' | ')])] : [['service_id', 'station', 'pickup', 'drop', 'executed_minute'], ...snapshot.trace.filter(row => row.type === 'service' && row.truck_id === sheetVehicle).map(row => [row.id, row.station_id, row.pickup, row.drop, row.minute])];
+  const rows = sheetMode === 'remaining' ? [['stop', 'station', 'pickup', 'drop', 'projected_load', 'remaining_distance_km', 'edge_ids'], ...remainingRows(snapshot, sheetVehicle).map(row => [row.stop, row.station, row.pickup, row.drop, row.load, row.distance, row.edge_ids.join(' | ')])] : [['action', 'state', 'edge_id', 'from', 'to', 'station', 'service_id', 'start_minute', 'end_minute', 'actual_duration_minutes', 'entered_distance_km', 'pickup', 'drop', 'load_after'], ...executionRows(snapshot, sheetVehicle).map(row => [row.kind, row.state, row.edge_id, row.from, row.to, row.station, row.service_id, row.start, row.end, row.duration, row.distance, row.pickup, row.drop, row.load])];
   download(`switchyard-${sheetVehicle}-${sheetMode}.csv`, csv(rows), 'text/csv;charset=utf-8');
 });
 

@@ -1,5 +1,5 @@
 import { createGeometry, vehiclePosition, movementFrames, positionAt, pathFor } from './geometry.js';
-import { escapeHTML as esc, colorFor, number, signed, stationName } from './format.js';
+import { escapeHTML as esc, colorFor, number, signed, stationName, inventoryStates } from './format.js';
 
 const shortName = value => String(value).length > 15 ? `${String(value).slice(0, 14)}…` : value;
 
@@ -114,13 +114,14 @@ export class NetworkMap {
   }
 
   stations(snapshot, selection) {
+    const inventory = inventoryStates(snapshot);
+    for (const kind of ['inaccessible', 'unresolved']) document.querySelector(`#${kind}-legend`).hidden = ![...inventory.values()].some(value => value.kind === kind);
     return snapshot.scenario.stations.map(station => {
       const p = this.geometry.nodes.get(station.node_id);
       if (!p) return '';
-      const actual = snapshot.inventory[station.id], delta = actual - station.target;
-      const fill = !Number.isFinite(delta) ? '#e2e5e9' : delta > 0 ? '#deebfb' : delta < 0 ? '#f6e5c7' : '#d8e9df';
-      const ink = delta > 0 ? '#3766a5' : delta < 0 ? '#976018' : '#287454';
-      return `<g class="station-marker ${selection?.type === 'station' && selection.id === station.id ? 'selected' : ''}" transform="translate(${p.x},${p.y})" data-kind="station" data-id="${esc(station.id)}" role="button" tabindex="0" aria-label="Station ${esc(stationName(snapshot, station.id))}, ${number(actual)} scooters, target ${number(station.target)}"><title>${esc(stationName(snapshot, station.id))} (${esc(station.id)}) · stock ${number(actual)} / target ${number(station.target)}</title><circle class="station-ring" r="13" fill="${fill}"/><text class="station-symbol" y="5" fill="${ink}">${Number.isFinite(delta) ? delta > 0 ? '+' : delta < 0 ? '−' : '·' : '?'}</text><text class="station-label" y="30">${esc(shortName(stationName(snapshot, station.id)))} · ${signed(delta)}</text></g>`;
+      const actual = snapshot.inventory[station.id], { delta, kind, label } = inventory.get(station.id);
+      const [fill, ink, symbol] = { surplus: ['#deebfb', '#3766a5', '+'], deficit: ['#f5d69c', '#79500c', '−'], balanced: ['#d8e9df', '#287454', '·'], inaccessible: ['#a93636', '#fff', '×'], unresolved: ['#fbe1dc', '#a93636', '!'] }[kind];
+      return `<g class="station-marker ${kind} ${selection?.type === 'station' && selection.id === station.id ? 'selected' : ''}" transform="translate(${p.x},${p.y})" data-kind="station" data-id="${esc(station.id)}" role="button" tabindex="0" aria-label="Station ${esc(stationName(snapshot, station.id))}, ${label}, ${number(actual)} scooters, target ${number(station.target)}"><title>${esc(stationName(snapshot, station.id))} (${esc(station.id)}) · ${label} · stock ${number(actual)} / target ${number(station.target)}</title><circle class="station-ring" r="13" fill="${fill}"/><text class="station-symbol" y="5" fill="${ink}">${symbol}</text><text class="station-label" y="30">${esc(shortName(stationName(snapshot, station.id)))} · ${signed(delta)}</text></g>`;
     }).join('');
   }
 

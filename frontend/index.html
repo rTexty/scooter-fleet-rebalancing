@@ -36,10 +36,11 @@
       <dl id="metrics" class="metrics" aria-label="Current simulation metrics">
         <div><dt>Stations balanced</dt><dd>— <small>/ —</small></dd><span>Actual inventory</span></div>
         <div><dt>Scooters remaining</dt><dd>—</dd><span>Unmet demand</span></div>
-        <div><dt>Distance traveled</dt><dd>— <small>km</small></dd><span>Executed roads</span></div>
+        <div><dt>Actual distance</dt><dd>— <small>km</small></dd><span>Entered roads</span></div>
         <div><dt>Fleet utilization</dt><dd>— <small>%</small></dd><span>Current load / capacity</span></div>
         <div><dt>Solver time</dt><dd>— <small>ms</small></dd><span>Latest plan</span></div>
       </dl>
+      <dl id="operation-facts" class="operation-facts" aria-label="Fleet timing and road conditions" hidden></dl>
 
       <div id="workspace" class="workspace" tabindex="-1">
         <aside class="roster" aria-label="Fleet and stations">
@@ -60,7 +61,7 @@
             <div class="map-tools"><button id="zoom-in" class="icon-button" aria-label="Zoom in"><span data-icon="plus"></span></button><button id="zoom-out" class="icon-button" aria-label="Zoom out"><span data-icon="minus"></span></button><button id="fit-map" class="icon-button" aria-label="Fit network"><span data-icon="fit"></span></button></div>
             <div id="scale" class="map-scale" hidden></div>
           </div>
-          <div class="map-legend" aria-label="Map legend"><span><i class="legend-symbol surplus">+</i>Surplus</span><span><i class="legend-symbol deficit">−</i>Shortage</span><span><i class="legend-symbol balanced"></i>Balanced</span><span><i class="legend-road"></i>Closed road</span></div>
+          <div class="map-legend" aria-label="Map legend"><span><i class="legend-symbol surplus">+</i>Surplus</span><span><i class="legend-symbol deficit">−</i>Shortage</span><span><i class="legend-symbol balanced"></i>Balanced</span><span id="inaccessible-legend" hidden><i class="legend-symbol inaccessible">×</i>Inaccessible</span><span id="unresolved-legend" hidden><i class="legend-symbol unresolved">!</i>Unresolved</span><span><i class="legend-road"></i>Closed road</span></div>
           <div class="playback">
             <button id="play" class="button primary" disabled><span data-icon="play"></span><span id="play-label">Play</span></button>
             <button id="step" class="button" disabled aria-label="Step forward one minute" title="Advance one simulation minute"><span data-icon="step"></span><span>Step <small>1 min</small></span></button>

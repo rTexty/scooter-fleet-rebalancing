@@ -36,6 +36,63 @@ export function remainingRows(snapshot, truckId) {
   });
 }
 
+export function executionRows(snapshot, truckId) {
+  const edges = new Map(snapshot.scenario.edges.map(edge => [edge.id, edge]));
+  const initialLoad = snapshot.scenario.trucks.find(truck => truck.id === truckId)?.initial_load;
+  return snapshot.trace.filter(item => item.truck_id === truckId).reduce((ledger, item) => {
+    if (item.type === 'service') {
+      const load = Number.isFinite(ledger.load) ? ledger.load + item.pickup - item.drop : undefined;
+      const row = { kind: 'service', state: 'Completed', service_id: item.id, station: item.station_id, start: item.minute, end: item.minute, duration: 0, distance: 0, pickup: item.pickup, drop: item.drop, load };
+      return { ...ledger, load, rows: [...ledger.rows, row] };
+    }
+    if (!['enter', 'exit'].includes(item.type)) return ledger;
+    const edge = edges.get(item.edge_id);
+    if (item.type === 'exit' && ledger.pending !== null && ledger.rows[ledger.pending].edge_id === item.edge_id) {
+      const index = ledger.pending, row = ledger.rows[index];
+      const completed = { ...row, state: 'Completed', end: item.minute, duration: item.minute >= row.start ? item.minute - row.start : undefined };
+      return { ...ledger, pending: null, rows: ledger.rows.map((value, i) => i === index ? completed : value) };
+    }
+    const entering = item.type === 'enter';
+    const row = { kind: 'road', state: entering ? 'In progress' : 'Entry unavailable', edge_id: item.edge_id, from: edge?.from, to: edge?.to, start: entering ? item.minute : undefined, end: entering ? undefined : item.minute, distance: edge?.distance_km, load: ledger.load };
+    return { ...ledger, pending: entering ? ledger.rows.length : ledger.pending, rows: [...ledger.rows, row] };
+  }, { rows: [], pending: null, load: initialLoad }).rows;
+}
+
+export function operationSummary(snapshot) {
+  const factors = snapshot.scenario.edges.map(edge => snapshot.traffic?.[edge.id] ?? 1);
+  return {
+    onboard: snapshot.vehicles.reduce((sum, vehicle) => sum + vehicle.load, 0),
+    active: snapshot.vehicles.filter(vehicle => vehicle.edge_id).length,
+    remainingMinutes: snapshot.status !== 'incomplete' && Number.isFinite(snapshot.metrics.planned_makespan_minutes) ? Math.max(0, snapshot.metrics.planned_makespan_minutes - snapshot.minute) : undefined,
+    trafficMin: factors.length ? Math.min(...factors) : undefined,
+    trafficMax: factors.length ? Math.max(...factors) : undefined,
+    trafficChanged: factors.filter(factor => factor !== 1).length,
+    eventLatency: snapshot.incidents?.at(-1)?.latency_ms,
+  };
+}
+
+export function inventoryStates(snapshot) {
+  const reachable = new Set();
+  if (snapshot.status === 'incomplete') {
+    const closed = new Set(snapshot.closed), edges = new Map(snapshot.scenario.edges.map(edge => [edge.id, edge]));
+    const outgoing = new Map();
+    for (const edge of snapshot.scenario.edges) if (!closed.has(edge.id)) outgoing.set(edge.from, [...(outgoing.get(edge.from) ?? []), edge.to]);
+    const queue = snapshot.vehicles.map(vehicle => edges.get(vehicle.edge_id)?.to ?? vehicle.node);
+    for (let index = 0; index < queue.length; index += 1) {
+      const node = queue[index];
+      if (reachable.has(node)) continue;
+      reachable.add(node);
+      queue.push(...(outgoing.get(node) ?? []));
+    }
+  }
+  return new Map(snapshot.scenario.stations.map(station => {
+    const delta = snapshot.inventory[station.id] - station.target;
+    const kind = delta === 0 ? 'balanced' : snapshot.status === 'incomplete' ? reachable.has(station.node_id) ? 'unresolved' : 'inaccessible' : delta < 0 ? 'deficit' : 'surplus';
+    const label = { balanced: 'Balanced', deficit: 'Shortage', surplus: 'Surplus', unresolved: 'Unresolved', inaccessible: 'Inaccessible' }[kind];
+    return [station.id, { delta, kind, label }];
+  }));
+}
+
 export function benchmarkRows(results) {
   return results.map(result => ({
     scenario: result.scenario_id, algorithm: result.algorithm, seed: result.seed,

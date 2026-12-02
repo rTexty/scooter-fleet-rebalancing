@@ -12,7 +12,15 @@ Scenario, strategy and time-slot changes reset the simulation. A directed-road e
 
 The map uses supplied kilometer coordinates and graph edges. Blocks are bounded graph faces; no geographic tiles or invented roads are used. Coordinate-free inputs are explicitly rendered as topology. Vehicle animation follows chronological trace junctions; missing trace evidence results in a discrete state update rather than an invented trajectory.
 
-Station names are displayed when present, with IDs retained for identity. Benchmarks group by scenario/seed, keep incomplete/invalid/late outcomes, and export the original JSON. Remaining-route CSV contains projected load and remaining edge IDs; executed-route CSV contains actual service records. Snapshot JSON contains the complete service state.
+Station names are displayed when present, with IDs retained for identity. Benchmarks group by scenario/seed, keep incomplete/invalid/late outcomes, and export the original JSON. Remaining-route CSV contains projected load and remaining edge IDs; executed-route CSV contains the ordered traversal and service ledger. Snapshot JSON contains the complete service state.
+
+## Operational accounting
+
+- Actual distance uses `metrics.traveled_km`, the service's exact odometer including in-flight progress. Older responses without this field use `distance_km` under an explicit **Committed distance** label. Makespan remains labeled **Committed makespan** because entered roads already contribute their exit time. Projected distance and finish are labeled separately.
+- Estimated remaining minutes equal `max(0, planned_makespan_minutes - minute)`; incomplete runs show **Unresolved**, never a misleading zero completion estimate. Vehicle service arrival uses absolute `destination_eta`, with a separate countdown to the destination. `eta` is used only for the occupied edge's next junction; a missing destination ETA stays unavailable.
+- Fleet onboard sums actual vehicle loads. Active vans count vehicles currently on an edge; assigned but stationary vans remain **Ready** in the dispatch list. Current traffic shows the range of actual directed-road multipliers. Latest event latency comes from the last returned incident, not solver timing or a frontend timer.
+- The executed sheet and CSV pair enter/exit records for the selected vehicle, preserve repeated edges and instantaneous service order, and calculate duration from recorded timestamps. A traversal without an exit stays **In progress** with no invented completion time. Road length comes from its scenario edge; current traffic never rewrites historical duration. Loads start from the scenario's initial load and change only at recorded service.
+- Station symbols distinguish shortage, surplus and exact balance. In incomplete runs, residual stations are **Inaccessible** only when no open directed path reaches them from any fleet anchor; an entered edge's head is its committed anchor. Other residuals are **Unresolved**. This is a reachability check, not a second solver or a claim that capacity and inventory permit completion.
 
 ## Files
 
@@ -21,7 +29,7 @@ Station names are displayed when present, with IDs retained for identity. Benchm
 - `geometry.js`: supplied-coordinate layout, bounded road faces, trace animation and incident eligibility.
 - `map.js`: interactive SVG, stable marker sizes, pan/zoom and motion.
 - `views.js`: metrics, roster, inspector, route sheet and benchmark presentation.
-- `format.js`: shared formatting, escaping, CSV and icons.
+- `format.js`: shared formatting, escaping, CSV, trace ledger, operational summaries, inventory classification and icons.
 - `index.html`, `styles.css`, `favicon.svg`: no-build shell and responsive visual system.
 
 ## Checks

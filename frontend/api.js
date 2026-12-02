@@ -64,6 +64,7 @@ function validateDetails(value) {
   if (scenario.stations.some(station => !object(station) || typeof station.id !== 'string' || !nodes.has(station.node_id) || !quantity(station.available) || !quantity(station.target) || !quantity(value.inventory[station.id]) || (station.name !== undefined && typeof station.name !== 'string'))) fail();
   if (scenario.trucks.some(truck => !object(truck) || typeof truck.id !== 'string' || !quantity(truck.capacity) || truck.capacity === 0)) fail();
   if (value.vehicles.some(vehicle => !object(vehicle) || typeof vehicle.id !== 'string' || !nodes.has(vehicle.node) || !quantity(vehicle.load) || !quantity(vehicle.progress) || vehicle.progress > 1 || (vehicle.edge_id !== null && !edges.has(vehicle.edge_id)))) fail();
+  if (value.vehicles.some(vehicle => ['eta', 'destination_eta'].some(key => vehicle[key] != null && !quantity(vehicle[key]))) || (value.metrics.traveled_km !== undefined && !quantity(value.metrics.traveled_km))) fail();
   if (!routesValid(value.routes) || !strings(value.closed) || !object(value.metrics) || !object(value.inventory)) fail();
   if (value.traffic !== undefined && (!object(value.traffic) || Object.entries(value.traffic).some(([id, factor]) => !edges.has(id) || !Number.isFinite(factor) || factor <= 0))) fail();
   if (value.trace.some(item => !object(item) || !quantity(item.minute) || !['enter', 'exit', 'service', 'road'].includes(item.type) ||

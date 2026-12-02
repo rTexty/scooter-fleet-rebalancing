@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createGeometry, vehiclePosition, movementFrames, positionAt, roadIds, incidentRoad } from '../geometry.js';
-import { escapeHTML, csv, remainingRows, benchmarkRows } from '../format.js';
+import { escapeHTML, csv, remainingRows, benchmarkRows, executionRows, operationSummary, inventoryStates } from '../format.js';
 import { request, validateSnapshot, validateBenchmark } from '../api.js';
 import { scenario as cityFixture, makeSnapshot, makeResults } from './fixture.mjs';
 
@@ -85,6 +85,65 @@ test('remaining sheet starts from the actual onboard load', () => {
   assert.deepEqual(remainingRows(snapshot, 'van')[0], { stop: 1, station: 'S', pickup: 0, drop: 6, load: 0, distance: 1, edge_ids: ['BC'] });
 });
 
+test('execution ledger pairs repeated traversals and keeps service in causal order', () => {
+  const snapshot = { ...makeSnapshot(4), traffic: { n11_n21: 9 }, trace: [
+    { type: 'enter', truck_id: 'van-01', edge_id: 'n11_n21', minute: 0 },
+    { type: 'exit', truck_id: 'van-01', edge_id: 'n11_n21', minute: 2.5 },
+    { type: 'service', truck_id: 'van-01', station_id: 's7', pickup: 0, drop: 2, minute: 2.5, id: 'served-1' },
+    { type: 'enter', truck_id: 'van-02', edge_id: 'n11_n21', minute: 2.5 },
+    { type: 'enter', truck_id: 'van-01', edge_id: 'n21_n11', minute: 2.5 },
+    { type: 'exit', truck_id: 'van-01', edge_id: 'n21_n11', minute: 3.5 },
+    { type: 'enter', truck_id: 'van-01', edge_id: 'n11_n21', minute: 3.5 },
+  ] };
+  const rows = executionRows(snapshot, 'van-01');
+  assert.deepEqual(rows.map(row => [row.kind, row.start, row.end, row.duration, row.distance, row.load]), [
+    ['road', 0, 2.5, 2.5, 1, 6], ['service', 2.5, 2.5, 0, 0, 4],
+    ['road', 2.5, 3.5, 1, 1, 4], ['road', 3.5, undefined, undefined, 1, 4],
+  ]);
+  assert.equal(rows[1].service_id, 'served-1');
+  assert.equal(rows[3].state, 'In progress');
+  assert.equal(snapshot.trace.length, 7);
+});
+
+test('execution ledger never fabricates missing entry time or initial load', () => {
+  const rows = executionRows({ ...state(3, {}, [{ type: 'exit', truck_id: 'van', edge_id: 'AB', minute: 3 }]) }, 'van');
+  assert.equal(rows[0].start, undefined);
+  assert.equal(rows[0].duration, undefined);
+  assert.equal(rows[0].load, undefined);
+  assert.equal(rows[0].state, 'Entry unavailable');
+});
+
+test('operation summary distinguishes live fleet, absolute projection and traffic', () => {
+  const snapshot = { ...makeSnapshot(1), traffic: { n11_n21: 1.75 }, incidents: [{ latency_ms: 0 }] };
+  assert.deepEqual(operationSummary(snapshot), { onboard: 12, active: 1, remainingMinutes: 27, trafficMin: 1, trafficMax: 1.75, trafficChanged: 1, eventLatency: 0 });
+  assert.equal(operationSummary({ ...snapshot, status: 'incomplete' }).remainingMinutes, undefined);
+  assert.equal(operationSummary({ ...snapshot, minute: 40 }).remainingMinutes, 0);
+  assert.equal(operationSummary({ ...snapshot, metrics: {} }).remainingMinutes, undefined);
+  assert.equal(operationSummary(makeSnapshot()).eventLatency, undefined);
+});
+
+test('inventory differentiates real shortage, balance, inaccessible and unresolved stock', () => {
+  const snapshot = makeSnapshot();
+  const normal = inventoryStates(snapshot);
+  assert.equal(normal.get('s0').kind, 'deficit');
+  assert.equal(normal.get('s0').delta, -6);
+  assert.equal(normal.get('s1').kind, 'surplus');
+  assert.equal(normal.get('s2').kind, 'balanced');
+  const incomplete = inventoryStates({ ...snapshot, status: 'incomplete', closed: ['n10_n00', 'n01_n00'] });
+  assert.equal(incomplete.get('s0').kind, 'inaccessible');
+  assert.equal(incomplete.get('s1').kind, 'unresolved');
+  assert.equal(incomplete.get('s2').kind, 'balanced');
+});
+
+test('inaccessible classification anchors an entered closed edge at its next junction', () => {
+  const snapshot = { ...makeSnapshot(), status: 'incomplete', closed: cityFixture.edges.map(edge => edge.id) };
+  const values = inventoryStates(snapshot);
+  assert.equal(values.get('s6').kind, 'inaccessible');
+  assert.equal(values.get('s7').kind, 'balanced');
+  const entered = { ...snapshot, inventory: { ...snapshot.inventory, s7: 0 } };
+  assert.equal(inventoryStates(entered).get('s7').kind, 'unresolved');
+});
+
 test('HTML and CSV exports keep hostile content inert', () => {
   assert.equal(escapeHTML('<img src=x onerror="x">'), '&lt;img src=x onerror=&quot;x&quot;&gt;');
   assert.equal(csv([['name', 'load'], ['=SUM(A1)', -6], ['a,"b"', 0]]), 'name,load\r\n\'=SUM(A1),-6\r\n"a,""b""",0');
@@ -109,6 +168,8 @@ test('API validates nested routes, geometry and actual inventory before acceptin
   assert.throws(() => validateSnapshot({ ...snapshot, routes: [{ truck_id: 'van-01', stops: [{ edge_ids: null }] }] }), /snapshot/);
   assert.throws(() => validateSnapshot({ ...snapshot, inventory: {} }), /snapshot/);
   assert.throws(() => validateSnapshot({ ...snapshot, vehicles: [{ ...snapshot.vehicles[0], progress: 2 }] }), /snapshot/);
+  assert.throws(() => validateSnapshot({ ...snapshot, vehicles: [{ ...snapshot.vehicles[0], destination_eta: '4' }] }), /snapshot/);
+  assert.throws(() => validateSnapshot({ ...snapshot, metrics: { ...snapshot.metrics, traveled_km: -1 } }), /snapshot/);
   assert.throws(() => validateSnapshot({ ...snapshot, inspector: { history: {} } }), /snapshot/);
   assert.throws(() => validateSnapshot({ ...snapshot, incidents: [{ minute: 1, edge_ids: [] , new_routes: {} }] }), /snapshot/);
 });
