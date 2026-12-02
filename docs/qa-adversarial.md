@@ -9,6 +9,7 @@ The six-scooter junction delivery passed on local main. At minute 1, van `v0` wa
 | Initial main `0866249` | Python discovery before simulation integration | 96 passed. The junction test module could not import `backend.simulation`. Early simulation observations used the local peer implementation. |
 | Main `4a2de81`, including the requested `e1d34ff` fixes | Graph, solver, simulator, validator, server and frontend | All 132 existing Python tests passed. All 13 new regressions also passed against these production modules. |
 | Main `c2105a2`, with the runner committed | Full test suites, normal `./start.sh`, loopback HTTP, actual Chromium and the original v2 evaluator | All 148 existing Python tests and 16 frontend unit tests passed. The isolated checkout passed 161 Python tests including the 13 additions, with 84% statement coverage across `backend` and `benchmarks`. Health, the 14-scenario catalog, reset, step, event, benchmark and state passed. |
+| Main `53ade13` | Final replay of the focused suite after the service and planner refactor | All 13 adversarial tests passed directly against this checkout. |
 
 The desktop browser applied the closure with the map control, reached the detour result, exported benchmark JSON and checked that a benchmark left the live trace intact. Mobile at 390 × 844 had no horizontal overflow. A second browser run used the same server and a junction fixture with a two-minute deadline. At minute 3 the clock had exceeded the deadline, six scooters were still on BC, and Step and Play remained enabled. At minute 6 the van was empty, the status was `late`, and both controls stopped. The application ran locally with Python 3.15.2 and Node 26.3.0. [Browser acceptance script](../tests/defense-browser.cjs)
 
@@ -24,7 +25,7 @@ For either weight, the router scales straight-line distance by the smallest curr
 
 | Input or intervention | Independent observation |
 |---|---|
-| Reprice the occupied AB to 0.25 after the minute-1 closure | AB still exits at 2. Load, progress, ETA, inventory and the published prefix survive the update. Exactly one pickup and one drop occur. |
+| Reprice the occupied AB to 0.25 after the minute-1 closure | AB still exits at 2. At minute 1, the committed totals are 1 km and 2 minutes, and the van has physically traveled 0.5 km. Load, progress, ETA, inventory and the published prefix survive the update. Exactly one pickup and one drop occur. |
 | Set BD to 8 minutes, BC/CD to 5 each and the deadline to 7. Reduce BC/CD to 0.25 while AB is occupied. | The original plan projected minute 10. A hand-written legal witness reaches D at 4.5. The repaired simulation takes the same route and delivers at 4.5. |
 | Close both incoming roads BD/CD at 1 | At B, replay returns legal, incomplete, six missing and six aboard. It measures 1 km and 2 minutes. Reopening CD lets that van deliver once at minute 6. With every road removed initially, the empty trace is legal and leaves six missing. |
 | Close BD exactly when AB arrives at 2 | The scheduled road change precedes the next entry. A single run and fractional steps produce the same trace. A manual command following an already published entry preserves its committed prefix and replays legally. |

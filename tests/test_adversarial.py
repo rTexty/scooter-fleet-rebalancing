@@ -130,6 +130,8 @@ class ExecutionTests(unittest.TestCase):
                              ("AB", 0.5, 2, 6))
             self.assertEqual(state["inventory"], {"home": 44, "campus": 30, "yard": 70})
             self.assertEqual(state["metrics"]["balanced"], 2)
+            self.assertEqual((state["metrics"]["distance_km"], state["metrics"]["makespan_minutes"],
+                              state["metrics"]["traveled_km"]), (1, 2, 0.5))
             self.assertEqual(state["trace"][:len(before["trace"])], before["trace"])
         final = sim.run()
         self.assertEqual(final["metrics"]["balanced"], 3)
@@ -140,6 +142,7 @@ class ExecutionTests(unittest.TestCase):
         replay = self.replay(final)
         self.assertTrue(replay["complete"] and replay["deadline_ok"])
         self.assertAlmostEqual(replay["distance_km"], 3.6)
+        self.assertAlmostEqual(final["metrics"]["traveled_km"], replay["distance_km"])
         self.assertEqual(replay["makespan_minutes"], 6)
 
     def test_traffic_reduction_on_unused_detour_recovers_a_deadline(self):
