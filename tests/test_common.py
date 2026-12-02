@@ -418,18 +418,13 @@ class SuppliedExternalEvaluatorTests(unittest.TestCase):
 
     def test_unavailable_cli_preserves_requested_selection_without_fake_rows(self):
         with tempfile.TemporaryDirectory() as folder:
+            isolated = Path(folder) / "scripts" / "common_benchmark.py"
+            isolated.parent.mkdir()
+            isolated.write_bytes((REPO_ROOT / "scripts" / isolated.name).read_bytes())
             completed = subprocess.run(
-                [
-                    sys.executable,
-                    "scripts/common_benchmark.py",
-                    "--cases",
-                    "easy_daytime_s11",
-                    "--strategies",
-                    "greedy",
-                    "--out",
-                    folder,
-                ],
-                cwd=REPO_ROOT,
+                [sys.executable, "-I", str(isolated), "--cases", "easy_daytime_s11",
+                 "--strategies", "greedy", "--out", folder],
+                cwd=folder,
                 text=True,
                 capture_output=True,
                 check=False,
