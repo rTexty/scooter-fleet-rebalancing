@@ -164,6 +164,11 @@ def _read_case(case: Any, errors: list[str]) -> dict[str, Any]:
         if type(initial_load) is not int or initial_load != 0:
             errors.append(f"case: truck '{truck_id}' initial_load must be integer 0")
 
+    if all(_is_nonnegative_int(s.get(field)) for s in stations.values()
+           for field in ("available", "target")):
+        if sum(s["available"] - s["target"] for s in stations.values()) != 0:
+            errors.append("case: total available scooters must equal total target scooters")
+
     raw_events = case.get("events")
     scheduled: list[dict[str, Any]] = []
     if not isinstance(raw_events, list):
@@ -252,6 +257,8 @@ def _scan_same_minute_event_order(trace: list[Any], errors: list[str]) -> None:
         if not isinstance(record, dict) or not _valid_minute(record.get("minute")):
             continue
         record_type = record.get("type")
+        if record_type == "road" and record.get("source") == "manual":
+            continue  # The operator command follows the preceding committed clock advance.
         if isinstance(record_type, str) and record_type in {"road", "enter"}:
             by_minute[float(record["minute"])].append((index, record_type))
     for minute, records in by_minute.items():
@@ -546,7 +553,20 @@ def validate(case: dict[str, Any], trace: list[dict[str, Any]]) -> dict[str, Any
                 f"entered at minute {_minute_text(flight['entered_at'])}"
             )
 
+    remaining = 0
+    for station_id, station in stations.items():
+        target = station.get("target")
+        if type(target) is int:
+            remaining += max(0, target - inventory.get(station_id, 0))
+
+    loads = {truck_id: int(state["load"]) for truck_id, state in states.items()}
+    all_stopped = all(state["in_flight"] is None for state in states.values())
+    complete = (all(inventory[sid] == s.get("target") for sid, s in stations.items())
+                and all(load == 0 for load in loads.values()) and all_stopped)
+
     for event in context["scheduled"]:
+        if complete and event["minute"] > (last_minute or 0) + TIME_EPS:
+            continue  # The simulator finished before the future incident.
         for edge_id in event["edge_ids"]:
             matches = [
                 closure
@@ -569,15 +589,6 @@ def validate(case: dict[str, Any], trace: list[dict[str, Any]]) -> dict[str, Any
                     f"{_minute_text(event['minute'])}"
                 )
 
-    remaining = 0
-    for station_id, station in stations.items():
-        target = station.get("target")
-        if type(target) is int:
-            remaining += max(0, target - inventory.get(station_id, 0))
-
-    loads = {truck_id: int(state["load"]) for truck_id, state in states.items()}
-    all_stopped = all(state["in_flight"] is None for state in states.values())
-    complete = remaining == 0 and all(load == 0 for load in loads.values()) and all_stopped
     deadline_ok = makespan <= float(context["deadline"]) + TIME_EPS
 
     return {

@@ -197,5 +197,6 @@
       "capacity": 10
     }
   ],
-  "events": []
+  "events": [],
+  "distance_model": "weighted_graph"
 }
