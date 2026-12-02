@@ -1,0 +1,7 @@
+{
+  "team_name": "",
+  "gitlab_url": "",
+  "members": [],
+  "member_format": {"name": "", "contribution": ""},
+  "note": "Create presentation/team.json with verified information only. IU emails belong in the separate private registration PDF and should not be committed to a public source repository."
+}
