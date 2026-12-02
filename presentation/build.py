@@ -58,7 +58,7 @@ def deck(team, evidence, replay):
           'The map runs offline. Fleet travel times are fixed at entry to each road.')
     if (HERE/'backup/operations.png').exists():
         slide('The dispatcher can close a road mid-trip','Vehicles follow the directed roads returned by the solver.',
-              '<img class="screen" src="backup/operations.png" alt="Actual integrated operations interface">','Capture from the local integrated release.')
+              '<img class="screen" src="backup/network.png" alt="Actual computed routes and van positions on the offline road network">','Capture from the local integrated release.')
     slide('A closure changes the route from the junction','At minute one, v0 has already collected six scooters and entered road AB.',
           table(['Observed result','Open road','BD closed during travel'],[
               ['Remaining path from B','B to D','B to C to D'],
@@ -132,7 +132,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
 th{background:#e3ebe2;font-size:19px;color:#3b584e}td:first-child{font-weight:bold}.note,.formula{margin-top:30px;font-size:26px;max-width:1070px}.formula{font-size:26px;color:#217160}
 footer{position:absolute;bottom:25px;left:65px;right:65px;font-size:15px;align-items:end}footer b{padding-left:16px}.cover{background:#143f37;color:#fff;display:flex;align-items:center}
 .covertext{position:relative;width:49%}.covertext h1{font-size:88px;margin:54px 0 5px}.covertext h2{color:#d7e7d5;font-size:37px}.covertext p{color:#c6ddd1}
-.covermap{position:absolute;inset:0 0 0 51%;background:#c9d6c6 url(backup/operations.png) center center / auto 100% no-repeat}.screen{height:430px;max-width:100%;object-fit:contain;display:block;margin:auto}
+.covermap{position:absolute;inset:0 0 0 51%;background:#c9d6c6 url(backup/network.png) center center / auto 100% no-repeat}.screen{height:430px;max-width:100%;object-fit:contain;display:block;margin:auto}
 .pending{color:#973c26;padding:18px 0}a{color:#126652}
 """
 

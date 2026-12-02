@@ -30,6 +30,7 @@ async function run() {
     await page.goto(origin);
     await page.waitForFunction(() => document.querySelectorAll('#map-vehicles [data-kind=vehicle]').length >= 2);
     await page.screenshot({path: path.join(out, 'operations.png')});
+    await page.locator('.map-panel').screenshot({path: path.join(out, 'network.png')});
     await act('/api/reset', () => page.selectOption('#scenario','junction'));
     let state = await act('/api/step', () => page.click('#step'));
     assert.equal(state.minute,1);
