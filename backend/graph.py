@@ -1,10 +1,7 @@
 """Scenario validation and deterministic routing for Switchyard.
 
-The router intentionally uses a zero heuristic, so the search is uniform-cost
-search (Dijkstra's algorithm). Zero is admissible for every nonnegative edge
-weight and remains correct on external v2 control cases that omit node
-coordinates. Ties are resolved by the lexicographically smallest tuple of edge
-IDs, making the selected path deterministic and independent of input edge order.
+A* uses a straight-line bound scaled by the lowest edge cost per map kilometre.
+Missing coordinates give a zero bound. Equal-cost paths use a stable edge-ID tie break.
 """
 
 from __future__ import annotations
@@ -115,8 +112,8 @@ def validate_scenario(case: Mapping[str, Any]) -> None:
             _fail(f"duplicate node id {node_id!r}")
         node_ids.add(node_id)
         for coordinate in ("x_km", "y_km"):
-            if coordinate in node:
-                _require_nonnegative(node[coordinate], f"{label}.{coordinate}")
+            if coordinate in node and not _is_finite(node[coordinate]):
+                _fail(f"{label}.{coordinate} must be finite")
 
     edge_ids = set()
     for index, raw_edge in enumerate(edges):
@@ -232,6 +229,10 @@ class Graph:
         self._path_cache: Dict[Tuple[str, str, str, str], Tuple[Tuple[str, ...], float, float, Tuple[str, ...]]] = {}
         self._unreachable_cache = set()
         self._revision = 0
+        self._coordinates = {n["id"]: (n["x_km"], n["y_km"]) for n in self.nodes.values()
+                             if "x_km" in n and "y_km" in n}
+        self._scales = {}
+        self._bounds = {}
 
     def update(self, kind: str, edge_ids: Iterable[str], factor: float = 1.0) -> None:
         """Apply a close, open, or absolute traffic-factor update atomically."""
@@ -293,7 +294,7 @@ class Graph:
         if cached is not None:
             return self._thaw(cached)
 
-        edge_path, expanded = self._uniform_cost_search(start, end, period, weight)
+        edge_path, expanded = self._astar(start, end, period, weight)
         if edge_path is None:
             self._unreachable_cache.add(key)
             return None
@@ -306,6 +307,8 @@ class Graph:
         self._revision += 1
         self._path_cache.clear()
         self._unreachable_cache.clear()
+        self._scales.clear()
+        self._bounds.clear()
 
     @staticmethod
     def _thaw(frozen: Tuple[Tuple[str, ...], float, float, Tuple[str, ...]]) -> dict:
@@ -332,19 +335,40 @@ class Graph:
             minutes += float(edge["travel_minutes"][period]) * self.factors.get(edge_id, 1.0)
         return distance_km, minutes
 
-    def _uniform_cost_search(
+    def _lower_bounds(self, end: str, period: str, weight: str) -> dict:
+        if len(self._coordinates) != len(self.nodes):
+            return {}
+        key = (period, weight)
+        if key not in self._scales:
+            rates = []
+            for edge_id, edge in self.edges.items():
+                span = math.dist(self._coordinates[edge["from"]], self._coordinates[edge["to"]])
+                if span > 0:
+                    rates.append(self._edge_cost(edge_id, period, weight) / span)
+            self._scales[key] = min(rates, default=0.0)
+        cache_key = (end, *key)
+        if cache_key not in self._bounds:
+            scale = self._scales[key]
+            self._bounds[cache_key] = {
+                node: scale * math.dist(xy, self._coordinates[end])
+                for node, xy in self._coordinates.items()
+            } if 0 < scale < math.inf else {}
+        return self._bounds[cache_key]
+
+    def _astar(
         self, start: str, end: str, period: str, weight: str
     ) -> Tuple[Optional[List[str]], List[str]]:
         if start == end:
             return [], [start]
 
         best: Dict[str, Tuple[float, Tuple[str, ...]]] = {start: (0.0, tuple())}
-        queue: List[Tuple[float, Tuple[str, ...], str]] = [(0.0, tuple(), start)]
+        bounds = self._lower_bounds(end, period, weight)
+        queue = [(bounds.get(start, 0.0), tuple(), 0.0, start)]
         settled = set()
         expanded: List[str] = []
 
         while queue:
-            cost, edge_key, node = heapq.heappop(queue)
+            _, edge_key, cost, node = heapq.heappop(queue)
             if node in settled:
                 continue
             current = best.get(node)
@@ -374,5 +398,5 @@ class Graph:
                     or (next_cost == incumbent[0] and next_key < incumbent[1])
                 ):
                     best[target] = (next_cost, next_key)
-                    heapq.heappush(queue, (next_cost, next_key, target))
+                    heapq.heappush(queue, (next_cost + bounds.get(target, 0.0), next_key, next_cost, target))
         return None, expanded
