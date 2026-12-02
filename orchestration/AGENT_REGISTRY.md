@@ -11,10 +11,12 @@ Orca run `run_2e0baa8c8cc9`. Astra agents use native Codex dispatch. SWE agents 
 | [simulation](briefs/simulation.md) | swe-2-1-max | deciduous-tsunami | task_cd768d8f346c | term_2eb9f728-8fd4-4f60-90ea-b8549b3d6fb4 | sw-simulation | accepted e59cfc9 → 022c0fa, live odometer a153d82 |
 | [validation](briefs/validation.md) | swe-2-1-max | infrequent-ditto | task_3a589f42bfce | term_a690c1b7-3379-41d6-b3c0-22f671d9ec87 | sw-validation | accepted d371e06 → d2254e0 |
 | [benchmark](briefs/benchmark.md) | swe-2-1-max | metal-camel | task_b515e94e572c | term_32b41774-3f92-4131-a5e1-709a0db64daa | sw-benchmark | accepted 6dad1c2 → fb76edb; 27 city and 10 stress runs |
-| [service](briefs/service.md) | swe-2-1-max | valley-shampoo | task_afe2cc5538b6 | term_eb98f880-165f-4583-bca8-ccec917a0dce | sw-service | accepted 3aa6333 → e1d34ff; live loopback HTTP and browser QA |
+| [service](briefs/service.md) | swe-2-1-max | valley-shampoo | task_afe2cc5538b6 | term_eb98f880-165f-4583-bca8-ccec917a0dce | sw-service | accepted 3aa6333 → e1d34ff, a171f88 → 25e1e18; live loopback HTTP and browser QA |
 | [release](briefs/release.md) | swe-2-1-max | accidental-coral | task_72fa81763a5b | term_b56d00fc-31eb-4153-b654-a1881aacba7c | sw-release | accepted 52ccd87 → eb73e1a; shared-suite CLI and release tests |
 
 | Follow-up | Model | Orca dispatch | Acceptance |
 |---|---|---|---|
 | Live telemetry and route sheet | gpt-6-astra max | ctx_2fa25cc7b432 | 254408d → e696a1e, real service browser acceptance |
 | Adversarial review | gpt-6.2-astra max | ctx_e59a6e526f93 | 21f7c11 → 53ade13 + 4cc3fcc; 13 regressions and 800 independent path comparisons |
+
+All 11 Orca tasks reached completed. Each of the seven Devin processes recorded exit code 0. Review used integrated acceptance evidence, including worktrees whose standalone peers were unavailable.

@@ -76,8 +76,8 @@
       "body": {
         "kind": "close",
         "edge_ids": [
-          "n30_n31",
-          "n31_n30"
+          "n22_n32",
+          "n32_n22"
         ]
       }
     },
@@ -202,8 +202,8 @@
     {
       "file": "/app.js",
       "sourceUnits": 14033,
-      "coveredSourceUnits": 13108,
-      "percent": 93.4
+      "coveredSourceUnits": 13066,
+      "percent": 93.1
     },
     {
       "file": "/api.js",
@@ -212,27 +212,27 @@
       "percent": 86.3
     },
     {
-      "file": "/geometry.js",
-      "sourceUnits": 5828,
-      "coveredSourceUnits": 5497,
-      "percent": 94.3
-    },
-    {
       "file": "/map.js",
       "sourceUnits": 11599,
       "coveredSourceUnits": 10757,
       "percent": 92.7
     },
     {
-      "file": "/format.js",
-      "sourceUnits": 7955,
-      "coveredSourceUnits": 7575,
-      "percent": 95.2
+      "file": "/geometry.js",
+      "sourceUnits": 5828,
+      "coveredSourceUnits": 5497,
+      "percent": 94.3
     },
     {
       "file": "/views.js",
       "sourceUnits": 25220,
       "coveredSourceUnits": 24004,
+      "percent": 95.2
+    },
+    {
+      "file": "/format.js",
+      "sourceUnits": 7955,
+      "coveredSourceUnits": 7575,
       "percent": 95.2
     }
   ]
