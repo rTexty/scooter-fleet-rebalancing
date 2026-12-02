@@ -39,21 +39,30 @@ def _reject_json_constant(value: str) -> None:
 
 
 def _loads_strict_json(text: str) -> Any:
-    return json.loads(
-        text,
-        object_pairs_hook=_unique_object,
-        parse_constant=_reject_json_constant,
-    )
+    try:
+        return json.loads(
+            text,
+            object_pairs_hook=_unique_object,
+            parse_constant=_reject_json_constant,
+        )
+    except RecursionError as exc:
+        raise ValueError("JSON is nested too deeply") from exc
 
 
 def _is_finite_number(value: Any) -> bool:
-    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    if isinstance(value, int):
+        return True
+    return math.isfinite(value)
 
 
 def _integral_value(value: Any) -> int | None:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         return None
-    if not math.isfinite(value) or not float(value).is_integer():
+    if isinstance(value, int):
+        return value
+    if not math.isfinite(value) or not value.is_integer():
         return None
     return int(value)
 
@@ -121,6 +130,23 @@ def load_scenarios(scenario_dir: str | Path) -> dict[str, dict[str, Any]]:
                 f"Invalid scenario file '{path.name}': period must be one of "
                 + ", ".join(PERIODS)
             )
+        if document.get("version") != 2:
+            raise StartupError(f"Invalid scenario file '{path.name}': version must be 2")
+        deadline = document.get("deadline_minutes")
+        if not _is_finite_number(deadline) or deadline < 0:
+            raise StartupError(
+                f"Invalid scenario file '{path.name}': deadline_minutes must be a nonnegative finite number"
+            )
+        seed = _integral_value(document.get("seed"))
+        if seed is None or seed < 0:
+            raise StartupError(
+                f"Invalid scenario file '{path.name}': seed must be a nonnegative integer"
+            )
+        for key in ("nodes", "edges", "stations", "trucks", "events"):
+            if not isinstance(document.get(key), list):
+                raise StartupError(
+                    f"Invalid scenario file '{path.name}': {key} must be a list"
+                )
         scenarios[scenario_id] = document
     return scenarios
 

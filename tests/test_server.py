@@ -17,6 +17,7 @@ import tempfile
 import threading
 import time
 import unittest
+import unittest.mock
 from pathlib import Path
 
 from backend import server
@@ -602,6 +603,7 @@ class ServerTestCase(unittest.TestCase):
         self.assertIn(b"test frontend", body)
         self.assertTrue(headers["Content-Type"].startswith("text/html"))
         self.assertEqual(headers["X-Content-Type-Options"], "nosniff")
+        self.assertIn("style-src 'self' 'unsafe-inline'", headers["Content-Security-Policy"])
 
         status, headers, body = self.request("GET", "/app.js")
         self.assertEqual(status, 200)
@@ -622,6 +624,16 @@ class ServerTestCase(unittest.TestCase):
 
         status, _, _ = self.request("POST", "/app.js", body={})
         self.assertEqual(status, 405)
+
+    def test_write_host_must_remain_loopback_even_without_origin(self):
+        hostile_host = f"rebind.example:{self.port}"
+        status, _headers, payload = self.post_json(
+            "/api/step",
+            {"minutes": 1},
+            headers={"Host": hostile_host},
+        )
+        self.assertEqual(status, 403)
+        self.assert_error_shape(payload)
 
     def test_json_body_hardening(self):
         examples = [
@@ -662,6 +674,56 @@ class ServerTestCase(unittest.TestCase):
         self.assertEqual(status, 413)
         self.assert_error_shape(payload)
 
+    def test_conflicting_content_length_headers_are_rejected(self):
+        body = b'{"minutes":1}'
+        request = (
+            b"POST /api/step HTTP/1.1\r\n"
+            + f"Host: 127.0.0.1:{self.port}\r\n".encode("ascii")
+            + b"Content-Type: application/json\r\n"
+            + b"Content-Length: 13\r\n"
+            + b"Content-Length: 14\r\n"
+            + b"Connection: close\r\n\r\n"
+            + body
+        )
+        with socket.create_connection(("127.0.0.1", self.port), timeout=5) as client:
+            client.sendall(request)
+            response = b""
+            while True:
+                chunk = client.recv(4096)
+                if not chunk:
+                    break
+                response += chunk
+        head, _, response_body = response.partition(b"\r\n\r\n")
+        status = int(head.split()[1])
+        self.assertEqual(status, 400)
+        self.assert_error_shape(json.loads(response_body.decode("utf-8")))
+
+    def test_deeply_nested_json_is_a_client_error_not_a_crash(self):
+        depth = 1100
+        raw = ("{\"minutes\":" + "[" * depth + "1" + "]" * depth + "}").encode("utf-8")
+        status, _headers, payload = self.json_request(
+            "POST",
+            "/api/step",
+            raw_body=raw,
+            headers={"Content-Type": "application/json"},
+        )
+        self.assertEqual(status, 400)
+        self.assert_error_shape(payload)
+
+    def test_oversized_integer_literals_are_rejected_as_client_input(self):
+        huge = 10 ** 1000
+        cases = [
+            ("/api/reset", {"scenario_id": "medium", "algorithm": "hill", "seed": huge}),
+            ("/api/step", {"minutes": huge}),
+            ("/api/event", {"kind": "traffic", "edge_ids": ["AB"], "factor": huge}),
+            ("/api/benchmark", {"scenario_ids": ["medium"], "algorithms": ["hill"], "seeds": [huge]}),
+        ]
+        for path, body in cases:
+            with self.subTest(path=path):
+                status, _headers, payload = self.json_request("POST", path, body)
+                self.assertEqual(status, 400)
+                self.assert_error_shape(payload)
+
     def test_same_origin_writes(self):
         status, _, _ = self.post_json("/api/step", {"minutes": 1})
         self.assertEqual(status, 200)
@@ -693,6 +755,12 @@ class ServerTestCase(unittest.TestCase):
         for method, path in (("POST", "/api/state"), ("GET", "/api/reset")):
             with self.subTest(method=method, path=path):
                 status, _, payload = self.json_request(method, path, body={} if method == "POST" else None)
+                self.assertEqual(status, 405)
+                self.assert_error_shape(payload)
+
+        for method in ("PUT", "PATCH", "DELETE", "OPTIONS", "TRACE"):
+            with self.subTest(method=method):
+                status, _, payload = self.json_request(method, "/api/state")
                 self.assertEqual(status, 405)
                 self.assert_error_shape(payload)
 
@@ -746,6 +814,20 @@ class StartupTest(unittest.TestCase):
         with self.assertRaisesRegex(server.StartupError, "broken.json"):
             self.create(scenario_dir, frontend_dir)
 
+    def test_structurally_incomplete_scenario_fails_before_serving(self):
+        _, scenario_dir, frontend_dir = self.make_layout()
+        incomplete = make_case("incomplete", difficulty="medium")
+        del incomplete["version"]
+        (scenario_dir / "incomplete.json").write_text(json.dumps(incomplete), encoding="utf-8")
+        with self.assertRaisesRegex(server.StartupError, "version"):
+            self.create(scenario_dir, frontend_dir)
+
+        incomplete = make_case("incomplete", difficulty="medium")
+        incomplete["nodes"] = {"id": "A"}
+        (scenario_dir / "incomplete.json").write_text(json.dumps(incomplete), encoding="utf-8")
+        with self.assertRaisesRegex(server.StartupError, "nodes"):
+            self.create(scenario_dir, frontend_dir)
+
     def test_duplicate_scenario_ids_fail_cleanly(self):
         _, scenario_dir, frontend_dir = self.make_layout()
         for name in ("one.json", "two.json"):
@@ -754,6 +836,18 @@ class StartupTest(unittest.TestCase):
             )
         with self.assertRaisesRegex(server.StartupError, "duplicate"):
             self.create(scenario_dir, frontend_dir)
+
+    def test_integration_import_failure_is_actionable_not_a_traceback(self):
+        real_import = __import__
+
+        def broken_import(name, globals=None, locals=None, fromlist=(), level=0):
+            if name == "backend.simulation":
+                raise RuntimeError("peer module exploded")
+            return real_import(name, globals, locals, fromlist, level)
+
+        with unittest.mock.patch("builtins.__import__", side_effect=broken_import):
+            with self.assertRaisesRegex(server.StartupError, "backend/simulation.py"):
+                server.load_integrations()
 
     def test_missing_frontend_is_actionable(self):
         _, scenario_dir, frontend_dir = self.make_layout(include_frontend=False)

@@ -53,7 +53,7 @@ SECURITY_HEADERS = {
     "Cross-Origin-Resource-Policy": "same-origin",
 }
 STATIC_CSP = (
-    "default-src 'self'; script-src 'self'; style-src 'self'; "
+    "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
     "img-src 'self' data:; connect-src 'self'; font-src 'self'; "
     "object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
 )
@@ -92,19 +92,20 @@ def load_integrations() -> tuple[Callable[..., Any], Callable[..., dict]]:
     """Import the peer-owned runtime boundaries required for production use."""
     try:
         from backend.simulation import Simulation  # type: ignore[import-not-found]
-    except ImportError as exc:
+    except Exception as exc:
         raise StartupError(
             "Cannot start Switchyard: integrated backend/simulation.py is unavailable "
-            f"or failed to import ({exc}). Integrate the simulation worker output; "
-            "the HTTP service never substitutes fixture or synthetic simulation data."
+            f"or failed to import ({type(exc).__name__}: {exc}). Integrate or repair "
+            "the simulation worker output; the HTTP service never substitutes fixture "
+            "or synthetic simulation data."
         ) from exc
     try:
         from benchmarks.runner import run_case  # type: ignore[import-not-found]
-    except ImportError as exc:
+    except Exception as exc:
         raise StartupError(
             "Cannot start Switchyard: integrated benchmarks/runner.py is unavailable "
-            f"or failed to import ({exc}). Integrate the benchmark worker output "
-            "before serving the frozen benchmark API."
+            f"or failed to import ({type(exc).__name__}: {exc}). Integrate or repair "
+            "the benchmark worker output before serving the frozen benchmark API."
         ) from exc
     return Simulation, run_case
 
@@ -464,6 +465,12 @@ class SwitchyardHandler(BaseHTTPRequestHandler):
     def do_OPTIONS(self) -> None:
         self._method_not_allowed("OPTIONS")
 
+    def do_TRACE(self) -> None:
+        self._method_not_allowed("TRACE")
+
+    def do_CONNECT(self) -> None:
+        self._method_not_allowed("CONNECT")
+
     def _method_not_allowed(self, method: str) -> None:
         self._send_json(
             {"error": f"method {method} is not allowed"},
@@ -565,13 +572,13 @@ class SwitchyardHandler(BaseHTTPRequestHandler):
         media_type = content_type.split(";", 1)[0].strip().lower() if content_type else ""
         if media_type != "application/json":
             raise ApiError(400, "request body must use Content-Type application/json")
-        length_text = self.headers.get("Content-Length")
-        if length_text is None:
-            raise ApiError(400, "Content-Length is required")
-        try:
-            length = int(length_text, 10)
-        except ValueError as exc:
-            raise ApiError(400, "Content-Length must be an integer") from exc
+        length_headers = self.headers.get_all("Content-Length", [])
+        if len(length_headers) != 1:
+            raise ApiError(400, "exactly one Content-Length header is required")
+        length_text = length_headers[0].strip()
+        if not length_text.isdigit():
+            raise ApiError(400, "Content-Length must be a nonnegative integer")
+        length = int(length_text, 10)
         if length < 0:
             raise ApiError(400, "Content-Length must not be negative")
         if length > MAX_BODY_BYTES:
@@ -596,12 +603,16 @@ class SwitchyardHandler(BaseHTTPRequestHandler):
         if fetch_site and fetch_site.lower() == "cross-site":
             raise ApiError(403, "cross-site writes are not allowed")
 
-        origin = self.headers.get("Origin")
-        if origin is None:
-            return
         host = self.headers.get("Host")
         if host is None:
             raise ApiError(403, "same-origin writes require a Host header")
+        host_authority = _normalized_authority(host)
+        if host_authority is None or not _is_loopback_host(host_authority[0]):
+            raise ApiError(403, "writes are only accepted for the loopback service")
+
+        origin = self.headers.get("Origin")
+        if origin is None:
+            return
         try:
             parsed_origin = urlsplit(origin)
         except ValueError as exc:
@@ -614,11 +625,8 @@ class SwitchyardHandler(BaseHTTPRequestHandler):
         ):
             raise ApiError(403, "invalid Origin header")
         origin_authority = _normalized_authority(parsed_origin.netloc)
-        host_authority = _normalized_authority(host)
-        if origin_authority is None or host_authority is None or origin_authority != host_authority:
+        if origin_authority is None or origin_authority != host_authority:
             raise ApiError(403, "cross-origin writes are not allowed")
-        if not _is_loopback_host(host_authority[0]):
-            raise ApiError(403, "writes are only accepted for the loopback service")
 
     def _resolve_static(self, raw_path: str) -> Path:
         try:
