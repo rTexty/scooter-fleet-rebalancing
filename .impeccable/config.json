@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "files": [
+          "frontend/styles.css"
+        ],
+        "createdAt": "2026-12-02T16:01:12.420Z",
+        "reason": "Frontend owner chose local system sans with tabular figures for the offline dispatcher in frontend/DESIGN.md."
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "files": [
+          "frontend/index.html"
+        ],
+        "createdAt": "2026-12-02T16:01:12.438Z",
+        "reason": "Frontend owner chose local system sans with tabular figures for the offline dispatcher in frontend/DESIGN.md."
+      },
+      {
+        "rule": "overused-font",
+        "value": "helvetica",
+        "files": [
+          "presentation/defense.html"
+        ],
+        "createdAt": "2026-12-02T16:01:12.460Z",
+        "reason": "Release lead retained the locally rendered Helvetica stack used to verify table fit on all 14 projected slides."
+      }
+    ]
+  }
+}
