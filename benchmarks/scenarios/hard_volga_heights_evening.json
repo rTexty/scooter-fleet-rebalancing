@@ -1,0 +1,2777 @@
+{
+  "version": 2,
+  "id": "hard_volga_heights_evening",
+  "title": "Volga Heights evening peak",
+  "difficulty": "hard",
+  "period": "evening",
+  "day_type": "weekday",
+  "synthetic": true,
+  "distance_model": "weighted_graph",
+  "seed": 303,
+  "deadline_minutes": 300.0,
+  "nodes": [
+    {
+      "id": "h00",
+      "x_km": 0.142,
+      "y_km": 0.222,
+      "district": "lower gardens"
+    },
+    {
+      "id": "h01",
+      "x_km": 1.036,
+      "y_km": 0.304,
+      "district": "lower gardens"
+    },
+    {
+      "id": "h02",
+      "x_km": 1.944,
+      "y_km": 0.276,
+      "district": "lower gardens"
+    },
+    {
+      "id": "h03",
+      "x_km": 2.641,
+      "y_km": 0.241,
+      "district": "lower gardens"
+    },
+    {
+      "id": "h04",
+      "x_km": 3.363,
+      "y_km": 0.163,
+      "district": "south quays"
+    },
+    {
+      "id": "h05",
+      "x_km": 4.126,
+      "y_km": 0.109,
+      "district": "south quays"
+    },
+    {
+      "id": "h06",
+      "x_km": 4.833,
+      "y_km": 0.127,
+      "district": "south quays"
+    },
+    {
+      "id": "h07",
+      "x_km": 5.487,
+      "y_km": 0.215,
+      "district": "south quays"
+    },
+    {
+      "id": "h10",
+      "x_km": 0.469,
+      "y_km": 1.126,
+      "district": "west terraces"
+    },
+    {
+      "id": "h11",
+      "x_km": 1.273,
+      "y_km": 1.095,
+      "district": "west terraces"
+    },
+    {
+      "id": "h12",
+      "x_km": 1.977,
+      "y_km": 1.034,
+      "district": "west terraces"
+    },
+    {
+      "id": "h13",
+      "x_km": 2.688,
+      "y_km": 1.01,
+      "district": "central heights"
+    },
+    {
+      "id": "h14",
+      "x_km": 3.283,
+      "y_km": 0.897,
+      "district": "central heights"
+    },
+    {
+      "id": "h15",
+      "x_km": 4.123,
+      "y_km": 0.924,
+      "district": "central heights"
+    },
+    {
+      "id": "h16",
+      "x_km": 4.848,
+      "y_km": 1.044,
+      "district": "east quays"
+    },
+    {
+      "id": "h17",
+      "x_km": 5.827,
+      "y_km": 1.133,
+      "district": "east quays"
+    },
+    {
+      "id": "h20",
+      "x_km": 0.266,
+      "y_km": 1.947,
+      "district": "west terraces"
+    },
+    {
+      "id": "h21",
+      "x_km": 0.945,
+      "y_km": 1.86,
+      "district": "west terraces"
+    },
+    {
+      "id": "h22",
+      "x_km": 1.608,
+      "y_km": 1.784,
+      "district": "west terraces"
+    },
+    {
+      "id": "h23",
+      "x_km": 2.374,
+      "y_km": 1.773,
+      "district": "central heights"
+    },
+    {
+      "id": "h24",
+      "x_km": 3.284,
+      "y_km": 1.729,
+      "district": "central heights"
+    },
+    {
+      "id": "h25",
+      "x_km": 4.108,
+      "y_km": 1.896,
+      "district": "central heights"
+    },
+    {
+      "id": "h26",
+      "x_km": 4.966,
+      "y_km": 1.918,
+      "district": "east quays"
+    },
+    {
+      "id": "h27",
+      "x_km": 5.763,
+      "y_km": 1.909,
+      "district": "east quays"
+    },
+    {
+      "id": "h30",
+      "x_km": 0.221,
+      "y_km": 2.679,
+      "district": "west terraces"
+    },
+    {
+      "id": "h31",
+      "x_km": 0.965,
+      "y_km": 2.558,
+      "district": "west terraces"
+    },
+    {
+      "id": "h32",
+      "x_km": 1.822,
+      "y_km": 2.583,
+      "district": "west terraces"
+    },
+    {
+      "id": "h33",
+      "x_km": 2.591,
+      "y_km": 2.587,
+      "district": "central heights"
+    },
+    {
+      "id": "h34",
+      "x_km": 3.549,
+      "y_km": 2.658,
+      "district": "central heights"
+    },
+    {
+      "id": "h35",
+      "x_km": 4.378,
+      "y_km": 2.799,
+      "district": "central heights"
+    },
+    {
+      "id": "h36",
+      "x_km": 5.159,
+      "y_km": 2.748,
+      "district": "east quays"
+    },
+    {
+      "id": "h37",
+      "x_km": 5.914,
+      "y_km": 2.697,
+      "district": "east quays"
+    },
+    {
+      "id": "h40",
+      "x_km": 0.112,
+      "y_km": 3.411,
+      "district": "ridge estates"
+    },
+    {
+      "id": "h41",
+      "x_km": 0.893,
+      "y_km": 3.377,
+      "district": "ridge estates"
+    },
+    {
+      "id": "h42",
+      "x_km": 1.768,
+      "y_km": 3.406,
+      "district": "ridge estates"
+    },
+    {
+      "id": "h43",
+      "x_km": 2.651,
+      "y_km": 3.503,
+      "district": "ridge estates"
+    },
+    {
+      "id": "h44",
+      "x_km": 3.472,
+      "y_km": 3.571,
+      "district": "ridge estates"
+    },
+    {
+      "id": "h45",
+      "x_km": 4.122,
+      "y_km": 3.605,
+      "district": "ridge estates"
+    },
+    {
+      "id": "h46",
+      "x_km": 4.842,
+      "y_km": 3.53,
+      "district": "ridge estates"
+    },
+    {
+      "id": "h47",
+      "x_km": 5.598,
+      "y_km": 3.411,
+      "district": "ridge estates"
+    },
+    {
+      "id": "hr0",
+      "x_km": 0.05,
+      "y_km": 4.18,
+      "district": "north ridge"
+    },
+    {
+      "id": "hr1",
+      "x_km": 1.45,
+      "y_km": 4.35,
+      "district": "north ridge"
+    },
+    {
+      "id": "hr2",
+      "x_km": 2.85,
+      "y_km": 4.18,
+      "district": "north ridge"
+    },
+    {
+      "id": "hr3",
+      "x_km": 4.25,
+      "y_km": 4.32,
+      "district": "north ridge"
+    },
+    {
+      "id": "hr4",
+      "x_km": 5.55,
+      "y_km": 4.08,
+      "district": "north ridge"
+    }
+  ],
+  "edges": [
+    {
+      "id": "h00_h01",
+      "from": "h00",
+      "to": "h01",
+      "distance_km": 0.926,
+      "travel_minutes": {
+        "morning": 2.919,
+        "daytime": 2.685,
+        "evening": 3.318,
+        "night": 2.511
+      },
+      "name": "Lower Promenade",
+      "kind": "local"
+    },
+    {
+      "id": "h01_h00",
+      "from": "h01",
+      "to": "h00",
+      "distance_km": 0.926,
+      "travel_minutes": {
+        "morning": 3.13,
+        "daytime": 2.606,
+        "evening": 3.272,
+        "night": 2.435
+      },
+      "name": "Lower Promenade",
+      "kind": "local"
+    },
+    {
+      "id": "h01_h02",
+      "from": "h01",
+      "to": "h02",
+      "distance_km": 0.974,
+      "travel_minutes": {
+        "morning": 3.13,
+        "daytime": 2.709,
+        "evening": 3.482,
+        "night": 2.661
+      },
+      "name": "Lower Promenade",
+      "kind": "local"
+    },
+    {
+      "id": "h02_h01",
+      "from": "h02",
+      "to": "h01",
+      "distance_km": 0.974,
+      "travel_minutes": {
+        "morning": 3.353,
+        "daytime": 3.03,
+        "evening": 3.272,
+        "night": 2.51
+      },
+      "name": "Lower Promenade",
+      "kind": "local"
+    },
+    {
+      "id": "h02_h03",
+      "from": "h02",
+      "to": "h03",
+      "distance_km": 0.719,
+      "travel_minutes": {
+        "morning": 2.488,
+        "daytime": 2.156,
+        "evening": 2.595,
+        "night": 1.829
+      },
+      "name": "Lower Promenade",
+      "kind": "local"
+    },
+    {
+      "id": "h03_h02",
+      "from": "h03",
+      "to": "h02",
+      "distance_km": 0.719,
+      "travel_minutes": {
+        "morning": 2.427,
+        "daytime": 2.049,
+        "evening": 2.4,
+        "night": 1.91
+      },
+      "name": "Lower Promenade",
+      "kind": "local"
+    },
+    {
+      "id": "h03_h04",
+      "from": "h03",
+      "to": "h04",
+      "distance_km": 0.78,
+      "travel_minutes": {
+        "morning": 2.724,
+        "daytime": 2.273,
+        "evening": 2.808,
+        "night": 1.904
+      },
+      "name": "Lower Promenade",
+      "kind": "local"
+    },
+    {
+      "id": "h04_h03",
+      "from": "h04",
+      "to": "h03",
+      "distance_km": 0.78,
+      "travel_minutes": {
+        "morning": 2.459,
+        "daytime": 2.322,
+        "evening": 2.674,
+        "night": 1.967
+      },
+      "name": "Lower Promenade",
+      "kind": "local"
+    },
+    {
+      "id": "h04_h05",
+      "from": "h04",
+      "to": "h05",
+      "distance_km": 0.834,
+      "travel_minutes": {
+        "morning": 2.785,
+        "daytime": 2.503,
+        "evening": 2.918,
+        "night": 2.284
+      },
+      "name": "Lower Promenade",
+      "kind": "local"
+    },
+    {
+      "id": "h05_h04",
+      "from": "h05",
+      "to": "h04",
+      "distance_km": 0.834,
+      "travel_minutes": {
+        "morning": 2.733,
+        "daytime": 2.315,
+        "evening": 2.735,
+        "night": 2.191
+      },
+      "name": "Lower Promenade",
+      "kind": "local"
+    },
+    {
+      "id": "h05_h06",
+      "from": "h05",
+      "to": "h06",
+      "distance_km": 0.749,
+      "travel_minutes": {
+        "morning": 2.588,
+        "daytime": 2.235,
+        "evening": 2.489,
+        "night": 1.992
+      },
+      "name": "Lower Promenade",
+      "kind": "local"
+    },
+    {
+      "id": "h06_h05",
+      "from": "h06",
+      "to": "h05",
+      "distance_km": 0.749,
+      "travel_minutes": {
+        "morning": 2.545,
+        "daytime": 2.302,
+        "evening": 2.599,
+        "night": 1.951
+      },
+      "name": "Lower Promenade",
+      "kind": "local"
+    },
+    {
+      "id": "h06_h07",
+      "from": "h06",
+      "to": "h07",
+      "distance_km": 0.707,
+      "travel_minutes": {
+        "morning": 2.348,
+        "daytime": 2.093,
+        "evening": 2.459,
+        "night": 1.725
+      },
+      "name": "Lower Promenade",
+      "kind": "local"
+    },
+    {
+      "id": "h07_h06",
+      "from": "h07",
+      "to": "h06",
+      "distance_km": 0.707,
+      "travel_minutes": {
+        "morning": 2.498,
+        "daytime": 1.966,
+        "evening": 2.472,
+        "night": 1.916
+      },
+      "name": "Lower Promenade",
+      "kind": "local"
+    },
+    {
+      "id": "h10_h11",
+      "from": "h10",
+      "to": "h11",
+      "distance_km": 0.831,
+      "travel_minutes": {
+        "morning": 2.368,
+        "daytime": 1.905,
+        "evening": 2.362,
+        "night": 1.603
+      },
+      "name": "Garden Arcade",
+      "kind": "collector"
+    },
+    {
+      "id": "h11_h10",
+      "from": "h11",
+      "to": "h10",
+      "distance_km": 0.831,
+      "travel_minutes": {
+        "morning": 2.473,
+        "daytime": 1.886,
+        "evening": 2.404,
+        "night": 1.579
+      },
+      "name": "Garden Arcade",
+      "kind": "collector"
+    },
+    {
+      "id": "h11_h12",
+      "from": "h11",
+      "to": "h12",
+      "distance_km": 0.757,
+      "travel_minutes": {
+        "morning": 2.111,
+        "daytime": 1.671,
+        "evening": 2.343,
+        "night": 1.402
+      },
+      "name": "Garden Arcade",
+      "kind": "collector"
+    },
+    {
+      "id": "h12_h11",
+      "from": "h12",
+      "to": "h11",
+      "distance_km": 0.757,
+      "travel_minutes": {
+        "morning": 2.163,
+        "daytime": 1.678,
+        "evening": 2.386,
+        "night": 1.325
+      },
+      "name": "Garden Arcade",
+      "kind": "collector"
+    },
+    {
+      "id": "h12_h13",
+      "from": "h12",
+      "to": "h13",
+      "distance_km": 0.76,
+      "travel_minutes": {
+        "morning": 2.176,
+        "daytime": 1.681,
+        "evening": 2.327,
+        "night": 1.306
+      },
+      "name": "Garden Arcade",
+      "kind": "collector"
+    },
+    {
+      "id": "h13_h12",
+      "from": "h13",
+      "to": "h12",
+      "distance_km": 0.76,
+      "travel_minutes": {
+        "morning": 2.183,
+        "daytime": 1.777,
+        "evening": 2.187,
+        "night": 1.437
+      },
+      "name": "Garden Arcade",
+      "kind": "collector"
+    },
+    {
+      "id": "h13_h14",
+      "from": "h13",
+      "to": "h14",
+      "distance_km": 0.625,
+      "travel_minutes": {
+        "morning": 1.759,
+        "daytime": 1.317,
+        "evening": 1.97,
+        "night": 1.122
+      },
+      "name": "Garden Arcade",
+      "kind": "collector"
+    },
+    {
+      "id": "h14_h13",
+      "from": "h14",
+      "to": "h13",
+      "distance_km": 0.625,
+      "travel_minutes": {
+        "morning": 1.779,
+        "daytime": 1.31,
+        "evening": 1.95,
+        "night": 1.099
+      },
+      "name": "Garden Arcade",
+      "kind": "collector"
+    },
+    {
+      "id": "h14_h15",
+      "from": "h14",
+      "to": "h15",
+      "distance_km": 0.877,
+      "travel_minutes": {
+        "morning": 2.565,
+        "daytime": 1.847,
+        "evening": 2.518,
+        "night": 1.655
+      },
+      "name": "Garden Arcade",
+      "kind": "collector"
+    },
+    {
+      "id": "h15_h14",
+      "from": "h15",
+      "to": "h14",
+      "distance_km": 0.877,
+      "travel_minutes": {
+        "morning": 2.453,
+        "daytime": 1.972,
+        "evening": 2.764,
+        "night": 1.522
+      },
+      "name": "Garden Arcade",
+      "kind": "collector"
+    },
+    {
+      "id": "h15_h16",
+      "from": "h15",
+      "to": "h16",
+      "distance_km": 0.808,
+      "travel_minutes": {
+        "morning": 2.197,
+        "daytime": 1.798,
+        "evening": 2.304,
+        "night": 1.405
+      },
+      "name": "Garden Arcade",
+      "kind": "collector"
+    },
+    {
+      "id": "h16_h15",
+      "from": "h16",
+      "to": "h15",
+      "distance_km": 0.808,
+      "travel_minutes": {
+        "morning": 2.365,
+        "daytime": 1.795,
+        "evening": 2.435,
+        "night": 1.549
+      },
+      "name": "Garden Arcade",
+      "kind": "collector"
+    },
+    {
+      "id": "h16_h17",
+      "from": "h16",
+      "to": "h17",
+      "distance_km": 1.014,
+      "travel_minutes": {
+        "morning": 2.816,
+        "daytime": 2.368,
+        "evening": 3.166,
+        "night": 1.94
+      },
+      "name": "Garden Arcade",
+      "kind": "collector"
+    },
+    {
+      "id": "h17_h16",
+      "from": "h17",
+      "to": "h16",
+      "distance_km": 1.014,
+      "travel_minutes": {
+        "morning": 2.915,
+        "daytime": 2.123,
+        "evening": 3.2,
+        "night": 1.779
+      },
+      "name": "Garden Arcade",
+      "kind": "collector"
+    },
+    {
+      "id": "h20_h21",
+      "from": "h20",
+      "to": "h21",
+      "distance_km": 0.76,
+      "travel_minutes": {
+        "morning": 1.937,
+        "daytime": 1.347,
+        "evening": 2.146,
+        "night": 1.03
+      },
+      "name": "Central Spine",
+      "kind": "arterial"
+    },
+    {
+      "id": "h21_h20",
+      "from": "h21",
+      "to": "h20",
+      "distance_km": 0.76,
+      "travel_minutes": {
+        "morning": 2.042,
+        "daytime": 1.249,
+        "evening": 1.994,
+        "night": 0.945
+      },
+      "name": "Central Spine",
+      "kind": "arterial"
+    },
+    {
+      "id": "h21_h22",
+      "from": "h21",
+      "to": "h22",
+      "distance_km": 0.736,
+      "travel_minutes": {
+        "morning": 1.919,
+        "daytime": 1.219,
+        "evening": 1.945,
+        "night": 0.987
+      },
+      "name": "Central Spine",
+      "kind": "arterial"
+    },
+    {
+      "id": "h22_h21",
+      "from": "h22",
+      "to": "h21",
+      "distance_km": 0.736,
+      "travel_minutes": {
+        "morning": 1.969,
+        "daytime": 1.305,
+        "evening": 1.947,
+        "night": 0.956
+      },
+      "name": "Central Spine",
+      "kind": "arterial"
+    },
+    {
+      "id": "h22_h23",
+      "from": "h22",
+      "to": "h23",
+      "distance_km": 0.804,
+      "travel_minutes": {
+        "morning": 1.956,
+        "daytime": 1.326,
+        "evening": 2.283,
+        "night": 1.046
+      },
+      "name": "Central Spine",
+      "kind": "arterial"
+    },
+    {
+      "id": "h23_h22",
+      "from": "h23",
+      "to": "h22",
+      "distance_km": 0.804,
+      "travel_minutes": {
+        "morning": 2.002,
+        "daytime": 1.394,
+        "evening": 2.164,
+        "night": 1.116
+      },
+      "name": "Central Spine",
+      "kind": "arterial"
+    },
+    {
+      "id": "h23_h24",
+      "from": "h23",
+      "to": "h24",
+      "distance_km": 0.951,
+      "travel_minutes": {
+        "morning": 2.298,
+        "daytime": 1.558,
+        "evening": 2.568,
+        "night": 1.235
+      },
+      "name": "Central Spine",
+      "kind": "arterial",
+      "major": true
+    },
+    {
+      "id": "h24_h23",
+      "from": "h24",
+      "to": "h23",
+      "distance_km": 0.951,
+      "travel_minutes": {
+        "morning": 2.414,
+        "daytime": 1.723,
+        "evening": 2.5,
+        "night": 1.285
+      },
+      "name": "Central Spine",
+      "kind": "arterial",
+      "major": true
+    },
+    {
+      "id": "h24_h25",
+      "from": "h24",
+      "to": "h25",
+      "distance_km": 0.89,
+      "travel_minutes": {
+        "morning": 2.152,
+        "daytime": 1.55,
+        "evening": 2.43,
+        "night": 1.22
+      },
+      "name": "Central Spine",
+      "kind": "arterial"
+    },
+    {
+      "id": "h25_h24",
+      "from": "h25",
+      "to": "h24",
+      "distance_km": 0.89,
+      "travel_minutes": {
+        "morning": 2.288,
+        "daytime": 1.581,
+        "evening": 2.452,
+        "night": 1.12
+      },
+      "name": "Central Spine",
+      "kind": "arterial"
+    },
+    {
+      "id": "h25_h26",
+      "from": "h25",
+      "to": "h26",
+      "distance_km": 0.925,
+      "travel_minutes": {
+        "morning": 2.319,
+        "daytime": 1.629,
+        "evening": 2.376,
+        "night": 1.268
+      },
+      "name": "Central Spine",
+      "kind": "arterial"
+    },
+    {
+      "id": "h26_h25",
+      "from": "h26",
+      "to": "h25",
+      "distance_km": 0.925,
+      "travel_minutes": {
+        "morning": 2.369,
+        "daytime": 1.623,
+        "evening": 2.615,
+        "night": 1.281
+      },
+      "name": "Central Spine",
+      "kind": "arterial"
+    },
+    {
+      "id": "h26_h27",
+      "from": "h26",
+      "to": "h27",
+      "distance_km": 0.873,
+      "travel_minutes": {
+        "morning": 2.109,
+        "daytime": 1.547,
+        "evening": 2.455,
+        "night": 1.124
+      },
+      "name": "Central Spine",
+      "kind": "arterial"
+    },
+    {
+      "id": "h27_h26",
+      "from": "h27",
+      "to": "h26",
+      "distance_km": 0.873,
+      "travel_minutes": {
+        "morning": 2.202,
+        "daytime": 1.567,
+        "evening": 2.425,
+        "night": 1.154
+      },
+      "name": "Central Spine",
+      "kind": "arterial"
+    },
+    {
+      "id": "h30_h31",
+      "from": "h30",
+      "to": "h31",
+      "distance_km": 0.792,
+      "travel_minutes": {
+        "morning": 2.342,
+        "daytime": 1.759,
+        "evening": 2.243,
+        "night": 1.448
+      },
+      "name": "High Terrace",
+      "kind": "collector"
+    },
+    {
+      "id": "h31_h30",
+      "from": "h31",
+      "to": "h30",
+      "distance_km": 0.792,
+      "travel_minutes": {
+        "morning": 2.207,
+        "daytime": 1.749,
+        "evening": 2.282,
+        "night": 1.522
+      },
+      "name": "High Terrace",
+      "kind": "collector"
+    },
+    {
+      "id": "h31_h32",
+      "from": "h31",
+      "to": "h32",
+      "distance_km": 0.909,
+      "travel_minutes": {
+        "morning": 2.457,
+        "daytime": 2.097,
+        "evening": 2.605,
+        "night": 1.709
+      },
+      "name": "High Terrace",
+      "kind": "collector"
+    },
+    {
+      "id": "h32_h31",
+      "from": "h32",
+      "to": "h31",
+      "distance_km": 0.909,
+      "travel_minutes": {
+        "morning": 2.731,
+        "daytime": 2.115,
+        "evening": 2.883,
+        "night": 1.72
+      },
+      "name": "High Terrace",
+      "kind": "collector"
+    },
+    {
+      "id": "h32_h33",
+      "from": "h32",
+      "to": "h33",
+      "distance_km": 0.82,
+      "travel_minutes": {
+        "morning": 2.466,
+        "daytime": 1.741,
+        "evening": 2.485,
+        "night": 1.52
+      },
+      "name": "High Terrace",
+      "kind": "collector"
+    },
+    {
+      "id": "h33_h32",
+      "from": "h33",
+      "to": "h32",
+      "distance_km": 0.82,
+      "travel_minutes": {
+        "morning": 2.227,
+        "daytime": 1.747,
+        "evening": 2.344,
+        "night": 1.449
+      },
+      "name": "High Terrace",
+      "kind": "collector"
+    },
+    {
+      "id": "h33_h34",
+      "from": "h33",
+      "to": "h34",
+      "distance_km": 1.048,
+      "travel_minutes": {
+        "morning": 2.841,
+        "daytime": 2.2,
+        "evening": 3.217,
+        "night": 1.936
+      },
+      "name": "High Terrace",
+      "kind": "collector"
+    },
+    {
+      "id": "h34_h33",
+      "from": "h34",
+      "to": "h33",
+      "distance_km": 1.048,
+      "travel_minutes": {
+        "morning": 2.908,
+        "daytime": 2.31,
+        "evening": 2.957,
+        "night": 1.983
+      },
+      "name": "High Terrace",
+      "kind": "collector"
+    },
+    {
+      "id": "h34_h35",
+      "from": "h34",
+      "to": "h35",
+      "distance_km": 0.912,
+      "travel_minutes": {
+        "morning": 2.636,
+        "daytime": 2.14,
+        "evening": 2.666,
+        "night": 1.594
+      },
+      "name": "High Terrace",
+      "kind": "collector"
+    },
+    {
+      "id": "h35_h34",
+      "from": "h35",
+      "to": "h34",
+      "distance_km": 0.912,
+      "travel_minutes": {
+        "morning": 2.456,
+        "daytime": 1.977,
+        "evening": 2.868,
+        "night": 1.663
+      },
+      "name": "High Terrace",
+      "kind": "collector"
+    },
+    {
+      "id": "h35_h36",
+      "from": "h35",
+      "to": "h36",
+      "distance_km": 0.82,
+      "travel_minutes": {
+        "morning": 2.298,
+        "daytime": 1.731,
+        "evening": 2.494,
+        "night": 1.482
+      },
+      "name": "High Terrace",
+      "kind": "collector"
+    },
+    {
+      "id": "h36_h35",
+      "from": "h36",
+      "to": "h35",
+      "distance_km": 0.82,
+      "travel_minutes": {
+        "morning": 2.319,
+        "daytime": 1.925,
+        "evening": 2.364,
+        "night": 1.504
+      },
+      "name": "High Terrace",
+      "kind": "collector"
+    },
+    {
+      "id": "h36_h37",
+      "from": "h36",
+      "to": "h37",
+      "distance_km": 0.815,
+      "travel_minutes": {
+        "morning": 2.356,
+        "daytime": 1.813,
+        "evening": 2.506,
+        "night": 1.397
+      },
+      "name": "High Terrace",
+      "kind": "collector"
+    },
+    {
+      "id": "h37_h36",
+      "from": "h37",
+      "to": "h36",
+      "distance_km": 0.815,
+      "travel_minutes": {
+        "morning": 2.28,
+        "daytime": 1.711,
+        "evening": 2.32,
+        "night": 1.526
+      },
+      "name": "High Terrace",
+      "kind": "collector"
+    },
+    {
+      "id": "h40_h41",
+      "from": "h40",
+      "to": "h41",
+      "distance_km": 0.849,
+      "travel_minutes": {
+        "morning": 2.691,
+        "daytime": 2.597,
+        "evening": 2.924,
+        "night": 2.219
+      },
+      "name": "Ridge Approach",
+      "kind": "local"
+    },
+    {
+      "id": "h41_h40",
+      "from": "h41",
+      "to": "h40",
+      "distance_km": 0.849,
+      "travel_minutes": {
+        "morning": 2.708,
+        "daytime": 2.569,
+        "evening": 2.862,
+        "night": 2.084
+      },
+      "name": "Ridge Approach",
+      "kind": "local"
+    },
+    {
+      "id": "h41_h42",
+      "from": "h41",
+      "to": "h42",
+      "distance_km": 0.903,
+      "travel_minutes": {
+        "morning": 2.99,
+        "daytime": 2.602,
+        "evening": 3.022,
+        "night": 2.287
+      },
+      "name": "Ridge Approach",
+      "kind": "local"
+    },
+    {
+      "id": "h42_h41",
+      "from": "h42",
+      "to": "h41",
+      "distance_km": 0.903,
+      "travel_minutes": {
+        "morning": 3.038,
+        "daytime": 2.807,
+        "evening": 3.193,
+        "night": 2.372
+      },
+      "name": "Ridge Approach",
+      "kind": "local"
+    },
+    {
+      "id": "h42_h43",
+      "from": "h42",
+      "to": "h43",
+      "distance_km": 0.945,
+      "travel_minutes": {
+        "morning": 3.105,
+        "daytime": 2.722,
+        "evening": 3.122,
+        "night": 2.478
+      },
+      "name": "Ridge Approach",
+      "kind": "local"
+    },
+    {
+      "id": "h43_h42",
+      "from": "h43",
+      "to": "h42",
+      "distance_km": 0.945,
+      "travel_minutes": {
+        "morning": 3.141,
+        "daytime": 2.945,
+        "evening": 3.218,
+        "night": 2.408
+      },
+      "name": "Ridge Approach",
+      "kind": "local"
+    },
+    {
+      "id": "h43_h44",
+      "from": "h43",
+      "to": "h44",
+      "distance_km": 0.867,
+      "travel_minutes": {
+        "morning": 3.031,
+        "daytime": 2.67,
+        "evening": 2.958,
+        "night": 2.297
+      },
+      "name": "Ridge Approach",
+      "kind": "local"
+    },
+    {
+      "id": "h44_h43",
+      "from": "h44",
+      "to": "h43",
+      "distance_km": 0.867,
+      "travel_minutes": {
+        "morning": 2.907,
+        "daytime": 2.434,
+        "evening": 2.935,
+        "night": 2.239
+      },
+      "name": "Ridge Approach",
+      "kind": "local"
+    },
+    {
+      "id": "h44_h45",
+      "from": "h44",
+      "to": "h45",
+      "distance_km": 0.712,
+      "travel_minutes": {
+        "morning": 2.517,
+        "daytime": 2.018,
+        "evening": 2.477,
+        "night": 1.767
+      },
+      "name": "Ridge Approach",
+      "kind": "local"
+    },
+    {
+      "id": "h45_h44",
+      "from": "h45",
+      "to": "h44",
+      "distance_km": 0.712,
+      "travel_minutes": {
+        "morning": 2.444,
+        "daytime": 2.092,
+        "evening": 2.341,
+        "night": 1.799
+      },
+      "name": "Ridge Approach",
+      "kind": "local"
+    },
+    {
+      "id": "h45_h46",
+      "from": "h45",
+      "to": "h46",
+      "distance_km": 0.754,
+      "travel_minutes": {
+        "morning": 2.497,
+        "daytime": 2.228,
+        "evening": 2.668,
+        "night": 1.962
+      },
+      "name": "Ridge Approach",
+      "kind": "local"
+    },
+    {
+      "id": "h46_h45",
+      "from": "h46",
+      "to": "h45",
+      "distance_km": 0.754,
+      "travel_minutes": {
+        "morning": 2.408,
+        "daytime": 2.132,
+        "evening": 2.719,
+        "night": 1.984
+      },
+      "name": "Ridge Approach",
+      "kind": "local"
+    },
+    {
+      "id": "h46_h47",
+      "from": "h46",
+      "to": "h47",
+      "distance_km": 0.844,
+      "travel_minutes": {
+        "morning": 2.708,
+        "daytime": 2.562,
+        "evening": 2.968,
+        "night": 2.207
+      },
+      "name": "Ridge Approach",
+      "kind": "local"
+    },
+    {
+      "id": "h47_h46",
+      "from": "h47",
+      "to": "h46",
+      "distance_km": 0.844,
+      "travel_minutes": {
+        "morning": 2.945,
+        "daytime": 2.399,
+        "evening": 3.009,
+        "night": 2.276
+      },
+      "name": "Ridge Approach",
+      "kind": "local"
+    },
+    {
+      "id": "h00_h10",
+      "from": "h00",
+      "to": "h10",
+      "distance_km": 1.054,
+      "travel_minutes": {
+        "morning": 3.658,
+        "daytime": 2.995,
+        "evening": 3.635,
+        "night": 2.758
+      },
+      "name": "Avalon Avenue",
+      "kind": "local"
+    },
+    {
+      "id": "h10_h00",
+      "from": "h10",
+      "to": "h00",
+      "distance_km": 1.054,
+      "travel_minutes": {
+        "morning": 3.729,
+        "daytime": 3.253,
+        "evening": 3.475,
+        "night": 2.592
+      },
+      "name": "Avalon Avenue",
+      "kind": "local"
+    },
+    {
+      "id": "h10_h20",
+      "from": "h10",
+      "to": "h20",
+      "distance_km": 0.878,
+      "travel_minutes": {
+        "morning": 3.017,
+        "daytime": 2.439,
+        "evening": 3.094,
+        "night": 2.313
+      },
+      "name": "Avalon Avenue",
+      "kind": "local"
+    },
+    {
+      "id": "h20_h10",
+      "from": "h20",
+      "to": "h10",
+      "distance_km": 0.878,
+      "travel_minutes": {
+        "morning": 3.027,
+        "daytime": 2.647,
+        "evening": 3.16,
+        "night": 2.196
+      },
+      "name": "Avalon Avenue",
+      "kind": "local"
+    },
+    {
+      "id": "h20_h30",
+      "from": "h20",
+      "to": "h30",
+      "distance_km": 0.768,
+      "travel_minutes": {
+        "morning": 2.577,
+        "daytime": 2.309,
+        "evening": 2.531,
+        "night": 2.001
+      },
+      "name": "Avalon Avenue",
+      "kind": "local"
+    },
+    {
+      "id": "h30_h20",
+      "from": "h30",
+      "to": "h20",
+      "distance_km": 0.768,
+      "travel_minutes": {
+        "morning": 2.599,
+        "daytime": 2.271,
+        "evening": 2.478,
+        "night": 2.086
+      },
+      "name": "Avalon Avenue",
+      "kind": "local"
+    },
+    {
+      "id": "h30_h40",
+      "from": "h30",
+      "to": "h40",
+      "distance_km": 0.799,
+      "travel_minutes": {
+        "morning": 2.821,
+        "daytime": 2.435,
+        "evening": 2.861,
+        "night": 1.948
+      },
+      "name": "Avalon Avenue",
+      "kind": "local"
+    },
+    {
+      "id": "h40_h30",
+      "from": "h40",
+      "to": "h30",
+      "distance_km": 0.799,
+      "travel_minutes": {
+        "morning": 2.698,
+        "daytime": 2.427,
+        "evening": 2.782,
+        "night": 2.171
+      },
+      "name": "Avalon Avenue",
+      "kind": "local"
+    },
+    {
+      "id": "h21_h31",
+      "from": "h21",
+      "to": "h31",
+      "distance_km": 0.742,
+      "travel_minutes": {
+        "morning": 2.461,
+        "daytime": 2.078,
+        "evening": 2.618,
+        "night": 1.986
+      },
+      "name": "Millwright Avenue",
+      "kind": "local"
+    },
+    {
+      "id": "h31_h21",
+      "from": "h31",
+      "to": "h21",
+      "distance_km": 0.742,
+      "travel_minutes": {
+        "morning": 2.46,
+        "daytime": 2.28,
+        "evening": 2.482,
+        "night": 2.025
+      },
+      "name": "Millwright Avenue",
+      "kind": "local"
+    },
+    {
+      "id": "h31_h41",
+      "from": "h31",
+      "to": "h41",
+      "distance_km": 0.877,
+      "travel_minutes": {
+        "morning": 2.789,
+        "daytime": 2.448,
+        "evening": 3.157,
+        "night": 2.338
+      },
+      "name": "Millwright Avenue",
+      "kind": "local"
+    },
+    {
+      "id": "h41_h31",
+      "from": "h41",
+      "to": "h31",
+      "distance_km": 0.877,
+      "travel_minutes": {
+        "morning": 2.832,
+        "daytime": 2.487,
+        "evening": 2.862,
+        "night": 2.139
+      },
+      "name": "Millwright Avenue",
+      "kind": "local"
+    },
+    {
+      "id": "h02_h12",
+      "from": "h02",
+      "to": "h12",
+      "distance_km": 0.817,
+      "travel_minutes": {
+        "morning": 2.305,
+        "daytime": 1.766,
+        "evening": 2.593,
+        "night": 1.476
+      },
+      "name": "Ferry Avenue",
+      "kind": "collector"
+    },
+    {
+      "id": "h12_h02",
+      "from": "h12",
+      "to": "h02",
+      "distance_km": 0.817,
+      "travel_minutes": {
+        "morning": 2.332,
+        "daytime": 1.848,
+        "evening": 2.582,
+        "night": 1.444
+      },
+      "name": "Ferry Avenue",
+      "kind": "collector"
+    },
+    {
+      "id": "h22_h32",
+      "from": "h22",
+      "to": "h32",
+      "distance_km": 0.887,
+      "travel_minutes": {
+        "morning": 2.433,
+        "daytime": 2.041,
+        "evening": 2.562,
+        "night": 1.699
+      },
+      "name": "Ferry Avenue",
+      "kind": "collector"
+    },
+    {
+      "id": "h32_h22",
+      "from": "h32",
+      "to": "h22",
+      "distance_km": 0.887,
+      "travel_minutes": {
+        "morning": 2.498,
+        "daytime": 1.967,
+        "evening": 2.782,
+        "night": 1.613
+      },
+      "name": "Ferry Avenue",
+      "kind": "collector"
+    },
+    {
+      "id": "h32_h42",
+      "from": "h32",
+      "to": "h42",
+      "distance_km": 0.847,
+      "travel_minutes": {
+        "morning": 2.526,
+        "daytime": 1.809,
+        "evening": 2.47,
+        "night": 1.525
+      },
+      "name": "Ferry Avenue",
+      "kind": "collector"
+    },
+    {
+      "id": "h42_h32",
+      "from": "h42",
+      "to": "h32",
+      "distance_km": 0.847,
+      "travel_minutes": {
+        "morning": 2.521,
+        "daytime": 1.87,
+        "evening": 2.666,
+        "night": 1.608
+      },
+      "name": "Ferry Avenue",
+      "kind": "collector"
+    },
+    {
+      "id": "h03_h13",
+      "from": "h03",
+      "to": "h13",
+      "distance_km": 0.815,
+      "travel_minutes": {
+        "morning": 2.315,
+        "daytime": 1.778,
+        "evening": 2.505,
+        "night": 1.525
+      },
+      "name": "Market Avenue",
+      "kind": "collector"
+    },
+    {
+      "id": "h13_h03",
+      "from": "h13",
+      "to": "h03",
+      "distance_km": 0.815,
+      "travel_minutes": {
+        "morning": 2.243,
+        "daytime": 1.78,
+        "evening": 2.331,
+        "night": 1.453
+      },
+      "name": "Market Avenue",
+      "kind": "collector"
+    },
+    {
+      "id": "h13_h23",
+      "from": "h13",
+      "to": "h23",
+      "distance_km": 0.903,
+      "travel_minutes": {
+        "morning": 2.506,
+        "daytime": 2.047,
+        "evening": 2.698,
+        "night": 1.744
+      },
+      "name": "Market Avenue",
+      "kind": "collector"
+    },
+    {
+      "id": "h23_h13",
+      "from": "h23",
+      "to": "h13",
+      "distance_km": 0.903,
+      "travel_minutes": {
+        "morning": 2.699,
+        "daytime": 2.092,
+        "evening": 2.869,
+        "night": 1.718
+      },
+      "name": "Market Avenue",
+      "kind": "collector"
+    },
+    {
+      "id": "h23_h33",
+      "from": "h23",
+      "to": "h33",
+      "distance_km": 0.934,
+      "travel_minutes": {
+        "morning": 2.524,
+        "daytime": 2.067,
+        "evening": 2.744,
+        "night": 1.625
+      },
+      "name": "Market Avenue",
+      "kind": "collector"
+    },
+    {
+      "id": "h33_h23",
+      "from": "h33",
+      "to": "h23",
+      "distance_km": 0.934,
+      "travel_minutes": {
+        "morning": 2.694,
+        "daytime": 2.007,
+        "evening": 2.939,
+        "night": 1.774
+      },
+      "name": "Market Avenue",
+      "kind": "collector"
+    },
+    {
+      "id": "h33_h43",
+      "from": "h33",
+      "to": "h43",
+      "distance_km": 0.992,
+      "travel_minutes": {
+        "morning": 2.687,
+        "daytime": 2.18,
+        "evening": 3.098,
+        "night": 1.906
+      },
+      "name": "Market Avenue",
+      "kind": "collector"
+    },
+    {
+      "id": "h43_h33",
+      "from": "h43",
+      "to": "h33",
+      "distance_km": 0.992,
+      "travel_minutes": {
+        "morning": 2.657,
+        "daytime": 2.113,
+        "evening": 2.971,
+        "night": 1.806
+      },
+      "name": "Market Avenue",
+      "kind": "collector"
+    },
+    {
+      "id": "h04_h14",
+      "from": "h04",
+      "to": "h14",
+      "distance_km": 0.786,
+      "travel_minutes": {
+        "morning": 2.556,
+        "daytime": 2.294,
+        "evening": 2.559,
+        "night": 2.06
+      },
+      "name": "Civic Avenue",
+      "kind": "local"
+    },
+    {
+      "id": "h14_h04",
+      "from": "h14",
+      "to": "h04",
+      "distance_km": 0.786,
+      "travel_minutes": {
+        "morning": 2.505,
+        "daytime": 2.186,
+        "evening": 2.711,
+        "night": 2.032
+      },
+      "name": "Civic Avenue",
+      "kind": "local"
+    },
+    {
+      "id": "h14_h24",
+      "from": "h14",
+      "to": "h24",
+      "distance_km": 0.852,
+      "travel_minutes": {
+        "morning": 2.978,
+        "daytime": 2.488,
+        "evening": 2.89,
+        "night": 2.112
+      },
+      "name": "Civic Avenue",
+      "kind": "local"
+    },
+    {
+      "id": "h24_h14",
+      "from": "h24",
+      "to": "h14",
+      "distance_km": 0.852,
+      "travel_minutes": {
+        "morning": 2.884,
+        "daytime": 2.655,
+        "evening": 3.018,
+        "night": 2.124
+      },
+      "name": "Civic Avenue",
+      "kind": "local"
+    },
+    {
+      "id": "h34_h44",
+      "from": "h34",
+      "to": "h44",
+      "distance_km": 0.999,
+      "travel_minutes": {
+        "morning": 3.158,
+        "daytime": 3.06,
+        "evening": 3.408,
+        "night": 2.717
+      },
+      "name": "Civic Avenue",
+      "kind": "local"
+    },
+    {
+      "id": "h44_h34",
+      "from": "h44",
+      "to": "h34",
+      "distance_km": 0.999,
+      "travel_minutes": {
+        "morning": 3.241,
+        "daytime": 2.786,
+        "evening": 3.581,
+        "night": 2.549
+      },
+      "name": "Civic Avenue",
+      "kind": "local"
+    },
+    {
+      "id": "h05_h15",
+      "from": "h05",
+      "to": "h15",
+      "distance_km": 0.838,
+      "travel_minutes": {
+        "morning": 2.305,
+        "daytime": 1.8,
+        "evening": 2.515,
+        "night": 1.45
+      },
+      "name": "Hospital Avenue",
+      "kind": "collector"
+    },
+    {
+      "id": "h15_h05",
+      "from": "h15",
+      "to": "h05",
+      "distance_km": 0.838,
+      "travel_minutes": {
+        "morning": 2.304,
+        "daytime": 1.894,
+        "evening": 2.623,
+        "night": 1.576
+      },
+      "name": "Hospital Avenue",
+      "kind": "collector"
+    },
+    {
+      "id": "h15_h25",
+      "from": "h15",
+      "to": "h25",
+      "distance_km": 1.006,
+      "travel_minutes": {
+        "morning": 2.993,
+        "daytime": 2.194,
+        "evening": 2.903,
+        "night": 1.723
+      },
+      "name": "Hospital Avenue",
+      "kind": "collector"
+    },
+    {
+      "id": "h25_h15",
+      "from": "h25",
+      "to": "h15",
+      "distance_km": 1.006,
+      "travel_minutes": {
+        "morning": 2.813,
+        "daytime": 2.219,
+        "evening": 2.997,
+        "night": 1.884
+      },
+      "name": "Hospital Avenue",
+      "kind": "collector"
+    },
+    {
+      "id": "h35_h45",
+      "from": "h35",
+      "to": "h45",
+      "distance_km": 0.919,
+      "travel_minutes": {
+        "morning": 2.562,
+        "daytime": 2.098,
+        "evening": 2.839,
+        "night": 1.62
+      },
+      "name": "Hospital Avenue",
+      "kind": "collector"
+    },
+    {
+      "id": "h45_h35",
+      "from": "h45",
+      "to": "h35",
+      "distance_km": 0.919,
+      "travel_minutes": {
+        "morning": 2.749,
+        "daytime": 2.007,
+        "evening": 2.633,
+        "night": 1.657
+      },
+      "name": "Hospital Avenue",
+      "kind": "collector"
+    },
+    {
+      "id": "h06_h16",
+      "from": "h06",
+      "to": "h16",
+      "distance_km": 0.985,
+      "travel_minutes": {
+        "morning": 3.23,
+        "daytime": 3.059,
+        "evening": 3.502,
+        "night": 2.451
+      },
+      "name": "Quay Avenue",
+      "kind": "local"
+    },
+    {
+      "id": "h16_h06",
+      "from": "h16",
+      "to": "h06",
+      "distance_km": 0.985,
+      "travel_minutes": {
+        "morning": 3.192,
+        "daytime": 2.931,
+        "evening": 3.311,
+        "night": 2.427
+      },
+      "name": "Quay Avenue",
+      "kind": "local"
+    },
+    {
+      "id": "h16_h26",
+      "from": "h16",
+      "to": "h26",
+      "distance_km": 0.938,
+      "travel_minutes": {
+        "morning": 3.081,
+        "daytime": 2.858,
+        "evening": 3.308,
+        "night": 2.508
+      },
+      "name": "Quay Avenue",
+      "kind": "local"
+    },
+    {
+      "id": "h26_h16",
+      "from": "h26",
+      "to": "h16",
+      "distance_km": 0.938,
+      "travel_minutes": {
+        "morning": 3.04,
+        "daytime": 2.743,
+        "evening": 3.048,
+        "night": 2.424
+      },
+      "name": "Quay Avenue",
+      "kind": "local"
+    },
+    {
+      "id": "h26_h36",
+      "from": "h26",
+      "to": "h36",
+      "distance_km": 0.89,
+      "travel_minutes": {
+        "morning": 2.914,
+        "daytime": 2.534,
+        "evening": 3.034,
+        "night": 2.193
+      },
+      "name": "Quay Avenue",
+      "kind": "local"
+    },
+    {
+      "id": "h36_h26",
+      "from": "h36",
+      "to": "h26",
+      "distance_km": 0.89,
+      "travel_minutes": {
+        "morning": 2.999,
+        "daytime": 2.548,
+        "evening": 3.177,
+        "night": 2.305
+      },
+      "name": "Quay Avenue",
+      "kind": "local"
+    },
+    {
+      "id": "h36_h46",
+      "from": "h36",
+      "to": "h46",
+      "distance_km": 0.863,
+      "travel_minutes": {
+        "morning": 3.017,
+        "daytime": 2.464,
+        "evening": 2.825,
+        "night": 2.106
+      },
+      "name": "Quay Avenue",
+      "kind": "local"
+    },
+    {
+      "id": "h46_h36",
+      "from": "h46",
+      "to": "h36",
+      "distance_km": 0.863,
+      "travel_minutes": {
+        "morning": 2.758,
+        "daytime": 2.51,
+        "evening": 3.034,
+        "night": 2.189
+      },
+      "name": "Quay Avenue",
+      "kind": "local"
+    },
+    {
+      "id": "h07_h17",
+      "from": "h07",
+      "to": "h17",
+      "distance_km": 1.058,
+      "travel_minutes": {
+        "morning": 3.692,
+        "daytime": 3.235,
+        "evening": 3.651,
+        "night": 2.901
+      },
+      "name": "Eastwatch Avenue",
+      "kind": "local"
+    },
+    {
+      "id": "h17_h07",
+      "from": "h17",
+      "to": "h07",
+      "distance_km": 1.058,
+      "travel_minutes": {
+        "morning": 3.513,
+        "daytime": 3.199,
+        "evening": 3.591,
+        "night": 2.816
+      },
+      "name": "Eastwatch Avenue",
+      "kind": "local"
+    },
+    {
+      "id": "h17_h27",
+      "from": "h17",
+      "to": "h27",
+      "distance_km": 0.861,
+      "travel_minutes": {
+        "morning": 2.93,
+        "daytime": 2.609,
+        "evening": 3.073,
+        "night": 2.198
+      },
+      "name": "Eastwatch Avenue",
+      "kind": "local"
+    },
+    {
+      "id": "h27_h17",
+      "from": "h27",
+      "to": "h17",
+      "distance_km": 0.861,
+      "travel_minutes": {
+        "morning": 2.884,
+        "daytime": 2.624,
+        "evening": 2.892,
+        "night": 2.129
+      },
+      "name": "Eastwatch Avenue",
+      "kind": "local"
+    },
+    {
+      "id": "h27_h37",
+      "from": "h27",
+      "to": "h37",
+      "distance_km": 0.855,
+      "travel_minutes": {
+        "morning": 2.889,
+        "daytime": 2.57,
+        "evening": 2.887,
+        "night": 2.287
+      },
+      "name": "Eastwatch Avenue",
+      "kind": "local"
+    },
+    {
+      "id": "h37_h27",
+      "from": "h37",
+      "to": "h27",
+      "distance_km": 0.855,
+      "travel_minutes": {
+        "morning": 2.774,
+        "daytime": 2.631,
+        "evening": 3.042,
+        "night": 2.236
+      },
+      "name": "Eastwatch Avenue",
+      "kind": "local"
+    },
+    {
+      "id": "h00_h11",
+      "from": "h00",
+      "to": "h11",
+      "distance_km": 1.505,
+      "travel_minutes": {
+        "morning": 5.86,
+        "daytime": 5.534,
+        "evening": 6.146,
+        "night": 5.064
+      },
+      "name": "Switchback Cut",
+      "kind": "lane"
+    },
+    {
+      "id": "h11_h00",
+      "from": "h11",
+      "to": "h00",
+      "distance_km": 1.505,
+      "travel_minutes": {
+        "morning": 6.242,
+        "daytime": 5.496,
+        "evening": 5.928,
+        "night": 4.838
+      },
+      "name": "Switchback Cut",
+      "kind": "lane"
+    },
+    {
+      "id": "h03_h12",
+      "from": "h03",
+      "to": "h12",
+      "distance_km": 1.12,
+      "travel_minutes": {
+        "morning": 4.587,
+        "daytime": 4.142,
+        "evening": 4.812,
+        "night": 3.686
+      },
+      "name": "Switchback Cut",
+      "kind": "lane"
+    },
+    {
+      "id": "h12_h03",
+      "from": "h12",
+      "to": "h03",
+      "distance_km": 1.12,
+      "travel_minutes": {
+        "morning": 4.498,
+        "daytime": 4.178,
+        "evening": 4.362,
+        "night": 3.894
+      },
+      "name": "Switchback Cut",
+      "kind": "lane"
+    },
+    {
+      "id": "h04_h15",
+      "from": "h04",
+      "to": "h15",
+      "distance_km": 1.106,
+      "travel_minutes": {
+        "morning": 4.595,
+        "daytime": 4.256,
+        "evening": 4.53,
+        "night": 3.897
+      },
+      "name": "Switchback Cut",
+      "kind": "lane"
+    },
+    {
+      "id": "h15_h04",
+      "from": "h15",
+      "to": "h04",
+      "distance_km": 1.106,
+      "travel_minutes": {
+        "morning": 4.192,
+        "daytime": 3.887,
+        "evening": 4.243,
+        "night": 3.63
+      },
+      "name": "Switchback Cut",
+      "kind": "lane"
+    },
+    {
+      "id": "h11_h22",
+      "from": "h11",
+      "to": "h22",
+      "distance_km": 0.835,
+      "travel_minutes": {
+        "morning": 3.212,
+        "daytime": 2.933,
+        "evening": 3.21,
+        "night": 2.979
+      },
+      "name": "Switchback Cut",
+      "kind": "lane"
+    },
+    {
+      "id": "h22_h11",
+      "from": "h22",
+      "to": "h11",
+      "distance_km": 0.835,
+      "travel_minutes": {
+        "morning": 3.499,
+        "daytime": 2.934,
+        "evening": 3.276,
+        "night": 3.012
+      },
+      "name": "Switchback Cut",
+      "kind": "lane"
+    },
+    {
+      "id": "h15_h26",
+      "from": "h15",
+      "to": "h26",
+      "distance_km": 1.415,
+      "travel_minutes": {
+        "morning": 5.966,
+        "daytime": 5.006,
+        "evening": 5.475,
+        "night": 4.909
+      },
+      "name": "Switchback Cut",
+      "kind": "lane"
+    },
+    {
+      "id": "h26_h15",
+      "from": "h26",
+      "to": "h15",
+      "distance_km": 1.415,
+      "travel_minutes": {
+        "morning": 5.956,
+        "daytime": 5.387,
+        "evening": 5.566,
+        "night": 5.055
+      },
+      "name": "Switchback Cut",
+      "kind": "lane"
+    },
+    {
+      "id": "h17_h26",
+      "from": "h17",
+      "to": "h26",
+      "distance_km": 1.189,
+      "travel_minutes": {
+        "morning": 4.836,
+        "daytime": 4.483,
+        "evening": 4.632,
+        "night": 3.993
+      },
+      "name": "Switchback Cut",
+      "kind": "lane"
+    },
+    {
+      "id": "h26_h17",
+      "from": "h26",
+      "to": "h17",
+      "distance_km": 1.189,
+      "travel_minutes": {
+        "morning": 4.818,
+        "daytime": 4.59,
+        "evening": 4.621,
+        "night": 4.075
+      },
+      "name": "Switchback Cut",
+      "kind": "lane"
+    },
+    {
+      "id": "h21_h30",
+      "from": "h21",
+      "to": "h30",
+      "distance_km": 1.119,
+      "travel_minutes": {
+        "morning": 4.261,
+        "daytime": 4.296,
+        "evening": 4.759,
+        "night": 3.808
+      },
+      "name": "Switchback Cut",
+      "kind": "lane"
+    },
+    {
+      "id": "h30_h21",
+      "from": "h30",
+      "to": "h21",
+      "distance_km": 1.119,
+      "travel_minutes": {
+        "morning": 4.485,
+        "daytime": 4.12,
+        "evening": 4.601,
+        "night": 3.923
+      },
+      "name": "Switchback Cut",
+      "kind": "lane"
+    },
+    {
+      "id": "h22_h33",
+      "from": "h22",
+      "to": "h33",
+      "distance_km": 1.341,
+      "travel_minutes": {
+        "morning": 5.478,
+        "daytime": 4.692,
+        "evening": 5.779,
+        "night": 4.814
+      },
+      "name": "Switchback Cut",
+      "kind": "lane"
+    },
+    {
+      "id": "h33_h22",
+      "from": "h33",
+      "to": "h22",
+      "distance_km": 1.341,
+      "travel_minutes": {
+        "morning": 5.098,
+        "daytime": 5.187,
+        "evening": 5.627,
+        "night": 4.537
+      },
+      "name": "Switchback Cut",
+      "kind": "lane"
+    },
+    {
+      "id": "h26_h35",
+      "from": "h26",
+      "to": "h35",
+      "distance_km": 1.147,
+      "travel_minutes": {
+        "morning": 4.428,
+        "daytime": 4.444,
+        "evening": 4.876,
+        "night": 3.975
+      },
+      "name": "Switchback Cut",
+      "kind": "lane"
+    },
+    {
+      "id": "h35_h26",
+      "from": "h35",
+      "to": "h26",
+      "distance_km": 1.147,
+      "travel_minutes": {
+        "morning": 4.387,
+        "daytime": 4.447,
+        "evening": 4.569,
+        "night": 4.015
+      },
+      "name": "Switchback Cut",
+      "kind": "lane"
+    },
+    {
+      "id": "h26_h37",
+      "from": "h26",
+      "to": "h37",
+      "distance_km": 1.308,
+      "travel_minutes": {
+        "morning": 5.499,
+        "daytime": 4.986,
+        "evening": 5.074,
+        "night": 4.621
+      },
+      "name": "Switchback Cut",
+      "kind": "lane"
+    },
+    {
+      "id": "h37_h26",
+      "from": "h37",
+      "to": "h26",
+      "distance_km": 1.308,
+      "travel_minutes": {
+        "morning": 5.384,
+        "daytime": 4.633,
+        "evening": 5.418,
+        "night": 4.21
+      },
+      "name": "Switchback Cut",
+      "kind": "lane"
+    },
+    {
+      "id": "h33_h44",
+      "from": "h33",
+      "to": "h44",
+      "distance_km": 1.461,
+      "travel_minutes": {
+        "morning": 5.569,
+        "daytime": 5.131,
+        "evening": 6.303,
+        "night": 4.932
+      },
+      "name": "Switchback Cut",
+      "kind": "lane"
+    },
+    {
+      "id": "h44_h33",
+      "from": "h44",
+      "to": "h33",
+      "distance_km": 1.461,
+      "travel_minutes": {
+        "morning": 6.029,
+        "daytime": 5.451,
+        "evening": 6.225,
+        "night": 4.913
+      },
+      "name": "Switchback Cut",
+      "kind": "lane"
+    },
+    {
+      "id": "h35_h44",
+      "from": "h35",
+      "to": "h44",
+      "distance_km": 1.267,
+      "travel_minutes": {
+        "morning": 5.0,
+        "daytime": 4.891,
+        "evening": 4.88,
+        "night": 4.238
+      },
+      "name": "Switchback Cut",
+      "kind": "lane"
+    },
+    {
+      "id": "h44_h35",
+      "from": "h44",
+      "to": "h35",
+      "distance_km": 1.267,
+      "travel_minutes": {
+        "morning": 4.921,
+        "daytime": 4.606,
+        "evening": 5.456,
+        "night": 4.557
+      },
+      "name": "Switchback Cut",
+      "kind": "lane"
+    },
+    {
+      "id": "hr0_hr1",
+      "from": "hr0",
+      "to": "hr1",
+      "distance_km": 1.451,
+      "travel_minutes": {
+        "morning": 4.093,
+        "daytime": 3.382,
+        "evening": 4.516,
+        "night": 2.53
+      },
+      "name": "North Ridge Road",
+      "kind": "collector"
+    },
+    {
+      "id": "hr1_hr0",
+      "from": "hr1",
+      "to": "hr0",
+      "distance_km": 1.451,
+      "travel_minutes": {
+        "morning": 4.208,
+        "daytime": 3.169,
+        "evening": 4.299,
+        "night": 2.693
+      },
+      "name": "North Ridge Road",
+      "kind": "collector"
+    },
+    {
+      "id": "hr1_hr2",
+      "from": "hr1",
+      "to": "hr2",
+      "distance_km": 1.549,
+      "travel_minutes": {
+        "morning": 4.537,
+        "daytime": 3.564,
+        "evening": 4.435,
+        "night": 2.938
+      },
+      "name": "North Ridge Road",
+      "kind": "collector"
+    },
+    {
+      "id": "hr2_hr1",
+      "from": "hr2",
+      "to": "hr1",
+      "distance_km": 1.549,
+      "travel_minutes": {
+        "morning": 4.437,
+        "daytime": 3.268,
+        "evening": 4.531,
+        "night": 2.887
+      },
+      "name": "North Ridge Road",
+      "kind": "collector"
+    },
+    {
+      "id": "hr2_hr3",
+      "from": "hr2",
+      "to": "hr3",
+      "distance_km": 1.468,
+      "travel_minutes": {
+        "morning": 4.232,
+        "daytime": 3.42,
+        "evening": 4.38,
+        "night": 2.69
+      },
+      "name": "North Ridge Road",
+      "kind": "collector"
+    },
+    {
+      "id": "hr3_hr2",
+      "from": "hr3",
+      "to": "hr2",
+      "distance_km": 1.468,
+      "travel_minutes": {
+        "morning": 3.962,
+        "daytime": 3.28,
+        "evening": 4.435,
+        "night": 2.695
+      },
+      "name": "North Ridge Road",
+      "kind": "collector"
+    },
+    {
+      "id": "hr3_hr4",
+      "from": "hr3",
+      "to": "hr4",
+      "distance_km": 1.413,
+      "travel_minutes": {
+        "morning": 3.923,
+        "daytime": 2.975,
+        "evening": 4.175,
+        "night": 2.434
+      },
+      "name": "North Ridge Road",
+      "kind": "collector"
+    },
+    {
+      "id": "hr4_hr3",
+      "from": "hr4",
+      "to": "hr3",
+      "distance_km": 1.413,
+      "travel_minutes": {
+        "morning": 3.831,
+        "daytime": 3.158,
+        "evening": 4.322,
+        "night": 2.471
+      },
+      "name": "North Ridge Road",
+      "kind": "collector"
+    },
+    {
+      "id": "hr0_h40",
+      "from": "hr0",
+      "to": "h40",
+      "distance_km": 0.808,
+      "travel_minutes": {
+        "morning": 2.803,
+        "daytime": 2.32,
+        "evening": 2.746,
+        "night": 2.042
+      },
+      "name": "Ridge Connector",
+      "kind": "local"
+    },
+    {
+      "id": "h40_hr0",
+      "from": "h40",
+      "to": "hr0",
+      "distance_km": 0.808,
+      "travel_minutes": {
+        "morning": 2.753,
+        "daytime": 2.368,
+        "evening": 2.812,
+        "night": 2.182
+      },
+      "name": "Ridge Connector",
+      "kind": "local"
+    },
+    {
+      "id": "hr1_h42",
+      "from": "hr1",
+      "to": "h42",
+      "distance_km": 1.045,
+      "travel_minutes": {
+        "morning": 3.606,
+        "daytime": 3.179,
+        "evening": 3.377,
+        "night": 2.593
+      },
+      "name": "Ridge Connector",
+      "kind": "local"
+    },
+    {
+      "id": "h42_hr1",
+      "from": "h42",
+      "to": "hr1",
+      "distance_km": 1.045,
+      "travel_minutes": {
+        "morning": 3.409,
+        "daytime": 3.141,
+        "evening": 3.612,
+        "night": 2.734
+      },
+      "name": "Ridge Connector",
+      "kind": "local"
+    },
+    {
+      "id": "hr2_h43",
+      "from": "hr2",
+      "to": "h43",
+      "distance_km": 0.755,
+      "travel_minutes": {
+        "morning": 2.397,
+        "daytime": 2.161,
+        "evening": 2.479,
+        "night": 1.963
+      },
+      "name": "Ridge Connector",
+      "kind": "local"
+    },
+    {
+      "id": "h43_hr2",
+      "from": "h43",
+      "to": "hr2",
+      "distance_km": 0.755,
+      "travel_minutes": {
+        "morning": 2.618,
+        "daytime": 2.162,
+        "evening": 2.653,
+        "night": 1.925
+      },
+      "name": "Ridge Connector",
+      "kind": "local"
+    },
+    {
+      "id": "hr3_h45",
+      "from": "hr3",
+      "to": "h45",
+      "distance_km": 0.764,
+      "travel_minutes": {
+        "morning": 2.702,
+        "daytime": 2.133,
+        "evening": 2.643,
+        "night": 2.036
+      },
+      "name": "Ridge Connector",
+      "kind": "local"
+    },
+    {
+      "id": "h45_hr3",
+      "from": "h45",
+      "to": "hr3",
+      "distance_km": 0.764,
+      "travel_minutes": {
+        "morning": 2.707,
+        "daytime": 2.358,
+        "evening": 2.593,
+        "night": 2.051
+      },
+      "name": "Ridge Connector",
+      "kind": "local"
+    },
+    {
+      "id": "hr4_h47",
+      "from": "hr4",
+      "to": "h47",
+      "distance_km": 0.686,
+      "travel_minutes": {
+        "morning": 2.247,
+        "daytime": 1.934,
+        "evening": 2.349,
+        "night": 1.792
+      },
+      "name": "Ridge Connector",
+      "kind": "local"
+    },
+    {
+      "id": "h47_hr4",
+      "from": "h47",
+      "to": "hr4",
+      "distance_km": 0.686,
+      "travel_minutes": {
+        "morning": 2.188,
+        "daytime": 1.915,
+        "evening": 2.464,
+        "night": 1.711
+      },
+      "name": "Ridge Connector",
+      "kind": "local"
+    }
+  ],
+  "stations": [
+    {
+      "id": "avalon_homes",
+      "name": "Avalon Homes",
+      "kind": "residential",
+      "node_id": "h00",
+      "available": 28,
+      "target": 16
+    },
+    {
+      "id": "millwright_depot",
+      "name": "Millwright Depot",
+      "kind": "industrial",
+      "node_id": "h07",
+      "available": 24,
+      "target": 12
+    },
+    {
+      "id": "ferry_terminal",
+      "name": "Volga Ferry Terminal",
+      "kind": "transit",
+      "node_id": "h20",
+      "available": 22,
+      "target": 10
+    },
+    {
+      "id": "old_market",
+      "name": "Old Market Arches",
+      "kind": "retail",
+      "node_id": "h22",
+      "available": 20,
+      "target": 10
+    },
+    {
+      "id": "civic_center",
+      "name": "Civic Center Steps",
+      "kind": "civic",
+      "node_id": "h33",
+      "available": 18,
+      "target": 10
+    },
+    {
+      "id": "university_hill",
+      "name": "University Hill Court",
+      "kind": "university",
+      "node_id": "hr2",
+      "available": 6,
+      "target": 20
+    },
+    {
+      "id": "innovation_quay",
+      "name": "Innovation Quay",
+      "kind": "office",
+      "node_id": "h27",
+      "available": 6,
+      "target": 18
+    },
+    {
+      "id": "general_hospital",
+      "name": "General Hospital Gate",
+      "kind": "hospital",
+      "node_id": "h35",
+      "available": 6,
+      "target": 16
+    },
+    {
+      "id": "stadium_gate",
+      "name": "Heights Stadium Gate",
+      "kind": "leisure",
+      "node_id": "h17",
+      "available": 8,
+      "target": 18
+    },
+    {
+      "id": "theater_square",
+      "name": "Theater Square",
+      "kind": "culture",
+      "node_id": "h13",
+      "available": 6,
+      "target": 14
+    },
+    {
+      "id": "riverside_flats",
+      "name": "Riverside Flats",
+      "kind": "residential",
+      "node_id": "h30",
+      "available": 16,
+      "target": 16
+    },
+    {
+      "id": "botanic_garden",
+      "name": "Botanic Garden Gate",
+      "kind": "park",
+      "node_id": "hr4",
+      "available": 14,
+      "target": 14
+    },
+    {
+      "id": "north_market",
+      "name": "North Ridge Market",
+      "kind": "retail",
+      "node_id": "hr0",
+      "available": 16,
+      "target": 16
+    },
+    {
+      "id": "south_campus",
+      "name": "South Campus Green",
+      "kind": "university",
+      "node_id": "h03",
+      "available": 10,
+      "target": 10
+    }
+  ],
+  "trucks": [
+    {
+      "id": "van_01",
+      "start_node_id": "h00",
+      "capacity": 10,
+      "initial_load": 0
+    },
+    {
+      "id": "van_02",
+      "start_node_id": "h07",
+      "capacity": 10,
+      "initial_load": 0
+    },
+    {
+      "id": "van_03",
+      "start_node_id": "h20",
+      "capacity": 10,
+      "initial_load": 0
+    },
+    {
+      "id": "van_04",
+      "start_node_id": "h22",
+      "capacity": 10,
+      "initial_load": 0
+    },
+    {
+      "id": "van_05",
+      "start_node_id": "h33",
+      "capacity": 10,
+      "initial_load": 0
+    }
+  ],
+  "events": [
+    {
+      "at_minute": 18.0,
+      "edge_ids": [
+        "h23_h24",
+        "h24_h23"
+      ],
+      "reason": "planned reconstruction of the Central Spine bridge span"
+    }
+  ],
+  "origin": {
+    "type": "original",
+    "generator": "benchmarks/generate.py",
+    "generator_version": 1,
+    "note": "Original schematic urban network authored for Switchyard; not derived from external benchmark files or map data."
+  },
+  "geography": {
+    "inspiration": "a terraced river city with ridge estates, diagonal switchbacks and a congested central spine",
+    "waterway": {
+      "name": "Volga Backwater",
+      "points": [
+        [
+          -0.2,
+          -0.25
+        ],
+        [
+          1.7,
+          0.05
+        ],
+        [
+          3.6,
+          -0.1
+        ],
+        [
+          5.9,
+          0.18
+        ]
+      ]
+    },
+    "major_road": {
+      "name": "Central Spine",
+      "closed_span": [
+        "h23_h24",
+        "h24_h23"
+      ]
+    }
+  }
+}

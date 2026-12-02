@@ -1,0 +1,704 @@
+{
+  "version": 2,
+  "id": "stress_impossible_deadline_daytime",
+  "title": "Impossible deadline control",
+  "difficulty": "stress",
+  "period": "daytime",
+  "day_type": "weekday",
+  "synthetic": true,
+  "distance_model": "weighted_graph",
+  "seed": 408,
+  "deadline_minutes": 2.0,
+  "nodes": [
+    {
+      "id": "w0",
+      "x_km": 0.0,
+      "y_km": 0.8,
+      "district": "west bank"
+    },
+    {
+      "id": "w1",
+      "x_km": 1.1,
+      "y_km": 0.85,
+      "district": "west bank"
+    },
+    {
+      "id": "c0",
+      "x_km": 1.9,
+      "y_km": 0.8,
+      "district": "central"
+    },
+    {
+      "id": "c1",
+      "x_km": 2.8,
+      "y_km": 0.8,
+      "district": "central"
+    },
+    {
+      "id": "e0",
+      "x_km": 3.6,
+      "y_km": 0.85,
+      "district": "east bank"
+    },
+    {
+      "id": "e1",
+      "x_km": 4.5,
+      "y_km": 0.8,
+      "district": "east bank"
+    },
+    {
+      "id": "n0",
+      "x_km": 1.9,
+      "y_km": 1.65,
+      "district": "north detour"
+    },
+    {
+      "id": "n1",
+      "x_km": 2.8,
+      "y_km": 1.75,
+      "district": "north detour"
+    },
+    {
+      "id": "s0",
+      "x_km": 1.9,
+      "y_km": 0.0,
+      "district": "south detour"
+    },
+    {
+      "id": "s1",
+      "x_km": 2.8,
+      "y_km": 0.02,
+      "district": "south detour"
+    },
+    {
+      "id": "x0",
+      "x_km": 1.9,
+      "y_km": 2.4,
+      "district": "high detour"
+    },
+    {
+      "id": "x1",
+      "x_km": 2.8,
+      "y_km": 2.45,
+      "district": "high detour"
+    },
+    {
+      "id": "iso",
+      "x_km": 4.8,
+      "y_km": 1.55,
+      "district": "island"
+    },
+    {
+      "id": "far",
+      "x_km": 4.95,
+      "y_km": 0.1,
+      "district": "far shore"
+    }
+  ],
+  "edges": [
+    {
+      "id": "w0_w1",
+      "from": "w0",
+      "to": "w1",
+      "distance_km": 1.189,
+      "travel_minutes": {
+        "morning": 3.141,
+        "daytime": 2.013,
+        "evening": 3.312,
+        "night": 1.605
+      },
+      "name": "Control Boulevard",
+      "kind": "arterial"
+    },
+    {
+      "id": "w1_w0",
+      "from": "w1",
+      "to": "w0",
+      "distance_km": 1.189,
+      "travel_minutes": {
+        "morning": 2.912,
+        "daytime": 2.09,
+        "evening": 3.162,
+        "night": 1.613
+      },
+      "name": "Control Boulevard",
+      "kind": "arterial"
+    },
+    {
+      "id": "w1_c0",
+      "from": "w1",
+      "to": "c0",
+      "distance_km": 0.844,
+      "travel_minutes": {
+        "morning": 2.252,
+        "daytime": 1.486,
+        "evening": 2.409,
+        "night": 1.146
+      },
+      "name": "Control Boulevard",
+      "kind": "arterial"
+    },
+    {
+      "id": "c0_w1",
+      "from": "c0",
+      "to": "w1",
+      "distance_km": 0.844,
+      "travel_minutes": {
+        "morning": 2.151,
+        "daytime": 1.491,
+        "evening": 2.284,
+        "night": 1.044
+      },
+      "name": "Control Boulevard",
+      "kind": "arterial"
+    },
+    {
+      "id": "c0_c1",
+      "from": "c0",
+      "to": "c1",
+      "distance_km": 0.954,
+      "travel_minutes": {
+        "morning": 2.473,
+        "daytime": 1.734,
+        "evening": 2.527,
+        "night": 1.292
+      },
+      "name": "Control Boulevard",
+      "kind": "arterial",
+      "major": true
+    },
+    {
+      "id": "c1_c0",
+      "from": "c1",
+      "to": "c0",
+      "distance_km": 0.954,
+      "travel_minutes": {
+        "morning": 2.316,
+        "daytime": 1.667,
+        "evening": 2.587,
+        "night": 1.316
+      },
+      "name": "Control Boulevard",
+      "kind": "arterial",
+      "major": true
+    },
+    {
+      "id": "c1_e0",
+      "from": "c1",
+      "to": "e0",
+      "distance_km": 0.875,
+      "travel_minutes": {
+        "morning": 2.227,
+        "daytime": 1.499,
+        "evening": 2.509,
+        "night": 1.179
+      },
+      "name": "Control Boulevard",
+      "kind": "arterial"
+    },
+    {
+      "id": "e0_c1",
+      "from": "e0",
+      "to": "c1",
+      "distance_km": 0.875,
+      "travel_minutes": {
+        "morning": 2.306,
+        "daytime": 1.432,
+        "evening": 2.486,
+        "night": 1.194
+      },
+      "name": "Control Boulevard",
+      "kind": "arterial"
+    },
+    {
+      "id": "e0_e1",
+      "from": "e0",
+      "to": "e1",
+      "distance_km": 0.953,
+      "travel_minutes": {
+        "morning": 2.387,
+        "daytime": 1.593,
+        "evening": 2.585,
+        "night": 1.249
+      },
+      "name": "Control Boulevard",
+      "kind": "arterial"
+    },
+    {
+      "id": "e1_e0",
+      "from": "e1",
+      "to": "e0",
+      "distance_km": 0.953,
+      "travel_minutes": {
+        "morning": 2.384,
+        "daytime": 1.666,
+        "evening": 2.643,
+        "night": 1.242
+      },
+      "name": "Control Boulevard",
+      "kind": "arterial"
+    },
+    {
+      "id": "c0_n0",
+      "from": "c0",
+      "to": "n0",
+      "distance_km": 0.932,
+      "travel_minutes": {
+        "morning": 2.507,
+        "daytime": 2.057,
+        "evening": 2.777,
+        "night": 1.606
+      },
+      "name": "North Detour",
+      "kind": "collector"
+    },
+    {
+      "id": "n0_c0",
+      "from": "n0",
+      "to": "c0",
+      "distance_km": 0.932,
+      "travel_minutes": {
+        "morning": 2.644,
+        "daytime": 2.098,
+        "evening": 2.733,
+        "night": 1.709
+      },
+      "name": "North Detour",
+      "kind": "collector"
+    },
+    {
+      "id": "n0_n1",
+      "from": "n0",
+      "to": "n1",
+      "distance_km": 0.936,
+      "travel_minutes": {
+        "morning": 2.611,
+        "daytime": 2.204,
+        "evening": 2.855,
+        "night": 1.75
+      },
+      "name": "North Detour",
+      "kind": "collector"
+    },
+    {
+      "id": "n1_n0",
+      "from": "n1",
+      "to": "n0",
+      "distance_km": 0.936,
+      "travel_minutes": {
+        "morning": 2.633,
+        "daytime": 2.144,
+        "evening": 2.652,
+        "night": 1.648
+      },
+      "name": "North Detour",
+      "kind": "collector"
+    },
+    {
+      "id": "n1_c1",
+      "from": "n1",
+      "to": "c1",
+      "distance_km": 0.989,
+      "travel_minutes": {
+        "morning": 2.847,
+        "daytime": 2.261,
+        "evening": 2.946,
+        "night": 1.772
+      },
+      "name": "North Detour",
+      "kind": "collector"
+    },
+    {
+      "id": "c1_n1",
+      "from": "c1",
+      "to": "n1",
+      "distance_km": 0.989,
+      "travel_minutes": {
+        "morning": 2.757,
+        "daytime": 2.106,
+        "evening": 2.826,
+        "night": 1.9
+      },
+      "name": "North Detour",
+      "kind": "collector"
+    },
+    {
+      "id": "c0_s0",
+      "from": "c0",
+      "to": "s0",
+      "distance_km": 0.851,
+      "travel_minutes": {
+        "morning": 2.319,
+        "daytime": 1.96,
+        "evening": 2.639,
+        "night": 1.544
+      },
+      "name": "South Detour",
+      "kind": "collector"
+    },
+    {
+      "id": "s0_c0",
+      "from": "s0",
+      "to": "c0",
+      "distance_km": 0.851,
+      "travel_minutes": {
+        "morning": 2.558,
+        "daytime": 1.795,
+        "evening": 2.666,
+        "night": 1.519
+      },
+      "name": "South Detour",
+      "kind": "collector"
+    },
+    {
+      "id": "s0_s1",
+      "from": "s0",
+      "to": "s1",
+      "distance_km": 0.979,
+      "travel_minutes": {
+        "morning": 2.754,
+        "daytime": 2.061,
+        "evening": 2.873,
+        "night": 1.7
+      },
+      "name": "South Detour",
+      "kind": "collector"
+    },
+    {
+      "id": "s1_s0",
+      "from": "s1",
+      "to": "s0",
+      "distance_km": 0.979,
+      "travel_minutes": {
+        "morning": 2.722,
+        "daytime": 2.187,
+        "evening": 3.063,
+        "night": 1.874
+      },
+      "name": "South Detour",
+      "kind": "collector"
+    },
+    {
+      "id": "s1_c1",
+      "from": "s1",
+      "to": "c1",
+      "distance_km": 0.825,
+      "travel_minutes": {
+        "morning": 2.447,
+        "daytime": 1.796,
+        "evening": 2.558,
+        "night": 1.453
+      },
+      "name": "South Detour",
+      "kind": "collector"
+    },
+    {
+      "id": "c1_s1",
+      "from": "c1",
+      "to": "s1",
+      "distance_km": 0.825,
+      "travel_minutes": {
+        "morning": 2.286,
+        "daytime": 1.879,
+        "evening": 2.49,
+        "night": 1.448
+      },
+      "name": "South Detour",
+      "kind": "collector"
+    },
+    {
+      "id": "c0_x0",
+      "from": "c0",
+      "to": "x0",
+      "distance_km": 1.676,
+      "travel_minutes": {
+        "morning": 6.542,
+        "daytime": 6.033,
+        "evening": 6.788,
+        "night": 5.482
+      },
+      "name": "High Water Detour",
+      "kind": "lane"
+    },
+    {
+      "id": "x0_c0",
+      "from": "x0",
+      "to": "c0",
+      "distance_km": 1.676,
+      "travel_minutes": {
+        "morning": 6.874,
+        "daytime": 6.535,
+        "evening": 6.746,
+        "night": 5.491
+      },
+      "name": "High Water Detour",
+      "kind": "lane"
+    },
+    {
+      "id": "x0_x1",
+      "from": "x0",
+      "to": "x1",
+      "distance_km": 0.945,
+      "travel_minutes": {
+        "morning": 3.685,
+        "daytime": 3.68,
+        "evening": 4.031,
+        "night": 3.296
+      },
+      "name": "High Water Detour",
+      "kind": "lane"
+    },
+    {
+      "id": "x1_x0",
+      "from": "x1",
+      "to": "x0",
+      "distance_km": 0.945,
+      "travel_minutes": {
+        "morning": 3.812,
+        "daytime": 3.361,
+        "evening": 3.649,
+        "night": 3.227
+      },
+      "name": "High Water Detour",
+      "kind": "lane"
+    },
+    {
+      "id": "x1_c1",
+      "from": "x1",
+      "to": "c1",
+      "distance_km": 1.766,
+      "travel_minutes": {
+        "morning": 7.042,
+        "daytime": 6.748,
+        "evening": 7.503,
+        "night": 6.37
+      },
+      "name": "High Water Detour",
+      "kind": "lane"
+    },
+    {
+      "id": "c1_x1",
+      "from": "c1",
+      "to": "x1",
+      "distance_km": 1.766,
+      "travel_minutes": {
+        "morning": 6.996,
+        "daytime": 6.344,
+        "evening": 7.526,
+        "night": 5.798
+      },
+      "name": "High Water Detour",
+      "kind": "lane"
+    },
+    {
+      "id": "w1_n0",
+      "from": "w1",
+      "to": "n0",
+      "distance_km": 1.211,
+      "travel_minutes": {
+        "morning": 4.163,
+        "daytime": 3.664,
+        "evening": 4.121,
+        "night": 3.304
+      },
+      "name": "West Rise",
+      "kind": "local"
+    },
+    {
+      "id": "n0_w1",
+      "from": "n0",
+      "to": "w1",
+      "distance_km": 1.211,
+      "travel_minutes": {
+        "morning": 4.207,
+        "daytime": 3.774,
+        "evening": 4.355,
+        "night": 3.255
+      },
+      "name": "West Rise",
+      "kind": "local"
+    },
+    {
+      "id": "e0_s1",
+      "from": "e0",
+      "to": "s1",
+      "distance_km": 1.194,
+      "travel_minutes": {
+        "morning": 3.884,
+        "daytime": 3.432,
+        "evening": 3.887,
+        "night": 2.937
+      },
+      "name": "East Fall",
+      "kind": "local"
+    },
+    {
+      "id": "s1_e0",
+      "from": "s1",
+      "to": "e0",
+      "distance_km": 1.194,
+      "travel_minutes": {
+        "morning": 4.189,
+        "daytime": 3.562,
+        "evening": 4.202,
+        "night": 3.038
+      },
+      "name": "East Fall",
+      "kind": "local"
+    },
+    {
+      "id": "e1_iso",
+      "from": "e1",
+      "to": "iso",
+      "distance_km": 0.848,
+      "travel_minutes": {
+        "morning": 2.791,
+        "daytime": 2.383,
+        "evening": 3.037,
+        "night": 2.116
+      },
+      "name": "Island Ferry Road",
+      "kind": "local"
+    },
+    {
+      "id": "iso_e1",
+      "from": "iso",
+      "to": "e1",
+      "distance_km": 0.848,
+      "travel_minutes": {
+        "morning": 2.857,
+        "daytime": 2.434,
+        "evening": 2.868,
+        "night": 2.106
+      },
+      "name": "Island Ferry Road",
+      "kind": "local"
+    },
+    {
+      "id": "e1_far",
+      "from": "e1",
+      "to": "far",
+      "distance_km": 0.886,
+      "travel_minutes": {
+        "morning": 3.502,
+        "daytime": 3.182,
+        "evening": 3.624,
+        "night": 2.869
+      },
+      "name": "Far Shore Lane",
+      "kind": "lane"
+    },
+    {
+      "id": "far_e1",
+      "from": "far",
+      "to": "e1",
+      "distance_km": 0.886,
+      "travel_minutes": {
+        "morning": 3.693,
+        "daytime": 3.412,
+        "evening": 3.674,
+        "night": 2.91
+      },
+      "name": "Far Shore Lane",
+      "kind": "lane"
+    }
+  ],
+  "stations": [
+    {
+      "id": "west_homes",
+      "name": "West Control Homes",
+      "kind": "residential",
+      "node_id": "w0",
+      "available": 50,
+      "target": 30
+    },
+    {
+      "id": "west_depot",
+      "name": "West Depot Yard",
+      "kind": "industrial",
+      "node_id": "w1",
+      "available": 30,
+      "target": 20
+    },
+    {
+      "id": "east_business",
+      "name": "East Control Business",
+      "kind": "business",
+      "node_id": "e0",
+      "available": 15,
+      "target": 35
+    },
+    {
+      "id": "east_campus",
+      "name": "East Campus Gate",
+      "kind": "university",
+      "node_id": "e1",
+      "available": 10,
+      "target": 20
+    },
+    {
+      "id": "central_market",
+      "name": "Central Control Market",
+      "kind": "retail",
+      "node_id": "c0",
+      "available": 15,
+      "target": 15
+    },
+    {
+      "id": "north_shops",
+      "name": "North Detour Shops",
+      "kind": "retail",
+      "node_id": "n0",
+      "available": 12,
+      "target": 12
+    },
+    {
+      "id": "south_flats",
+      "name": "South Detour Flats",
+      "kind": "residential",
+      "node_id": "s0",
+      "available": 10,
+      "target": 10
+    },
+    {
+      "id": "island_landing",
+      "name": "Island Landing",
+      "kind": "transit",
+      "node_id": "iso",
+      "available": 8,
+      "target": 8
+    }
+  ],
+  "trucks": [
+    {
+      "id": "van_01",
+      "start_node_id": "w0",
+      "capacity": 10,
+      "initial_load": 0
+    },
+    {
+      "id": "van_02",
+      "start_node_id": "w1",
+      "capacity": 10,
+      "initial_load": 0
+    }
+  ],
+  "events": [],
+  "origin": {
+    "type": "original",
+    "generator": "benchmarks/generate.py",
+    "generator_version": 1,
+    "note": "Original schematic urban network authored for Switchyard; not derived from external benchmark files or map data."
+  },
+  "geography": {
+    "inspiration": "a compact control network with three parallel detours and an eastern island"
+  },
+  "stress": {
+    "kind": "impossible_deadline",
+    "capacity": 10,
+    "units": {
+      "distance": "km",
+      "time": "minutes"
+    }
+  }
+}

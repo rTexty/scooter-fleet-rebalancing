@@ -1,0 +1,1979 @@
+{
+  "version": 2,
+  "id": "medium_canal_bend_daytime",
+  "title": "Canal Bend daytime redistribution",
+  "difficulty": "medium",
+  "period": "daytime",
+  "day_type": "weekday",
+  "synthetic": true,
+  "distance_model": "weighted_graph",
+  "seed": 202,
+  "deadline_minutes": 420.0,
+  "nodes": [
+    {
+      "id": "m01",
+      "x_km": 0.25,
+      "y_km": 3.45,
+      "district": "university ridge"
+    },
+    {
+      "id": "m02",
+      "x_km": 1.05,
+      "y_km": 3.7,
+      "district": "university ridge"
+    },
+    {
+      "id": "m03",
+      "x_km": 2.05,
+      "y_km": 3.48,
+      "district": "university ridge"
+    },
+    {
+      "id": "m04",
+      "x_km": 3.15,
+      "y_km": 3.66,
+      "district": "university ridge"
+    },
+    {
+      "id": "m05",
+      "x_km": 4.35,
+      "y_km": 3.4,
+      "district": "university ridge"
+    },
+    {
+      "id": "m06",
+      "x_km": 0.0,
+      "y_km": 2.75,
+      "district": "north slope"
+    },
+    {
+      "id": "m07",
+      "x_km": 0.9,
+      "y_km": 2.62,
+      "district": "north slope"
+    },
+    {
+      "id": "m08",
+      "x_km": 1.82,
+      "y_km": 2.78,
+      "district": "north slope"
+    },
+    {
+      "id": "m09",
+      "x_km": 2.9,
+      "y_km": 2.6,
+      "district": "north slope"
+    },
+    {
+      "id": "m10",
+      "x_km": 3.95,
+      "y_km": 2.75,
+      "district": "north slope"
+    },
+    {
+      "id": "m11",
+      "x_km": 5.0,
+      "y_km": 2.82,
+      "district": "north slope"
+    },
+    {
+      "id": "m12",
+      "x_km": 0.18,
+      "y_km": 1.9,
+      "district": "canal centre"
+    },
+    {
+      "id": "m13",
+      "x_km": 1.02,
+      "y_km": 2.02,
+      "district": "canal centre"
+    },
+    {
+      "id": "m14",
+      "x_km": 1.83,
+      "y_km": 1.86,
+      "district": "canal centre"
+    },
+    {
+      "id": "m15",
+      "x_km": 2.78,
+      "y_km": 1.98,
+      "district": "canal centre"
+    },
+    {
+      "id": "m16",
+      "x_km": 3.78,
+      "y_km": 1.82,
+      "district": "canal centre"
+    },
+    {
+      "id": "m17",
+      "x_km": 4.82,
+      "y_km": 1.94,
+      "district": "canal centre"
+    },
+    {
+      "id": "m18",
+      "x_km": 0.0,
+      "y_km": 1.06,
+      "district": "south bank"
+    },
+    {
+      "id": "m19",
+      "x_km": 0.92,
+      "y_km": 0.98,
+      "district": "south bank"
+    },
+    {
+      "id": "m20",
+      "x_km": 1.82,
+      "y_km": 1.15,
+      "district": "south bank"
+    },
+    {
+      "id": "m21",
+      "x_km": 2.72,
+      "y_km": 1.0,
+      "district": "south bank"
+    },
+    {
+      "id": "m22",
+      "x_km": 3.78,
+      "y_km": 1.12,
+      "district": "south bank"
+    },
+    {
+      "id": "m23",
+      "x_km": 4.92,
+      "y_km": 1.0,
+      "district": "south bank"
+    },
+    {
+      "id": "m24",
+      "x_km": 0.18,
+      "y_km": 0.1,
+      "district": "garden suburbs"
+    },
+    {
+      "id": "m25",
+      "x_km": 1.1,
+      "y_km": 0.24,
+      "district": "garden suburbs"
+    },
+    {
+      "id": "m26",
+      "x_km": 2.02,
+      "y_km": 0.02,
+      "district": "garden suburbs"
+    },
+    {
+      "id": "m27",
+      "x_km": 2.95,
+      "y_km": 0.2,
+      "district": "garden suburbs"
+    },
+    {
+      "id": "m28",
+      "x_km": 3.95,
+      "y_km": 0.05,
+      "district": "garden suburbs"
+    },
+    {
+      "id": "m29",
+      "x_km": 4.95,
+      "y_km": 0.28,
+      "district": "garden suburbs"
+    },
+    {
+      "id": "m30",
+      "x_km": 2.38,
+      "y_km": 4.3,
+      "district": "university ridge"
+    }
+  ],
+  "edges": [
+    {
+      "id": "m01_m02",
+      "from": "m01",
+      "to": "m02",
+      "distance_km": 0.929,
+      "travel_minutes": {
+        "morning": 2.764,
+        "daytime": 2.036,
+        "evening": 2.741,
+        "night": 1.64
+      },
+      "name": "Ridge Crescent",
+      "kind": "collector"
+    },
+    {
+      "id": "m02_m01",
+      "from": "m02",
+      "to": "m01",
+      "distance_km": 0.929,
+      "travel_minutes": {
+        "morning": 2.717,
+        "daytime": 2.182,
+        "evening": 2.712,
+        "night": 1.756
+      },
+      "name": "Ridge Crescent",
+      "kind": "collector"
+    },
+    {
+      "id": "m02_m03",
+      "from": "m02",
+      "to": "m03",
+      "distance_km": 1.096,
+      "travel_minutes": {
+        "morning": 2.937,
+        "daytime": 2.563,
+        "evening": 3.341,
+        "night": 2.014
+      },
+      "name": "Ridge Crescent",
+      "kind": "collector"
+    },
+    {
+      "id": "m03_m02",
+      "from": "m03",
+      "to": "m02",
+      "distance_km": 1.096,
+      "travel_minutes": {
+        "morning": 3.027,
+        "daytime": 2.424,
+        "evening": 3.292,
+        "night": 1.922
+      },
+      "name": "Ridge Crescent",
+      "kind": "collector"
+    },
+    {
+      "id": "m03_m04",
+      "from": "m03",
+      "to": "m04",
+      "distance_km": 1.159,
+      "travel_minutes": {
+        "morning": 3.14,
+        "daytime": 2.587,
+        "evening": 3.51,
+        "night": 2.016
+      },
+      "name": "Ridge Crescent",
+      "kind": "collector"
+    },
+    {
+      "id": "m04_m03",
+      "from": "m04",
+      "to": "m03",
+      "distance_km": 1.159,
+      "travel_minutes": {
+        "morning": 3.151,
+        "daytime": 2.477,
+        "evening": 3.641,
+        "night": 2.219
+      },
+      "name": "Ridge Crescent",
+      "kind": "collector"
+    },
+    {
+      "id": "m04_m05",
+      "from": "m04",
+      "to": "m05",
+      "distance_km": 1.289,
+      "travel_minutes": {
+        "morning": 3.728,
+        "daytime": 2.992,
+        "evening": 3.671,
+        "night": 2.281
+      },
+      "name": "Ridge Crescent",
+      "kind": "collector"
+    },
+    {
+      "id": "m05_m04",
+      "from": "m05",
+      "to": "m04",
+      "distance_km": 1.289,
+      "travel_minutes": {
+        "morning": 3.544,
+        "daytime": 2.827,
+        "evening": 3.733,
+        "night": 2.259
+      },
+      "name": "Ridge Crescent",
+      "kind": "collector"
+    },
+    {
+      "id": "m06_m07",
+      "from": "m06",
+      "to": "m07",
+      "distance_km": 0.952,
+      "travel_minutes": {
+        "morning": 2.71,
+        "daytime": 2.088,
+        "evening": 2.862,
+        "night": 1.703
+      },
+      "name": "North Terrace",
+      "kind": "collector"
+    },
+    {
+      "id": "m07_m06",
+      "from": "m07",
+      "to": "m06",
+      "distance_km": 0.952,
+      "travel_minutes": {
+        "morning": 2.804,
+        "daytime": 2.063,
+        "evening": 2.874,
+        "night": 1.808
+      },
+      "name": "North Terrace",
+      "kind": "collector"
+    },
+    {
+      "id": "m07_m08",
+      "from": "m07",
+      "to": "m08",
+      "distance_km": 0.987,
+      "travel_minutes": {
+        "morning": 2.924,
+        "daytime": 2.154,
+        "evening": 2.838,
+        "night": 1.876
+      },
+      "name": "North Terrace",
+      "kind": "collector"
+    },
+    {
+      "id": "m08_m07",
+      "from": "m08",
+      "to": "m07",
+      "distance_km": 0.987,
+      "travel_minutes": {
+        "morning": 2.874,
+        "daytime": 2.119,
+        "evening": 2.836,
+        "night": 1.867
+      },
+      "name": "North Terrace",
+      "kind": "collector"
+    },
+    {
+      "id": "m08_m09",
+      "from": "m08",
+      "to": "m09",
+      "distance_km": 1.168,
+      "travel_minutes": {
+        "morning": 3.355,
+        "daytime": 2.444,
+        "evening": 3.705,
+        "night": 2.1
+      },
+      "name": "North Terrace",
+      "kind": "collector"
+    },
+    {
+      "id": "m09_m08",
+      "from": "m09",
+      "to": "m08",
+      "distance_km": 1.168,
+      "travel_minutes": {
+        "morning": 3.151,
+        "daytime": 2.702,
+        "evening": 3.384,
+        "night": 2.241
+      },
+      "name": "North Terrace",
+      "kind": "collector"
+    },
+    {
+      "id": "m09_m10",
+      "from": "m09",
+      "to": "m10",
+      "distance_km": 1.166,
+      "travel_minutes": {
+        "morning": 3.361,
+        "daytime": 2.535,
+        "evening": 3.648,
+        "night": 2.195
+      },
+      "name": "North Terrace",
+      "kind": "collector"
+    },
+    {
+      "id": "m10_m09",
+      "from": "m10",
+      "to": "m09",
+      "distance_km": 1.166,
+      "travel_minutes": {
+        "morning": 3.513,
+        "daytime": 2.62,
+        "evening": 3.501,
+        "night": 2.223
+      },
+      "name": "North Terrace",
+      "kind": "collector"
+    },
+    {
+      "id": "m10_m11",
+      "from": "m10",
+      "to": "m11",
+      "distance_km": 1.116,
+      "travel_minutes": {
+        "morning": 3.32,
+        "daytime": 2.441,
+        "evening": 3.45,
+        "night": 1.937
+      },
+      "name": "North Terrace",
+      "kind": "collector"
+    },
+    {
+      "id": "m11_m10",
+      "from": "m11",
+      "to": "m10",
+      "distance_km": 1.116,
+      "travel_minutes": {
+        "morning": 3.027,
+        "daytime": 2.527,
+        "evening": 3.501,
+        "night": 2.094
+      },
+      "name": "North Terrace",
+      "kind": "collector"
+    },
+    {
+      "id": "m12_m13",
+      "from": "m12",
+      "to": "m13",
+      "distance_km": 0.938,
+      "travel_minutes": {
+        "morning": 2.423,
+        "daytime": 1.604,
+        "evening": 2.556,
+        "night": 1.159
+      },
+      "name": "Canal Bend Boulevard",
+      "kind": "arterial"
+    },
+    {
+      "id": "m13_m12",
+      "from": "m13",
+      "to": "m12",
+      "distance_km": 0.938,
+      "travel_minutes": {
+        "morning": 2.333,
+        "daytime": 1.534,
+        "evening": 2.584,
+        "night": 1.199
+      },
+      "name": "Canal Bend Boulevard",
+      "kind": "arterial"
+    },
+    {
+      "id": "m13_m14",
+      "from": "m13",
+      "to": "m14",
+      "distance_km": 0.913,
+      "travel_minutes": {
+        "morning": 2.312,
+        "daytime": 1.506,
+        "evening": 2.564,
+        "night": 1.261
+      },
+      "name": "Canal Bend Boulevard",
+      "kind": "arterial"
+    },
+    {
+      "id": "m14_m13",
+      "from": "m14",
+      "to": "m13",
+      "distance_km": 0.913,
+      "travel_minutes": {
+        "morning": 2.214,
+        "daytime": 1.495,
+        "evening": 2.574,
+        "night": 1.264
+      },
+      "name": "Canal Bend Boulevard",
+      "kind": "arterial"
+    },
+    {
+      "id": "m14_m15",
+      "from": "m14",
+      "to": "m15",
+      "distance_km": 1.009,
+      "travel_minutes": {
+        "morning": 2.481,
+        "daytime": 1.83,
+        "evening": 2.82,
+        "night": 1.286
+      },
+      "name": "Canal Bend Boulevard",
+      "kind": "arterial",
+      "major": true
+    },
+    {
+      "id": "m15_m14",
+      "from": "m15",
+      "to": "m14",
+      "distance_km": 1.009,
+      "travel_minutes": {
+        "morning": 2.727,
+        "daytime": 1.674,
+        "evening": 2.767,
+        "night": 1.264
+      },
+      "name": "Canal Bend Boulevard",
+      "kind": "arterial",
+      "major": true
+    },
+    {
+      "id": "m15_m16",
+      "from": "m15",
+      "to": "m16",
+      "distance_km": 1.079,
+      "travel_minutes": {
+        "morning": 2.789,
+        "daytime": 1.802,
+        "evening": 3.083,
+        "night": 1.407
+      },
+      "name": "Canal Bend Boulevard",
+      "kind": "arterial"
+    },
+    {
+      "id": "m16_m15",
+      "from": "m16",
+      "to": "m15",
+      "distance_km": 1.079,
+      "travel_minutes": {
+        "morning": 2.779,
+        "daytime": 1.768,
+        "evening": 3.105,
+        "night": 1.484
+      },
+      "name": "Canal Bend Boulevard",
+      "kind": "arterial"
+    },
+    {
+      "id": "m16_m17",
+      "from": "m16",
+      "to": "m17",
+      "distance_km": 1.119,
+      "travel_minutes": {
+        "morning": 2.751,
+        "daytime": 1.918,
+        "evening": 3.227,
+        "night": 1.441
+      },
+      "name": "Canal Bend Boulevard",
+      "kind": "arterial"
+    },
+    {
+      "id": "m17_m16",
+      "from": "m17",
+      "to": "m16",
+      "distance_km": 1.119,
+      "travel_minutes": {
+        "morning": 2.924,
+        "daytime": 1.948,
+        "evening": 2.867,
+        "night": 1.549
+      },
+      "name": "Canal Bend Boulevard",
+      "kind": "arterial"
+    },
+    {
+      "id": "m18_m19",
+      "from": "m18",
+      "to": "m19",
+      "distance_km": 1.009,
+      "travel_minutes": {
+        "morning": 2.79,
+        "daytime": 2.231,
+        "evening": 3.064,
+        "night": 1.827
+      },
+      "name": "South Bank Road",
+      "kind": "collector"
+    },
+    {
+      "id": "m19_m18",
+      "from": "m19",
+      "to": "m18",
+      "distance_km": 1.009,
+      "travel_minutes": {
+        "morning": 2.828,
+        "daytime": 2.248,
+        "evening": 3.165,
+        "night": 1.939
+      },
+      "name": "South Bank Road",
+      "kind": "collector"
+    },
+    {
+      "id": "m19_m20",
+      "from": "m19",
+      "to": "m20",
+      "distance_km": 0.942,
+      "travel_minutes": {
+        "morning": 2.658,
+        "daytime": 2.105,
+        "evening": 2.864,
+        "night": 1.657
+      },
+      "name": "South Bank Road",
+      "kind": "collector"
+    },
+    {
+      "id": "m20_m19",
+      "from": "m20",
+      "to": "m19",
+      "distance_km": 0.942,
+      "travel_minutes": {
+        "morning": 2.832,
+        "daytime": 2.024,
+        "evening": 2.766,
+        "night": 1.811
+      },
+      "name": "South Bank Road",
+      "kind": "collector"
+    },
+    {
+      "id": "m20_m21",
+      "from": "m20",
+      "to": "m21",
+      "distance_km": 1.006,
+      "travel_minutes": {
+        "morning": 2.893,
+        "daytime": 2.322,
+        "evening": 3.059,
+        "night": 1.736
+      },
+      "name": "South Bank Road",
+      "kind": "collector"
+    },
+    {
+      "id": "m21_m20",
+      "from": "m21",
+      "to": "m20",
+      "distance_km": 1.006,
+      "travel_minutes": {
+        "morning": 2.972,
+        "daytime": 2.365,
+        "evening": 3.063,
+        "night": 1.879
+      },
+      "name": "South Bank Road",
+      "kind": "collector"
+    },
+    {
+      "id": "m21_m22",
+      "from": "m21",
+      "to": "m22",
+      "distance_km": 1.18,
+      "travel_minutes": {
+        "morning": 3.223,
+        "daytime": 2.616,
+        "evening": 3.575,
+        "night": 2.17
+      },
+      "name": "South Bank Road",
+      "kind": "collector"
+    },
+    {
+      "id": "m22_m21",
+      "from": "m22",
+      "to": "m21",
+      "distance_km": 1.18,
+      "travel_minutes": {
+        "morning": 3.312,
+        "daytime": 2.572,
+        "evening": 3.689,
+        "night": 2.139
+      },
+      "name": "South Bank Road",
+      "kind": "collector"
+    },
+    {
+      "id": "m22_m23",
+      "from": "m22",
+      "to": "m23",
+      "distance_km": 1.2,
+      "travel_minutes": {
+        "morning": 3.539,
+        "daytime": 2.784,
+        "evening": 3.398,
+        "night": 2.116
+      },
+      "name": "South Bank Road",
+      "kind": "collector"
+    },
+    {
+      "id": "m23_m22",
+      "from": "m23",
+      "to": "m22",
+      "distance_km": 1.2,
+      "travel_minutes": {
+        "morning": 3.508,
+        "daytime": 2.623,
+        "evening": 3.78,
+        "night": 2.261
+      },
+      "name": "South Bank Road",
+      "kind": "collector"
+    },
+    {
+      "id": "m24_m25",
+      "from": "m24",
+      "to": "m25",
+      "distance_km": 1.032,
+      "travel_minutes": {
+        "morning": 3.324,
+        "daytime": 3.2,
+        "evening": 3.312,
+        "night": 2.61
+      },
+      "name": "Garden Row",
+      "kind": "local"
+    },
+    {
+      "id": "m25_m24",
+      "from": "m25",
+      "to": "m24",
+      "distance_km": 1.032,
+      "travel_minutes": {
+        "morning": 3.603,
+        "daytime": 3.076,
+        "evening": 3.605,
+        "night": 2.687
+      },
+      "name": "Garden Row",
+      "kind": "local"
+    },
+    {
+      "id": "m25_m26",
+      "from": "m25",
+      "to": "m26",
+      "distance_km": 1.019,
+      "travel_minutes": {
+        "morning": 3.586,
+        "daytime": 2.828,
+        "evening": 3.635,
+        "night": 2.545
+      },
+      "name": "Garden Row",
+      "kind": "local"
+    },
+    {
+      "id": "m26_m25",
+      "from": "m26",
+      "to": "m25",
+      "distance_km": 1.019,
+      "travel_minutes": {
+        "morning": 3.489,
+        "daytime": 2.944,
+        "evening": 3.634,
+        "night": 2.513
+      },
+      "name": "Garden Row",
+      "kind": "local"
+    },
+    {
+      "id": "m26_m27",
+      "from": "m26",
+      "to": "m27",
+      "distance_km": 1.05,
+      "travel_minutes": {
+        "morning": 3.413,
+        "daytime": 3.003,
+        "evening": 3.55,
+        "night": 2.634
+      },
+      "name": "Garden Row",
+      "kind": "local"
+    },
+    {
+      "id": "m27_m26",
+      "from": "m27",
+      "to": "m26",
+      "distance_km": 1.05,
+      "travel_minutes": {
+        "morning": 3.519,
+        "daytime": 3.205,
+        "evening": 3.741,
+        "night": 2.632
+      },
+      "name": "Garden Row",
+      "kind": "local"
+    },
+    {
+      "id": "m27_m28",
+      "from": "m27",
+      "to": "m28",
+      "distance_km": 1.051,
+      "travel_minutes": {
+        "morning": 3.553,
+        "daytime": 3.197,
+        "evening": 3.794,
+        "night": 2.735
+      },
+      "name": "Garden Row",
+      "kind": "local"
+    },
+    {
+      "id": "m28_m27",
+      "from": "m28",
+      "to": "m27",
+      "distance_km": 1.051,
+      "travel_minutes": {
+        "morning": 3.728,
+        "daytime": 3.239,
+        "evening": 3.718,
+        "night": 2.612
+      },
+      "name": "Garden Row",
+      "kind": "local"
+    },
+    {
+      "id": "m28_m29",
+      "from": "m28",
+      "to": "m29",
+      "distance_km": 1.106,
+      "travel_minutes": {
+        "morning": 3.847,
+        "daytime": 3.153,
+        "evening": 3.917,
+        "night": 2.827
+      },
+      "name": "Garden Row",
+      "kind": "local"
+    },
+    {
+      "id": "m29_m28",
+      "from": "m29",
+      "to": "m28",
+      "distance_km": 1.106,
+      "travel_minutes": {
+        "morning": 3.639,
+        "daytime": 3.314,
+        "evening": 3.981,
+        "night": 2.97
+      },
+      "name": "Garden Row",
+      "kind": "local"
+    },
+    {
+      "id": "m01_m06",
+      "from": "m01",
+      "to": "m06",
+      "distance_km": 0.811,
+      "travel_minutes": {
+        "morning": 2.679,
+        "daytime": 2.338,
+        "evening": 2.76,
+        "night": 2.147
+      },
+      "name": "West Ridge Steps",
+      "kind": "local"
+    },
+    {
+      "id": "m06_m01",
+      "from": "m06",
+      "to": "m01",
+      "distance_km": 0.811,
+      "travel_minutes": {
+        "morning": 2.621,
+        "daytime": 2.391,
+        "evening": 2.878,
+        "night": 2.158
+      },
+      "name": "West Ridge Steps",
+      "kind": "local"
+    },
+    {
+      "id": "m02_m07",
+      "from": "m02",
+      "to": "m07",
+      "distance_km": 1.131,
+      "travel_minutes": {
+        "morning": 3.032,
+        "daytime": 2.432,
+        "evening": 3.221,
+        "night": 2.147
+      },
+      "name": "Campus Hill",
+      "kind": "collector"
+    },
+    {
+      "id": "m07_m02",
+      "from": "m07",
+      "to": "m02",
+      "distance_km": 1.131,
+      "travel_minutes": {
+        "morning": 3.205,
+        "daytime": 2.393,
+        "evening": 3.198,
+        "night": 2.102
+      },
+      "name": "Campus Hill",
+      "kind": "collector"
+    },
+    {
+      "id": "m03_m08",
+      "from": "m03",
+      "to": "m08",
+      "distance_km": 0.777,
+      "travel_minutes": {
+        "morning": 2.083,
+        "daytime": 1.743,
+        "evening": 2.437,
+        "night": 1.37
+      },
+      "name": "Science Hill",
+      "kind": "collector"
+    },
+    {
+      "id": "m08_m03",
+      "from": "m08",
+      "to": "m03",
+      "distance_km": 0.777,
+      "travel_minutes": {
+        "morning": 2.277,
+        "daytime": 1.742,
+        "evening": 2.299,
+        "night": 1.337
+      },
+      "name": "Science Hill",
+      "kind": "collector"
+    },
+    {
+      "id": "m04_m09",
+      "from": "m04",
+      "to": "m09",
+      "distance_km": 1.111,
+      "travel_minutes": {
+        "morning": 3.004,
+        "daytime": 2.468,
+        "evening": 3.404,
+        "night": 2.029
+      },
+      "name": "Park Hill",
+      "kind": "collector"
+    },
+    {
+      "id": "m09_m04",
+      "from": "m09",
+      "to": "m04",
+      "distance_km": 1.111,
+      "travel_minutes": {
+        "morning": 3.248,
+        "daytime": 2.51,
+        "evening": 3.443,
+        "night": 2.117
+      },
+      "name": "Park Hill",
+      "kind": "collector"
+    },
+    {
+      "id": "m05_m10",
+      "from": "m05",
+      "to": "m10",
+      "distance_km": 0.787,
+      "travel_minutes": {
+        "morning": 2.34,
+        "daytime": 1.725,
+        "evening": 2.294,
+        "night": 1.36
+      },
+      "name": "Northgate Hill",
+      "kind": "collector"
+    },
+    {
+      "id": "m10_m05",
+      "from": "m10",
+      "to": "m05",
+      "distance_km": 0.787,
+      "travel_minutes": {
+        "morning": 2.147,
+        "daytime": 1.689,
+        "evening": 2.47,
+        "night": 1.393
+      },
+      "name": "Northgate Hill",
+      "kind": "collector"
+    },
+    {
+      "id": "m06_m12",
+      "from": "m06",
+      "to": "m12",
+      "distance_km": 0.903,
+      "travel_minutes": {
+        "morning": 3.084,
+        "daytime": 2.746,
+        "evening": 2.981,
+        "night": 2.288
+      },
+      "name": "River Stair",
+      "kind": "local"
+    },
+    {
+      "id": "m12_m06",
+      "from": "m12",
+      "to": "m06",
+      "distance_km": 0.903,
+      "travel_minutes": {
+        "morning": 2.944,
+        "daytime": 2.63,
+        "evening": 3.099,
+        "night": 2.393
+      },
+      "name": "River Stair",
+      "kind": "local"
+    },
+    {
+      "id": "m07_m13",
+      "from": "m07",
+      "to": "m13",
+      "distance_km": 0.649,
+      "travel_minutes": {
+        "morning": 1.813,
+        "daytime": 1.449,
+        "evening": 2.054,
+        "night": 1.142
+      },
+      "name": "Old Ferry Hill",
+      "kind": "collector"
+    },
+    {
+      "id": "m13_m07",
+      "from": "m13",
+      "to": "m07",
+      "distance_km": 0.649,
+      "travel_minutes": {
+        "morning": 1.867,
+        "daytime": 1.42,
+        "evening": 2.008,
+        "night": 1.252
+      },
+      "name": "Old Ferry Hill",
+      "kind": "collector"
+    },
+    {
+      "id": "m08_m14",
+      "from": "m08",
+      "to": "m14",
+      "distance_km": 1.017,
+      "travel_minutes": {
+        "morning": 2.903,
+        "daytime": 2.356,
+        "evening": 3.146,
+        "night": 1.897
+      },
+      "name": "Archive Hill",
+      "kind": "collector"
+    },
+    {
+      "id": "m14_m08",
+      "from": "m14",
+      "to": "m08",
+      "distance_km": 1.017,
+      "travel_minutes": {
+        "morning": 2.796,
+        "daytime": 2.22,
+        "evening": 2.915,
+        "night": 1.88
+      },
+      "name": "Archive Hill",
+      "kind": "collector"
+    },
+    {
+      "id": "m09_m15",
+      "from": "m09",
+      "to": "m15",
+      "distance_km": 0.666,
+      "travel_minutes": {
+        "morning": 1.979,
+        "daytime": 1.455,
+        "evening": 2.06,
+        "night": 1.245
+      },
+      "name": "Exchange Hill",
+      "kind": "collector"
+    },
+    {
+      "id": "m15_m09",
+      "from": "m15",
+      "to": "m09",
+      "distance_km": 0.666,
+      "travel_minutes": {
+        "morning": 1.868,
+        "daytime": 1.527,
+        "evening": 1.933,
+        "night": 1.191
+      },
+      "name": "Exchange Hill",
+      "kind": "collector"
+    },
+    {
+      "id": "m10_m16",
+      "from": "m10",
+      "to": "m16",
+      "distance_km": 1.009,
+      "travel_minutes": {
+        "morning": 2.993,
+        "daytime": 2.284,
+        "evening": 2.983,
+        "night": 1.819
+      },
+      "name": "Market Hill",
+      "kind": "collector"
+    },
+    {
+      "id": "m16_m10",
+      "from": "m16",
+      "to": "m10",
+      "distance_km": 1.009,
+      "travel_minutes": {
+        "morning": 2.855,
+        "daytime": 2.227,
+        "evening": 3.18,
+        "night": 1.937
+      },
+      "name": "Market Hill",
+      "kind": "collector"
+    },
+    {
+      "id": "m11_m17",
+      "from": "m11",
+      "to": "m17",
+      "distance_km": 0.924,
+      "travel_minutes": {
+        "morning": 2.566,
+        "daytime": 2.143,
+        "evening": 2.938,
+        "night": 1.692
+      },
+      "name": "Eastgate Hill",
+      "kind": "collector"
+    },
+    {
+      "id": "m17_m11",
+      "from": "m17",
+      "to": "m11",
+      "distance_km": 0.924,
+      "travel_minutes": {
+        "morning": 2.48,
+        "daytime": 2.147,
+        "evening": 2.629,
+        "night": 1.735
+      },
+      "name": "Eastgate Hill",
+      "kind": "collector"
+    },
+    {
+      "id": "m12_m18",
+      "from": "m12",
+      "to": "m18",
+      "distance_km": 0.938,
+      "travel_minutes": {
+        "morning": 2.994,
+        "daytime": 2.623,
+        "evening": 3.119,
+        "night": 2.339
+      },
+      "name": "River Stair",
+      "kind": "local"
+    },
+    {
+      "id": "m18_m12",
+      "from": "m18",
+      "to": "m12",
+      "distance_km": 0.938,
+      "travel_minutes": {
+        "morning": 3.146,
+        "daytime": 2.923,
+        "evening": 3.1,
+        "night": 2.485
+      },
+      "name": "River Stair",
+      "kind": "local"
+    },
+    {
+      "id": "m13_m19",
+      "from": "m13",
+      "to": "m19",
+      "distance_km": 1.086,
+      "travel_minutes": {
+        "morning": 3.517,
+        "daytime": 3.07,
+        "evening": 3.691,
+        "night": 2.876
+      },
+      "name": "Boatyard Lane",
+      "kind": "local"
+    },
+    {
+      "id": "m19_m13",
+      "from": "m19",
+      "to": "m13",
+      "distance_km": 1.086,
+      "travel_minutes": {
+        "morning": 3.628,
+        "daytime": 3.315,
+        "evening": 3.557,
+        "night": 2.807
+      },
+      "name": "Boatyard Lane",
+      "kind": "local"
+    },
+    {
+      "id": "m14_m20",
+      "from": "m14",
+      "to": "m20",
+      "distance_km": 0.738,
+      "travel_minutes": {
+        "morning": 1.988,
+        "daytime": 1.722,
+        "evening": 2.161,
+        "night": 1.295
+      },
+      "name": "Archive Hill",
+      "kind": "collector"
+    },
+    {
+      "id": "m20_m14",
+      "from": "m20",
+      "to": "m14",
+      "distance_km": 0.738,
+      "travel_minutes": {
+        "morning": 2.066,
+        "daytime": 1.606,
+        "evening": 2.166,
+        "night": 1.269
+      },
+      "name": "Archive Hill",
+      "kind": "collector"
+    },
+    {
+      "id": "m15_m21",
+      "from": "m15",
+      "to": "m21",
+      "distance_km": 1.029,
+      "travel_minutes": {
+        "morning": 2.835,
+        "daytime": 2.3,
+        "evening": 3.226,
+        "night": 1.805
+      },
+      "name": "Exchange Hill",
+      "kind": "collector"
+    },
+    {
+      "id": "m21_m15",
+      "from": "m21",
+      "to": "m15",
+      "distance_km": 1.029,
+      "travel_minutes": {
+        "morning": 2.847,
+        "daytime": 2.365,
+        "evening": 3.078,
+        "night": 1.969
+      },
+      "name": "Exchange Hill",
+      "kind": "collector"
+    },
+    {
+      "id": "m16_m22",
+      "from": "m16",
+      "to": "m22",
+      "distance_km": 0.749,
+      "travel_minutes": {
+        "morning": 2.084,
+        "daytime": 1.704,
+        "evening": 2.241,
+        "night": 1.38
+      },
+      "name": "Stadium Hill",
+      "kind": "collector"
+    },
+    {
+      "id": "m22_m16",
+      "from": "m22",
+      "to": "m16",
+      "distance_km": 0.749,
+      "travel_minutes": {
+        "morning": 2.103,
+        "daytime": 1.582,
+        "evening": 2.25,
+        "night": 1.412
+      },
+      "name": "Stadium Hill",
+      "kind": "collector"
+    },
+    {
+      "id": "m17_m23",
+      "from": "m17",
+      "to": "m23",
+      "distance_km": 1.002,
+      "travel_minutes": {
+        "morning": 2.897,
+        "daytime": 2.158,
+        "evening": 3.033,
+        "night": 1.74
+      },
+      "name": "Eastgate Hill",
+      "kind": "collector"
+    },
+    {
+      "id": "m23_m17",
+      "from": "m23",
+      "to": "m17",
+      "distance_km": 1.002,
+      "travel_minutes": {
+        "morning": 2.918,
+        "daytime": 2.154,
+        "evening": 2.91,
+        "night": 1.721
+      },
+      "name": "Eastgate Hill",
+      "kind": "collector"
+    },
+    {
+      "id": "m18_m24",
+      "from": "m18",
+      "to": "m24",
+      "distance_km": 1.046,
+      "travel_minutes": {
+        "morning": 3.674,
+        "daytime": 3.103,
+        "evening": 3.747,
+        "night": 2.668
+      },
+      "name": "Orchard Steps",
+      "kind": "local"
+    },
+    {
+      "id": "m24_m18",
+      "from": "m24",
+      "to": "m18",
+      "distance_km": 1.046,
+      "travel_minutes": {
+        "morning": 3.507,
+        "daytime": 3.043,
+        "evening": 3.677,
+        "night": 2.784
+      },
+      "name": "Orchard Steps",
+      "kind": "local"
+    },
+    {
+      "id": "m19_m25",
+      "from": "m19",
+      "to": "m25",
+      "distance_km": 0.832,
+      "travel_minutes": {
+        "morning": 2.682,
+        "daytime": 2.361,
+        "evening": 2.833,
+        "night": 2.241
+      },
+      "name": "Boatyard Lane",
+      "kind": "local"
+    },
+    {
+      "id": "m25_m19",
+      "from": "m25",
+      "to": "m19",
+      "distance_km": 0.832,
+      "travel_minutes": {
+        "morning": 2.836,
+        "daytime": 2.589,
+        "evening": 2.751,
+        "night": 2.245
+      },
+      "name": "Boatyard Lane",
+      "kind": "local"
+    },
+    {
+      "id": "m20_m26",
+      "from": "m20",
+      "to": "m26",
+      "distance_km": 1.271,
+      "travel_minutes": {
+        "morning": 4.099,
+        "daytime": 3.727,
+        "evening": 4.21,
+        "night": 3.463
+      },
+      "name": "Millers Lane",
+      "kind": "local"
+    },
+    {
+      "id": "m26_m20",
+      "from": "m26",
+      "to": "m20",
+      "distance_km": 1.271,
+      "travel_minutes": {
+        "morning": 4.095,
+        "daytime": 3.61,
+        "evening": 4.318,
+        "night": 3.234
+      },
+      "name": "Millers Lane",
+      "kind": "local"
+    },
+    {
+      "id": "m21_m27",
+      "from": "m21",
+      "to": "m27",
+      "distance_km": 0.923,
+      "travel_minutes": {
+        "morning": 3.022,
+        "daytime": 2.831,
+        "evening": 2.99,
+        "night": 2.483
+      },
+      "name": "Clinic Lane",
+      "kind": "local"
+    },
+    {
+      "id": "m27_m21",
+      "from": "m27",
+      "to": "m21",
+      "distance_km": 0.923,
+      "travel_minutes": {
+        "morning": 3.013,
+        "daytime": 2.654,
+        "evening": 3.104,
+        "night": 2.524
+      },
+      "name": "Clinic Lane",
+      "kind": "local"
+    },
+    {
+      "id": "m22_m28",
+      "from": "m22",
+      "to": "m28",
+      "distance_km": 1.158,
+      "travel_minutes": {
+        "morning": 3.302,
+        "daytime": 2.535,
+        "evening": 3.456,
+        "night": 2.224
+      },
+      "name": "Stadium Hill",
+      "kind": "collector"
+    },
+    {
+      "id": "m28_m22",
+      "from": "m28",
+      "to": "m22",
+      "distance_km": 1.158,
+      "travel_minutes": {
+        "morning": 3.215,
+        "daytime": 2.581,
+        "evening": 3.525,
+        "night": 2.03
+      },
+      "name": "Stadium Hill",
+      "kind": "collector"
+    },
+    {
+      "id": "m23_m29",
+      "from": "m23",
+      "to": "m29",
+      "distance_km": 0.758,
+      "travel_minutes": {
+        "morning": 2.639,
+        "daytime": 2.345,
+        "evening": 2.635,
+        "night": 2.059
+      },
+      "name": "East Orchard",
+      "kind": "local"
+    },
+    {
+      "id": "m29_m23",
+      "from": "m29",
+      "to": "m23",
+      "distance_km": 0.758,
+      "travel_minutes": {
+        "morning": 2.401,
+        "daytime": 2.349,
+        "evening": 2.663,
+        "night": 2.048
+      },
+      "name": "East Orchard",
+      "kind": "local"
+    },
+    {
+      "id": "m01_m07",
+      "from": "m01",
+      "to": "m07",
+      "distance_km": 1.13,
+      "travel_minutes": {
+        "morning": 4.461,
+        "daytime": 4.386,
+        "evening": 4.581,
+        "night": 3.713
+      },
+      "name": "Chestnut Cut",
+      "kind": "lane"
+    },
+    {
+      "id": "m07_m01",
+      "from": "m07",
+      "to": "m01",
+      "distance_km": 1.13,
+      "travel_minutes": {
+        "morning": 4.33,
+        "daytime": 4.211,
+        "evening": 4.644,
+        "night": 3.937
+      },
+      "name": "Chestnut Cut",
+      "kind": "lane"
+    },
+    {
+      "id": "m02_m08",
+      "from": "m02",
+      "to": "m08",
+      "distance_km": 1.282,
+      "travel_minutes": {
+        "morning": 4.915,
+        "daytime": 4.959,
+        "evening": 5.44,
+        "night": 4.537
+      },
+      "name": "Campus Cut",
+      "kind": "lane"
+    },
+    {
+      "id": "m08_m02",
+      "from": "m08",
+      "to": "m02",
+      "distance_km": 1.282,
+      "travel_minutes": {
+        "morning": 4.852,
+        "daytime": 4.815,
+        "evening": 5.386,
+        "night": 4.266
+      },
+      "name": "Campus Cut",
+      "kind": "lane"
+    },
+    {
+      "id": "m04_m10",
+      "from": "m04",
+      "to": "m10",
+      "distance_km": 1.239,
+      "travel_minutes": {
+        "morning": 4.996,
+        "daytime": 4.607,
+        "evening": 4.852,
+        "night": 4.198
+      },
+      "name": "Park Diagonal",
+      "kind": "lane"
+    },
+    {
+      "id": "m10_m04",
+      "from": "m10",
+      "to": "m04",
+      "distance_km": 1.239,
+      "travel_minutes": {
+        "morning": 4.674,
+        "daytime": 4.744,
+        "evening": 5.107,
+        "night": 4.073
+      },
+      "name": "Park Diagonal",
+      "kind": "lane"
+    },
+    {
+      "id": "m07_m12",
+      "from": "m07",
+      "to": "m12",
+      "distance_km": 1.078,
+      "travel_minutes": {
+        "morning": 4.526,
+        "daytime": 3.867,
+        "evening": 4.635,
+        "night": 3.648
+      },
+      "name": "Ferry Cut",
+      "kind": "lane"
+    },
+    {
+      "id": "m12_m07",
+      "from": "m12",
+      "to": "m07",
+      "distance_km": 1.078,
+      "travel_minutes": {
+        "morning": 4.259,
+        "daytime": 3.957,
+        "evening": 4.407,
+        "night": 3.577
+      },
+      "name": "Ferry Cut",
+      "kind": "lane"
+    },
+    {
+      "id": "m13_m20",
+      "from": "m13",
+      "to": "m20",
+      "distance_km": 1.263,
+      "travel_minutes": {
+        "morning": 4.785,
+        "daytime": 4.91,
+        "evening": 4.97,
+        "night": 4.416
+      },
+      "name": "Boatwright Diagonal",
+      "kind": "lane"
+    },
+    {
+      "id": "m20_m13",
+      "from": "m20",
+      "to": "m13",
+      "distance_km": 1.263,
+      "travel_minutes": {
+        "morning": 5.058,
+        "daytime": 4.76,
+        "evening": 5.111,
+        "night": 4.194
+      },
+      "name": "Boatwright Diagonal",
+      "kind": "lane"
+    },
+    {
+      "id": "m15_m22",
+      "from": "m15",
+      "to": "m22",
+      "distance_km": 1.458,
+      "travel_minutes": {
+        "morning": 5.676,
+        "daytime": 5.475,
+        "evening": 5.726,
+        "night": 5.103
+      },
+      "name": "Exchange Diagonal",
+      "kind": "lane"
+    },
+    {
+      "id": "m22_m15",
+      "from": "m22",
+      "to": "m15",
+      "distance_km": 1.458,
+      "travel_minutes": {
+        "morning": 5.849,
+        "daytime": 5.468,
+        "evening": 5.974,
+        "night": 4.73
+      },
+      "name": "Exchange Diagonal",
+      "kind": "lane"
+    },
+    {
+      "id": "m16_m23",
+      "from": "m16",
+      "to": "m23",
+      "distance_km": 1.52,
+      "travel_minutes": {
+        "morning": 6.334,
+        "daytime": 5.607,
+        "evening": 6.161,
+        "night": 5.319
+      },
+      "name": "East Market Cut",
+      "kind": "lane"
+    },
+    {
+      "id": "m23_m16",
+      "from": "m23",
+      "to": "m16",
+      "distance_km": 1.52,
+      "travel_minutes": {
+        "morning": 6.223,
+        "daytime": 5.427,
+        "evening": 6.477,
+        "night": 5.059
+      },
+      "name": "East Market Cut",
+      "kind": "lane"
+    },
+    {
+      "id": "m19_m26",
+      "from": "m19",
+      "to": "m26",
+      "distance_km": 1.498,
+      "travel_minutes": {
+        "morning": 5.749,
+        "daytime": 5.534,
+        "evening": 6.151,
+        "night": 4.936
+      },
+      "name": "Orchard Cut",
+      "kind": "lane"
+    },
+    {
+      "id": "m26_m19",
+      "from": "m26",
+      "to": "m19",
+      "distance_km": 1.498,
+      "travel_minutes": {
+        "morning": 6.345,
+        "daytime": 5.758,
+        "evening": 6.459,
+        "night": 4.851
+      },
+      "name": "Orchard Cut",
+      "kind": "lane"
+    },
+    {
+      "id": "m21_m28",
+      "from": "m21",
+      "to": "m28",
+      "distance_km": 1.664,
+      "travel_minutes": {
+        "morning": 6.375,
+        "daytime": 6.216,
+        "evening": 6.472,
+        "night": 5.573
+      },
+      "name": "Clinic Diagonal",
+      "kind": "lane"
+    },
+    {
+      "id": "m28_m21",
+      "from": "m28",
+      "to": "m21",
+      "distance_km": 1.664,
+      "travel_minutes": {
+        "morning": 6.544,
+        "daytime": 6.449,
+        "evening": 6.962,
+        "night": 5.972
+      },
+      "name": "Clinic Diagonal",
+      "kind": "lane"
+    },
+    {
+      "id": "m03_m30",
+      "from": "m03",
+      "to": "m30",
+      "distance_km": 0.929,
+      "travel_minutes": {
+        "morning": 2.934,
+        "daytime": 2.656,
+        "evening": 3.047,
+        "night": 2.397
+      },
+      "name": "University Loop",
+      "kind": "local"
+    },
+    {
+      "id": "m30_m03",
+      "from": "m30",
+      "to": "m03",
+      "distance_km": 0.929,
+      "travel_minutes": {
+        "morning": 3.03,
+        "daytime": 2.74,
+        "evening": 3.047,
+        "night": 2.393
+      },
+      "name": "University Loop",
+      "kind": "local"
+    },
+    {
+      "id": "m30_m04",
+      "from": "m30",
+      "to": "m04",
+      "distance_km": 1.027,
+      "travel_minutes": {
+        "morning": 3.35,
+        "daytime": 2.903,
+        "evening": 3.705,
+        "night": 2.77
+      },
+      "name": "University Loop",
+      "kind": "local"
+    },
+    {
+      "id": "m04_m30",
+      "from": "m04",
+      "to": "m30",
+      "distance_km": 1.027,
+      "travel_minutes": {
+        "morning": 3.64,
+        "daytime": 2.921,
+        "evening": 3.607,
+        "night": 2.641
+      },
+      "name": "University Loop",
+      "kind": "local"
+    }
+  ],
+  "stations": [
+    {
+      "id": "campus_gate",
+      "name": "Campus Gate Steps",
+      "kind": "university",
+      "node_id": "m02",
+      "available": 10,
+      "target": 24
+    },
+    {
+      "id": "science_park",
+      "name": "Science Park Terrace",
+      "kind": "office",
+      "node_id": "m30",
+      "available": 8,
+      "target": 16
+    },
+    {
+      "id": "north_market",
+      "name": "North Market Hall",
+      "kind": "retail",
+      "node_id": "m10",
+      "available": 8,
+      "target": 13
+    },
+    {
+      "id": "old_town",
+      "name": "Old Town Exchange",
+      "kind": "mixed",
+      "node_id": "m14",
+      "available": 32,
+      "target": 18
+    },
+    {
+      "id": "river_terminal",
+      "name": "River Ferry Terminal",
+      "kind": "transit",
+      "node_id": "m12",
+      "available": 28,
+      "target": 14
+    },
+    {
+      "id": "west_homes",
+      "name": "West Bank Homes",
+      "kind": "residential",
+      "node_id": "m18",
+      "available": 34,
+      "target": 20
+    },
+    {
+      "id": "south_homes",
+      "name": "South Garden Homes",
+      "kind": "residential",
+      "node_id": "m25",
+      "available": 30,
+      "target": 18
+    },
+    {
+      "id": "east_business",
+      "name": "East Business Quay",
+      "kind": "business",
+      "node_id": "m16",
+      "available": 9,
+      "target": 21
+    },
+    {
+      "id": "stadium_gate",
+      "name": "Stadium Gate Plaza",
+      "kind": "leisure",
+      "node_id": "m22",
+      "available": 12,
+      "target": 20
+    },
+    {
+      "id": "hospital_hill",
+      "name": "Hospital Hill Entrance",
+      "kind": "civic",
+      "node_id": "m28",
+      "available": 9,
+      "target": 16
+    }
+  ],
+  "trucks": [
+    {
+      "id": "van_01",
+      "start_node_id": "m12",
+      "capacity": 10,
+      "initial_load": 0
+    },
+    {
+      "id": "van_02",
+      "start_node_id": "m24",
+      "capacity": 10,
+      "initial_load": 0
+    },
+    {
+      "id": "van_03",
+      "start_node_id": "m17",
+      "capacity": 10,
+      "initial_load": 0
+    }
+  ],
+  "events": [
+    {
+      "at_minute": 4.0,
+      "edge_ids": [
+        "m14_m15",
+        "m15_m14"
+      ],
+      "reason": "scheduled emergency closure of the central boulevard span"
+    }
+  ],
+  "origin": {
+    "type": "original",
+    "generator": "benchmarks/generate.py",
+    "generator_version": 1,
+    "note": "Original schematic urban network authored for Switchyard; not derived from external benchmark files or map data."
+  },
+  "geography": {
+    "inspiration": "a university city bending around a canal, with dense central blocks and quieter garden suburbs",
+    "waterway": {
+      "name": "Bend Canal",
+      "points": [
+        [
+          -0.2,
+          1.55
+        ],
+        [
+          0.8,
+          1.62
+        ],
+        [
+          1.8,
+          1.5
+        ],
+        [
+          2.8,
+          1.62
+        ],
+        [
+          3.9,
+          1.48
+        ],
+        [
+          5.2,
+          1.58
+        ]
+      ]
+    },
+    "major_road": {
+      "name": "Canal Bend Boulevard",
+      "closed_span": [
+        "m14_m15",
+        "m15_m14"
+      ]
+    }
+  }
+}
