@@ -1,0 +1,47 @@
+# Switchyard frontend
+
+An offline scooter-fleet command center. Serve this directory at `/` from the local Python service. There is no build step, production package, CDN, font request, analytics call or frontend mock fallback. Opening `index.html` through `file://` does not provide the required API; use the local server.
+
+## Integration
+
+The coordinator-owned `docs/contracts.md` is authoritative. The app uses `GET /api/scenarios`, `GET /api/state` and `POST /api/reset`, `/api/step`, `/api/event`, `/api/benchmark`. Responses are direct JSON. Only a 404 from initial state triggers default reset; other failures surface an error. Reconnect preserves the existing simulation.
+
+Playback serializes one-minute step requests. Speed controls presentation pacing; 1× is approximately one simulation minute per second plus service compute time. Pause also occurs when the document becomes hidden or an edit/comparison begins. No state is updated optimistically. Failed writes block further writes until reconnect confirms server state.
+
+Scenario, strategy and time-slot changes reset the simulation. A directed-road editor can apply closures, reopenings and positive absolute traffic multipliers to one or both supplied directions. Incident shortcuts pick an open remaining-route edge or an actual open graph edge at random. Before/after route details and deltas come from returned incidents. Closing an entered edge never relocates its vehicle in the frontend.
+
+The map uses supplied kilometer coordinates and graph edges. Blocks are bounded graph faces; no geographic tiles or invented roads are used. Coordinate-free inputs are explicitly rendered as topology. Vehicle animation follows chronological trace junctions; missing trace evidence results in a discrete state update rather than an invented trajectory.
+
+Station names are displayed when present, with IDs retained for identity. Benchmarks group by scenario/seed, keep incomplete/invalid/late outcomes, and export the original JSON. Remaining-route CSV contains projected load and remaining edge IDs; executed-route CSV contains actual service records. Snapshot JSON contains the complete service state.
+
+## Files
+
+- `app.js`: serial request/state controller and user actions.
+- `api.js`: API transport, timeouts and snapshot boundary checks.
+- `geometry.js`: supplied-coordinate layout, bounded road faces, trace animation and incident eligibility.
+- `map.js`: interactive SVG, stable marker sizes, pan/zoom and motion.
+- `views.js`: metrics, roster, inspector, route sheet and benchmark presentation.
+- `format.js`: shared formatting, escaping, CSV and icons.
+- `index.html`, `styles.css`, `favicon.svg`: no-build shell and responsive visual system.
+
+## Checks
+
+```sh
+node --test frontend/tests/*.test.mjs
+```
+
+The browser runner starts its own loopback static server and intercepts the API using `tests/fixture.mjs`. It closes the server and browser on completion. It needs Playwright only as a testing tool, not as a production dependency:
+
+```sh
+# If Playwright is installed in this environment:
+node frontend/tests/browser.mjs
+
+# Or use an existing installation and Chromium explicitly:
+PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs \
+CHROMIUM_PATH=/absolute/path/to/chromium \
+node frontend/tests/browser.mjs
+```
+
+Captured screenshots and a bounded report are in `tests/evidence/`. All fixture imports live in tests. No API data is fabricated in production. Research provenance and known unknowns are in `docs/research/product-reference.md`.
+
+The self-review and browser checks are part of this worker's assignment. No nested reviewer or helper agent was started. Live backend integration is a separate coordinator acceptance gate.

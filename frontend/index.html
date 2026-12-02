@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f8f9fc">
+  <meta name="description" content="Switchyard — an offline command center for fleet rebalancing.">
+  <title>Switchyard · Fleet command center</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to operations</a>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Switchyard home"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M8 9h6c5 0 5 14 10 14M8 23h6c5 0 5-14 10-14" fill="none" stroke="white" stroke-width="2.5"/><circle cx="8" cy="9" r="2" fill="white"/><circle cx="8" cy="23" r="2" fill="white"/></svg><span>Switchyard<span class="brand-caption">Fleet command center</span></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <button class="nav-button active" data-view="operations" aria-pressed="true"><span data-icon="map"></span>Operations</button>
+      <button class="nav-button" data-view="benchmarks" aria-pressed="false"><span data-icon="chart"></span>Benchmarks</button>
+    </nav>
+    <div class="topbar-end"><span id="connection" class="connection"><span class="status-dot"></span>Connecting</span><button id="projector" class="icon-button" aria-label="Toggle projector view" title="Projector view" aria-pressed="false"><span data-icon="fit"></span></button></div>
+  </header>
+
+  <main>
+    <div id="notice" class="notice" role="alert" hidden><span data-icon="info"></span><span id="notice-text"></span><button id="reconnect" class="button small">Reconnect</button></div>
+    <section id="operations-view" aria-label="Operations">
+      <div class="page-heading"><div><h1>Network operations</h1><p id="scenario-caption">Connect to the local service to load a network.</p></div><div class="run-state"><span class="status-dot"></span><span id="run-status">Awaiting data</span></div></div>
+      <div class="configuration" aria-label="Run configuration">
+        <label class="field scenario-field">Scenario<select id="scenario" disabled><option>Loading scenarios…</option></select></label>
+        <label class="field">Time slot<select id="period" disabled><option value="morning">Morning</option><option value="daytime">Daytime</option><option value="evening">Evening</option><option value="night">Night</option></select></label>
+        <label class="field algorithm-field">Strategy<select id="algorithm" disabled></select></label>
+        <span class="configuration-note">Changing configuration starts a new run.</span>
+        <button id="reset" class="button" disabled><span data-icon="reset"></span>Reset run</button>
+      </div>
+      <dl id="metrics" class="metrics" aria-label="Current simulation metrics">
+        <div><dt>Stations balanced</dt><dd>— <small>/ —</small></dd><span>Actual inventory</span></div>
+        <div><dt>Scooters remaining</dt><dd>—</dd><span>Unmet demand</span></div>
+        <div><dt>Distance traveled</dt><dd>— <small>km</small></dd><span>Executed roads</span></div>
+        <div><dt>Fleet utilization</dt><dd>— <small>%</small></dd><span>Current load / capacity</span></div>
+        <div><dt>Solver time</dt><dd>— <small>ms</small></dd><span>Latest plan</span></div>
+      </dl>
+
+      <div id="workspace" class="workspace" tabindex="-1">
+        <aside class="roster" aria-label="Fleet and stations">
+          <div class="panel-heading"><h2>Dispatch board</h2><span id="roster-count" class="count">—</span></div>
+          <div class="segmented" aria-label="Dispatch list"><button data-roster="fleet" aria-pressed="true" class="active">Fleet</button><button data-roster="stations" aria-pressed="false">Stations</button></div>
+          <label class="search"><span data-icon="search"></span><input id="search" type="search" placeholder="Find a vehicle or station" aria-label="Find a vehicle or station"></label>
+          <div id="roster-list" class="roster-list"><p class="empty-copy">Your fleet will appear here when the service connects.</p></div>
+          <div class="activity-heading"><h3>Event log</h3><span id="event-count">0</span></div>
+          <div id="event-log" class="event-log"><p class="empty-copy">Road changes and replans appear here.</p></div>
+        </aside>
+
+        <section class="map-panel" aria-label="Network map">
+          <div class="map-heading"><div><h2 id="map-title">Network map</h2><p id="map-description">Road geometry comes from the scenario.</p></div><button id="clear-selection" class="text-button" title="Show network overview">Overview<span data-icon="arrow"></span></button></div>
+          <div class="incident-tools" aria-label="Incident shortcuts"><span>Test a disruption</span><button id="close-planned" class="button small" disabled>Close planned road</button><button id="close-random" class="button small" disabled>Close random road</button></div>
+          <div id="map-stage" class="map-stage">
+            <svg id="network" viewBox="0 0 1000 700" tabindex="0" role="group" aria-label="Interactive road network. Select a station, vehicle or road to inspect it."><title>Switchyard network</title></svg>
+            <div id="map-empty" class="map-empty"><span data-icon="map"></span><h3>Waiting for your network</h3><p>Start the local Switchyard service.<br>Its roads, inventory and routes will appear here.</p></div>
+            <div class="map-tools"><button id="zoom-in" class="icon-button" aria-label="Zoom in"><span data-icon="plus"></span></button><button id="zoom-out" class="icon-button" aria-label="Zoom out"><span data-icon="minus"></span></button><button id="fit-map" class="icon-button" aria-label="Fit network"><span data-icon="fit"></span></button></div>
+            <div id="scale" class="map-scale" hidden></div>
+          </div>
+          <div class="map-legend" aria-label="Map legend"><span><i class="legend-symbol surplus">+</i>Surplus</span><span><i class="legend-symbol deficit">−</i>Shortage</span><span><i class="legend-symbol balanced"></i>Balanced</span><span><i class="legend-road"></i>Closed road</span></div>
+          <div class="playback">
+            <button id="play" class="button primary" disabled><span data-icon="play"></span><span id="play-label">Play</span></button>
+            <button id="step" class="button" disabled aria-label="Step forward one minute" title="Advance one simulation minute"><span data-icon="step"></span><span>Step <small>1 min</small></span></button>
+            <label class="speed-field"><span class="sr-only">Playback speed</span><select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+            <div class="simulation-clock"><strong id="clock">— <small>min</small></strong><span id="deadline">Simulation time</span></div>
+          </div>
+        </section>
+
+        <aside class="inspector" aria-label="Selection inspector">
+          <div class="inspector-tabs" aria-label="Inspector view"><button data-inspector="details" aria-pressed="true" class="active">Inspector</button><button data-inspector="solver" aria-pressed="false">Solver<span data-icon="code"></span></button></div>
+          <div id="inspector-content"><div class="inspector-intro"><span data-icon="info"></span><h2>See the whole picture.</h2><p>Select a vehicle, station or road to inspect its state.</p></div></div>
+        </aside>
+
+        <section class="route-sheet" aria-label="Route sheet">
+          <div class="sheet-heading"><div><h2>Route sheet <span id="sheet-vehicle"></span></h2><p id="sheet-caption">Select a vehicle to inspect its stops.</p></div><div class="sheet-actions"><div class="segmented"><button data-sheet="remaining" class="active" aria-pressed="true">Remaining</button><button data-sheet="executed" aria-pressed="false">Executed</button></div><button id="export-route" class="button small" disabled><span data-icon="download"></span>CSV</button></div></div>
+          <div id="route-table" class="table-scroll"><p class="empty-copy">The route sheet will show actual service stops and their road paths.</p></div>
+        </section>
+      </div>
+      <footer class="page-footer"><span>Switchyard · Local simulation</span><span>Actual stock. Directed roads. Traceable moves.</span><button id="export-state" class="text-button" disabled><span data-icon="download"></span>Export snapshot</button></footer>
+    </section>
+
+    <section id="benchmarks-view" aria-label="Benchmarks" hidden>
+      <div class="page-heading"><div><h1>Compare the tradeoffs.</h1><p>Run identical scenarios and seeds. Inspect distance, completion and time together.</p></div><button id="export-benchmark" class="button" disabled><span data-icon="download"></span>Export JSON</button></div>
+      <div class="benchmark-layout"><form id="benchmark-form" class="benchmark-config"><h2>Experiment setup</h2><fieldset><legend>Scenarios</legend><div id="benchmark-scenarios"><p class="empty-copy">Connect to load scenarios.</p></div></fieldset><fieldset><legend>Strategies</legend><div id="benchmark-algorithms"></div></fieldset><label class="field">Seeds<input id="benchmark-seeds" value="0" inputmode="numeric" required pattern="\s*\d+(\s*,\s*\d+)*\s*" aria-describedby="seeds-hint"></label><p id="seeds-hint" class="field-hint">Comma-separated integers. The same seeds run for each strategy.</p><button id="run-benchmark" class="button primary" type="submit" disabled><span data-icon="play"></span>Run comparison</button><p class="field-hint">Playback pauses while the comparison runs. Your current simulation is preserved.</p></form>
+        <div id="benchmark-results" class="benchmark-results"><div id="benchmark-summary" class="result-heading"><h2>Results, with their context.</h2><p>Select scenarios and strategies to compare. No benchmark has run in this session.</p></div><div id="benchmark-chart" class="comparison-chart"></div><div id="benchmark-table" class="table-scroll"></div><p id="benchmark-note" class="chart-note" hidden>Distance is not a success score. Compare completion, validation and deadline before choosing a shorter route.</p></div></div>
+    </section>
+  </main>
+  <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
+  <noscript><p class="notice">Switchyard needs JavaScript to display the local simulation. Enable JavaScript and reload.</p></noscript>
+</body>
+</html>

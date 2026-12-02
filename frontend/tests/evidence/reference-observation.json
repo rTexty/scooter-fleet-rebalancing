@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-02",
+  "browser": "Chromium, local headless Playwright",
+  "reference": "https://rebalance-eight.vercel.app/",
+  "observed": [
+    "Introduction dismissed",
+    "Pause button changed accessible name to Play animation",
+    "Vehicle focus opened capacity/load chart and route-specific ranking",
+    "Dragging load chart resumed animation; exact scrub values not independently verified",
+    "Adding cargo van changed fleet from seven to eight and recalculated metrics",
+    "Completed fleet comparison displayed grouped fleet alternatives and apply action; apply not activated"
+  ],
+  "networkStackObserved": [
+    "MapLibre GL JS public license text",
+    "deck.gl path/trip layer identifiers",
+    "DuckDB WASM request",
+    "station-demand Parquet request",
+    "CARTO/OSM map resources"
+  ],
+  "vendorPagesOpened": [
+    "https://support.geotab.com/help/mygeotab/fleet-activity/map/the-map",
+    "https://www.samsara.com/products/telematics/routing"
+  ],
+  "authenticatedVendorAppsOperated": false,
+  "externalSourceCopiedIntoRuntime": false
+}
