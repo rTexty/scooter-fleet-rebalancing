@@ -1,0 +1,201 @@
+{
+  "version": 2,
+  "id": "junction",
+  "title": "Canal junction",
+  "difficulty": "easy",
+  "period": "morning",
+  "day_type": "weekday",
+  "synthetic": true,
+  "seed": 17,
+  "deadline_minutes": 180,
+  "nodes": [
+    {
+      "id": "A",
+      "x_km": 0,
+      "y_km": 0
+    },
+    {
+      "id": "B",
+      "x_km": 1,
+      "y_km": 0
+    },
+    {
+      "id": "D",
+      "x_km": 2,
+      "y_km": 0
+    },
+    {
+      "id": "C",
+      "x_km": 1.3,
+      "y_km": 1
+    },
+    {
+      "id": "H",
+      "x_km": -2,
+      "y_km": 1
+    }
+  ],
+  "edges": [
+    {
+      "id": "AB",
+      "from": "A",
+      "to": "B",
+      "distance_km": 1,
+      "travel_minutes": {
+        "morning": 2,
+        "daytime": 2.2,
+        "evening": 3,
+        "night": 1.6
+      }
+    },
+    {
+      "id": "BA",
+      "from": "B",
+      "to": "A",
+      "distance_km": 1,
+      "travel_minutes": {
+        "morning": 2,
+        "daytime": 2.2,
+        "evening": 3,
+        "night": 1.6
+      }
+    },
+    {
+      "id": "BD",
+      "from": "B",
+      "to": "D",
+      "distance_km": 1,
+      "travel_minutes": {
+        "morning": 2,
+        "daytime": 2.2,
+        "evening": 3,
+        "night": 1.6
+      }
+    },
+    {
+      "id": "DB",
+      "from": "D",
+      "to": "B",
+      "distance_km": 1,
+      "travel_minutes": {
+        "morning": 2,
+        "daytime": 2.2,
+        "evening": 3,
+        "night": 1.6
+      }
+    },
+    {
+      "id": "BC",
+      "from": "B",
+      "to": "C",
+      "distance_km": 1.4,
+      "travel_minutes": {
+        "morning": 2,
+        "daytime": 2.2,
+        "evening": 3,
+        "night": 1.6
+      }
+    },
+    {
+      "id": "CB",
+      "from": "C",
+      "to": "B",
+      "distance_km": 1.4,
+      "travel_minutes": {
+        "morning": 2,
+        "daytime": 2.2,
+        "evening": 3,
+        "night": 1.6
+      }
+    },
+    {
+      "id": "CD",
+      "from": "C",
+      "to": "D",
+      "distance_km": 1.2,
+      "travel_minutes": {
+        "morning": 2,
+        "daytime": 2.2,
+        "evening": 3,
+        "night": 1.6
+      }
+    },
+    {
+      "id": "DC",
+      "from": "D",
+      "to": "C",
+      "distance_km": 1.2,
+      "travel_minutes": {
+        "morning": 2,
+        "daytime": 2.2,
+        "evening": 3,
+        "night": 1.6
+      }
+    },
+    {
+      "id": "HA",
+      "from": "H",
+      "to": "A",
+      "distance_km": 3,
+      "travel_minutes": {
+        "morning": 6,
+        "daytime": 6.6000000000000005,
+        "evening": 9,
+        "night": 4.800000000000001
+      }
+    },
+    {
+      "id": "AH",
+      "from": "A",
+      "to": "H",
+      "distance_km": 3,
+      "travel_minutes": {
+        "morning": 6,
+        "daytime": 6.6000000000000005,
+        "evening": 9,
+        "night": 4.800000000000001
+      }
+    }
+  ],
+  "stations": [
+    {
+      "id": "home",
+      "name": "Canal homes",
+      "kind": "residential",
+      "node_id": "A",
+      "available": 50,
+      "target": 44
+    },
+    {
+      "id": "campus",
+      "name": "East campus",
+      "kind": "university",
+      "node_id": "D",
+      "available": 30,
+      "target": 36
+    },
+    {
+      "id": "yard",
+      "name": "West yard",
+      "kind": "transit",
+      "node_id": "H",
+      "available": 70,
+      "target": 70
+    }
+  ],
+  "trucks": [
+    {
+      "id": "v0",
+      "start_node_id": "A",
+      "initial_load": 0,
+      "capacity": 10
+    },
+    {
+      "id": "v1",
+      "start_node_id": "H",
+      "initial_load": 0,
+      "capacity": 10
+    }
+  ],
+  "events": []
+}

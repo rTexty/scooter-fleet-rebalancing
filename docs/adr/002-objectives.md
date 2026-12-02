@@ -1,0 +1,3 @@
+# Preserve feasibility and rank equivalent completed routes by kilometres
+The brief assigns distance minimization and separately requests makespan. An operator cannot compensate for undelivered scooters with a zero-distance route. Search therefore first compares outstanding demand and deadline excess, then kilometres and finish time. Road time and physical distance remain distinct throughout planning and replay. A route optimal for the current graph and one weight may have a worse value on the other weight. Bounded local search supplies incumbents without a global optimality claim. This choice follows the course evidence and the supplied evaluation rules.
+

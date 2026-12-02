@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.coverage
+coverage.json
+.DS_Store
+.venv/
+node_modules/
+
