@@ -688,6 +688,32 @@ def stress_cases() -> dict[str, dict]:
     return cases
 
 
+def period_targets(case: dict) -> dict:
+    """Apportion available scooters to synthetic demand by zone use in each run."""
+    emphasis = {
+        "morning": {"transit": 4, "university": 4, "residential": 2},
+        "daytime": {"office": 4, "business": 4, "retail": 3, "park": 3, "civic": 2},
+        "evening": {"residential": 4, "leisure": 4, "culture": 3, "retail": 2},
+        "night": {"residential": 5, "transit": 3, "university": 2},
+    }
+    stations = case["stations"]
+    stock = sum(s["available"] for s in stations)
+    profiles = {}
+    for period, weights in emphasis.items():
+        if period == case["period"]:
+            profiles[period] = {s["id"]: s["target"] for s in stations}
+            continue
+        weights_by_id = {s["id"]: weights.get(s["kind"], 1) for s in stations}
+        denominator = sum(weights_by_id.values())
+        quotas = {sid: divmod(stock * w, denominator) for sid, w in weights_by_id.items()}
+        targets = {sid: whole for sid, (whole, _) in quotas.items()}
+        order = sorted(quotas, key=lambda sid: (-quotas[sid][1], sid))
+        for sid in order[:stock - sum(targets.values())]:
+            targets[sid] += 1
+        profiles[period] = targets
+    return profiles
+
+
 def build_cases() -> dict[str, dict]:
     """Build all generated cases in deterministic key order."""
     cases = {
@@ -695,6 +721,7 @@ def build_cases() -> dict[str, dict]:
         "medium_canal_bend_daytime": medium_canal_bend(),
         "hard_volga_heights_evening": hard_volga_heights(),
     }
+    cases = {key: {**case, "target_profiles": period_targets(case)} for key, case in cases.items()}
     cases.update(stress_cases())
     return {key: cases[key] for key in sorted(cases)}
 

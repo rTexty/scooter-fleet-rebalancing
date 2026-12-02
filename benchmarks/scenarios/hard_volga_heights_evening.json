@@ -2773,5 +2773,71 @@
         "h24_h23"
       ]
     }
+  },
+  "target_profiles": {
+    "morning": {
+      "avalon_homes": 16,
+      "millwright_depot": 8,
+      "ferry_terminal": 32,
+      "old_market": 8,
+      "civic_center": 8,
+      "university_hill": 32,
+      "innovation_quay": 8,
+      "general_hospital": 8,
+      "stadium_gate": 8,
+      "theater_square": 8,
+      "riverside_flats": 16,
+      "botanic_garden": 8,
+      "north_market": 8,
+      "south_campus": 32
+    },
+    "daytime": {
+      "avalon_homes": 9,
+      "millwright_depot": 8,
+      "ferry_terminal": 9,
+      "old_market": 25,
+      "civic_center": 17,
+      "university_hill": 8,
+      "innovation_quay": 33,
+      "general_hospital": 9,
+      "stadium_gate": 8,
+      "theater_square": 8,
+      "riverside_flats": 8,
+      "botanic_garden": 25,
+      "north_market": 25,
+      "south_campus": 8
+    },
+    "evening": {
+      "avalon_homes": 16,
+      "millwright_depot": 12,
+      "ferry_terminal": 10,
+      "old_market": 10,
+      "civic_center": 10,
+      "university_hill": 20,
+      "innovation_quay": 18,
+      "general_hospital": 16,
+      "stadium_gate": 18,
+      "theater_square": 14,
+      "riverside_flats": 16,
+      "botanic_garden": 14,
+      "north_market": 16,
+      "south_campus": 10
+    },
+    "night": {
+      "avalon_homes": 38,
+      "millwright_depot": 8,
+      "ferry_terminal": 23,
+      "old_market": 8,
+      "civic_center": 8,
+      "university_hill": 15,
+      "innovation_quay": 8,
+      "general_hospital": 8,
+      "stadium_gate": 8,
+      "theater_square": 7,
+      "riverside_flats": 38,
+      "botanic_garden": 8,
+      "north_market": 8,
+      "south_campus": 15
+    }
   }
 }

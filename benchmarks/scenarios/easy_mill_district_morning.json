@@ -1019,5 +1019,43 @@
         ]
       ]
     }
+  },
+  "target_profiles": {
+    "morning": {
+      "flour_homes": 24,
+      "tram_stop": 16,
+      "market_hall": 24,
+      "technopark": 26,
+      "mill_square": 20,
+      "north_campus": 20,
+      "river_flats": 20
+    },
+    "daytime": {
+      "flour_homes": 13,
+      "tram_stop": 12,
+      "market_hall": 38,
+      "technopark": 50,
+      "mill_square": 13,
+      "north_campus": 12,
+      "river_flats": 12
+    },
+    "evening": {
+      "flour_homes": 43,
+      "tram_stop": 10,
+      "market_hall": 21,
+      "technopark": 11,
+      "mill_square": 11,
+      "north_campus": 11,
+      "river_flats": 43
+    },
+    "night": {
+      "flour_homes": 42,
+      "tram_stop": 25,
+      "market_hall": 8,
+      "technopark": 8,
+      "mill_square": 8,
+      "north_campus": 17,
+      "river_flats": 42
+    }
   }
 }

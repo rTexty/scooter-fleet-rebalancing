@@ -1975,5 +1975,55 @@
         "m15_m14"
       ]
     }
+  },
+  "target_profiles": {
+    "morning": {
+      "campus_gate": 40,
+      "science_park": 10,
+      "north_market": 10,
+      "old_town": 10,
+      "river_terminal": 40,
+      "west_homes": 20,
+      "south_homes": 20,
+      "east_business": 10,
+      "stadium_gate": 10,
+      "hospital_hill": 10
+    },
+    "daytime": {
+      "campus_gate": 24,
+      "science_park": 16,
+      "north_market": 13,
+      "old_town": 18,
+      "river_terminal": 14,
+      "west_homes": 20,
+      "south_homes": 18,
+      "east_business": 21,
+      "stadium_gate": 20,
+      "hospital_hill": 16
+    },
+    "evening": {
+      "campus_gate": 9,
+      "science_park": 9,
+      "north_market": 18,
+      "old_town": 9,
+      "river_terminal": 9,
+      "west_homes": 36,
+      "south_homes": 36,
+      "east_business": 9,
+      "stadium_gate": 36,
+      "hospital_hill": 9
+    },
+    "night": {
+      "campus_gate": 17,
+      "science_park": 8,
+      "north_market": 9,
+      "old_town": 8,
+      "river_terminal": 26,
+      "west_homes": 43,
+      "south_homes": 43,
+      "east_business": 9,
+      "stadium_gate": 8,
+      "hospital_hill": 9
+    }
   }
 }
