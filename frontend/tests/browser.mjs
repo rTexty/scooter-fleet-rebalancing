@@ -21,6 +21,13 @@ const url = `http://127.0.0.1:${server.address().port}`;
 const browser = await chromium.launch({ headless: true, ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}) });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1100 }, acceptDownloads: true });
 await page.coverage.startJSCoverage({ resetOnNavigation: false });
+const coverageEntries = [];
+async function reloadWithCoverage() {
+  coverageEntries.push(...await page.coverage.stopJSCoverage());
+  await page.coverage.startJSCoverage({ resetOnNavigation: true });
+  await page.reload();
+}
+
 let state = makeSnapshot(), failNextStep = false;
 const calls = [], errors = [], external = [];
 page.on('pageerror', error => errors.push(error.message));
@@ -249,7 +256,7 @@ try {
   assert.deepEqual(external, []);
   check('service failure preserves last state, pauses writes, reconnects without reset, keyboard road inspection, zero console errors');
   state = { ...makeSnapshot(1), status: 'incomplete', closed: ['n10_n00', 'n01_n00'] };
-  await page.reload();
+  await reloadWithCoverage();
   await page.locator('.station-marker.inaccessible').waitFor();
   assert.match(await page.locator('#run-status').innerText(), /Unresolved demand/);
   assert.match(await page.locator('#operation-facts').innerText(), /Unresolved/);
@@ -267,7 +274,7 @@ try {
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   await capture('incomplete-mobile');
   state = { ...state, metrics: { ...state.metrics, traveled_km: undefined }, vehicles: state.vehicles.map(vehicle => ({ ...vehicle, destination_eta: undefined })) };
-  await page.reload();
+  await reloadWithCoverage();
   await page.locator('.station-marker.inaccessible').waitFor();
   assert.match(await page.locator('#metrics>div').nth(2).innerText(), /Committed distance[\s\S]*1 km/);
   assert.match(await page.locator('#inspector-content').innerText(), /Arrival at[\s\S]*— min from start/);
@@ -284,7 +291,8 @@ try {
   await offline.close();
   check('missing service shows an honest empty state with no production fixture or fabricated metrics');
   const sourceCoverage = new Map();
-  for (const entry of (await page.coverage.stopJSCoverage()).filter(entry => entry.url.startsWith(url) && entry.source)) {
+  coverageEntries.push(...await page.coverage.stopJSCoverage());
+  for (const entry of coverageEntries.filter(entry => entry.url.startsWith(url) && entry.source)) {
     const covered = new Uint8Array(entry.source.length);
     const ranges = entry.functions.flatMap(fn => fn.ranges).sort((a, b) => (b.endOffset - b.startOffset) - (a.endOffset - a.startOffset));
     for (const range of ranges) covered.fill(range.count > 0 ? 1 : 0, range.startOffset, range.endOffset);
