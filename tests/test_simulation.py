@@ -327,7 +327,7 @@ class SimulationRegressionTests(unittest.TestCase):
         self.assertEqual(run_final["minute"], 20.0)
         self.assertEqual(run_final["metrics"]["makespan_minutes"], 4.0)
         self.assertTrue(run_final["metrics"]["deadline_ok"])
-        self.assertIn({"type": "road", "kind": "close", "edge_ids": ["B-C"], "factor": 1.0, "minute": 20.0}, run_final["trace"])
+        self.assertIn({"type": "road", "source": "scheduled", "kind": "close", "edge_ids": ["B-C"], "factor": 1.0, "minute": 20.0}, run_final["trace"])
         for key in ["minute", "status", "trace", "metrics", "inventory", "vehicles", "routes"]:
             self.assertEqual(without_latency(stepped_final[key]), without_latency(run_final[key]), key)
 
