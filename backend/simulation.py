@@ -144,8 +144,14 @@ class Simulation:
     def snapshot(self) -> dict[str, Any]:
         projection = self._projected_totals(self._routes)
         actual_makespan = max(self._finish_times.values(), default=0.0)
+        vehicles = self._vehicles_snapshot()
+        distance_ahead_on_occupied_roads = sum(
+            self._edges()[v["edge_id"]]["distance_km"] * (1 - v["progress"])
+            for v in vehicles if v["edge_id"] is not None
+        )
         metrics = {
             "distance_km": self._actual_distance,
+            "traveled_km": max(0.0, self._actual_distance - distance_ahead_on_occupied_roads),
             "makespan_minutes": actual_makespan,
             "remaining": self._remaining(),
             "balanced": sum(self.inventory[sid] == target for sid, target in self.targets.items()),
@@ -160,7 +166,7 @@ class Simulation:
             "minute": self.minute,
             "status": self._status(),
             "inventory": copy.deepcopy(self.inventory),
-            "vehicles": self._vehicles_snapshot(),
+            "vehicles": vehicles,
             "routes": self._routes_list(self._routes),
             "trace": copy.deepcopy(self.trace),
             "closed": sorted(self._closed_edges()),
