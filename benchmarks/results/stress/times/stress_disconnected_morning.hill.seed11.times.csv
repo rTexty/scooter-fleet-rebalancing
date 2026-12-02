@@ -1,0 +1,1 @@
+row_type,minute,truck_id,edge_id,station_id,pickup,drop,depart_minute,arrive_minute,elapsed_minutes,distance_km,road_kind,edge_ids,factor

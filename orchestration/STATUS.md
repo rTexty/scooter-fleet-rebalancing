@@ -1,3 +1,5 @@
-# Execution status
-At discovery 2 December 17:26 MSK, 94 minutes remained to registration and 15 h 24 min to slides. Aim for integrated tests, benchmark and clean release before presentation preparation. Current gate G1, completed G0 evidence includes actual official PDF, genuine course recap and common v2 format; extended scientific and competitive reviews are in progress. Algorithm core uses original implementations of graph search and local optimization; moderate black-box tools are unnecessary. Team identity, human contributions, GitLab address and benchmark-role confirmation requested from owner. Never submit externally. Previous evidence belongs to benchmark authors and will be attributed.
+# Release status
 
+The integrated dispatcher, original benchmark package and English defense materials are available locally. Evidence and release checks are in GATES.md. The external suite covered 1,000 cases per strategy. All 3,000 executions were valid, complete and on time and agreed with the supplied evaluator. All ten stress conditions returned legal traces; two retained outstanding demand and one finished late.
+
+The current human dependencies are the team roster and verified responsibilities, the private GitLab URL and confirmation of registration, publication and grading. No external submission or communication has been made by the engineering run. See docs/submission.md for the precise steps and deadlines.

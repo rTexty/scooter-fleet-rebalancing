@@ -1,0 +1,206 @@
+{
+  "routes": [
+    {
+      "truck_id": "van_01",
+      "stops": [
+        {
+          "station_id": "river_terminal",
+          "pickup": 10,
+          "drop": 0,
+          "edge_ids": []
+        },
+        {
+          "station_id": "campus_gate",
+          "pickup": 0,
+          "drop": 10,
+          "edge_ids": [
+            "m12_m07",
+            "m07_m02"
+          ]
+        },
+        {
+          "station_id": "river_terminal",
+          "pickup": 4,
+          "drop": 0,
+          "edge_ids": [
+            "m02_m07",
+            "m07_m12"
+          ]
+        },
+        {
+          "station_id": "west_homes",
+          "pickup": 6,
+          "drop": 0,
+          "edge_ids": [
+            "m12_m18"
+          ]
+        },
+        {
+          "station_id": "campus_gate",
+          "pickup": 0,
+          "drop": 4,
+          "edge_ids": [
+            "m18_m12",
+            "m12_m07",
+            "m07_m02"
+          ]
+        },
+        {
+          "station_id": "science_park",
+          "pickup": 0,
+          "drop": 6,
+          "edge_ids": [
+            "m02_m03",
+            "m03_m30"
+          ]
+        }
+      ]
+    },
+    {
+      "truck_id": "van_02",
+      "stops": [
+        {
+          "station_id": "south_homes",
+          "pickup": 10,
+          "drop": 0,
+          "edge_ids": [
+            "m24_m25"
+          ]
+        },
+        {
+          "station_id": "hospital_hill",
+          "pickup": 0,
+          "drop": 7,
+          "edge_ids": [
+            "m25_m26",
+            "m26_m27",
+            "m27_m28"
+          ]
+        },
+        {
+          "station_id": "stadium_gate",
+          "pickup": 0,
+          "drop": 3,
+          "edge_ids": [
+            "m28_m22"
+          ]
+        },
+        {
+          "station_id": "west_homes",
+          "pickup": 4,
+          "drop": 0,
+          "edge_ids": [
+            "m22_m21",
+            "m21_m20",
+            "m20_m19",
+            "m19_m18"
+          ]
+        },
+        {
+          "station_id": "science_park",
+          "pickup": 0,
+          "drop": 2,
+          "edge_ids": [
+            "m18_m12",
+            "m12_m07",
+            "m07_m08",
+            "m08_m03",
+            "m03_m30"
+          ]
+        },
+        {
+          "station_id": "north_market",
+          "pickup": 0,
+          "drop": 2,
+          "edge_ids": [
+            "m30_m04",
+            "m04_m10"
+          ]
+        }
+      ]
+    },
+    {
+      "truck_id": "van_03",
+      "stops": [
+        {
+          "station_id": "old_town",
+          "pickup": 10,
+          "drop": 0,
+          "edge_ids": [
+            "m17_m16",
+            "m16_m15",
+            "m15_m14"
+          ]
+        },
+        {
+          "station_id": "east_business",
+          "pickup": 0,
+          "drop": 10,
+          "edge_ids": [
+            "m14_m08",
+            "m08_m09",
+            "m09_m15",
+            "m15_m16"
+          ]
+        },
+        {
+          "station_id": "old_town",
+          "pickup": 4,
+          "drop": 0,
+          "edge_ids": [
+            "m16_m15",
+            "m15_m21",
+            "m21_m20",
+            "m20_m14"
+          ]
+        },
+        {
+          "station_id": "south_homes",
+          "pickup": 2,
+          "drop": 0,
+          "edge_ids": [
+            "m14_m20",
+            "m20_m19",
+            "m19_m25"
+          ]
+        },
+        {
+          "station_id": "west_homes",
+          "pickup": 4,
+          "drop": 0,
+          "edge_ids": [
+            "m25_m19",
+            "m19_m18"
+          ]
+        },
+        {
+          "station_id": "stadium_gate",
+          "pickup": 0,
+          "drop": 5,
+          "edge_ids": [
+            "m18_m19",
+            "m19_m20",
+            "m20_m21",
+            "m21_m22"
+          ]
+        },
+        {
+          "station_id": "east_business",
+          "pickup": 0,
+          "drop": 2,
+          "edge_ids": [
+            "m22_m16"
+          ]
+        },
+        {
+          "station_id": "north_market",
+          "pickup": 0,
+          "drop": 3,
+          "edge_ids": [
+            "m16_m10"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+station_id,name,kind,node_id,initial,target,final,picked_up,dropped_off,net_change,target_gap,balanced
+flour_homes,Flour Mill Homes,residential,e01,42,24,24,18,0,-18,0,True
+tram_stop,Old Tram Stop,transit,e06,26,16,16,10,0,-10,0,True
+market_hall,Mill Market Hall,retail,e08,18,24,24,0,6,6,0,True
+technopark,Technopark Gate,office,e13,12,26,26,0,14,14,0,True
+mill_square,Mill Square,mixed,e09,20,20,20,0,0,0,0,True
+north_campus,North Campus Court,university,e16,12,20,20,0,8,8,0,True
+river_flats,Riverbend Flats,residential,e15,20,20,20,0,0,0,0,True

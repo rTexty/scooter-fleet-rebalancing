@@ -1,0 +1,85 @@
+{
+  "scenario_id": "stress_inaccessible_deficit_daytime",
+  "algorithm": "hill",
+  "seed": 11,
+  "metrics": {
+    "valid": true,
+    "complete": false,
+    "deadline_ok": true,
+    "errors": [],
+    "distance_km": 0.0,
+    "makespan_minutes": 0.0,
+    "remaining": 30,
+    "inventory": {
+      "west_homes": 50,
+      "west_depot": 30,
+      "east_business": 15,
+      "east_campus": 10,
+      "central_market": 15,
+      "north_shops": 12,
+      "south_flats": 10,
+      "island_landing": 8
+    },
+    "loads": {
+      "van_01": 0,
+      "van_02": 0
+    }
+  },
+  "runtime_ms": 0.816666,
+  "replan_ms": 0.0,
+  "convergence": [
+    {
+      "iteration": 0,
+      "distance_km": 0.0,
+      "makespan_minutes": 0.0,
+      "accepted": true
+    },
+    {
+      "iteration": 1,
+      "distance_km": 1.152,
+      "makespan_minutes": 1.896,
+      "accepted": false
+    },
+    {
+      "iteration": 2,
+      "distance_km": 0.0,
+      "makespan_minutes": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 3,
+      "distance_km": 0.0,
+      "makespan_minutes": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 4,
+      "distance_km": 1.152,
+      "makespan_minutes": 2.083,
+      "accepted": false
+    },
+    {
+      "iteration": 5,
+      "distance_km": 0.0,
+      "makespan_minutes": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 6,
+      "distance_km": 0.0,
+      "makespan_minutes": 0.0,
+      "accepted": false
+    }
+  ],
+  "routes": [
+    {
+      "truck_id": "van_01",
+      "stops": []
+    },
+    {
+      "truck_id": "van_02",
+      "stops": []
+    }
+  ],
+  "trace": []
+}

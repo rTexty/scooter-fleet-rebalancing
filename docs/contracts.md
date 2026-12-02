@@ -14,3 +14,13 @@ GET /api/scenarios -> {scenarios:[{id,title,difficulty,period}],algorithms:['gre
 ## Worked example
 With road A–B–D and alternative B–C–D, van carrying six is midway A–B when B–D closes. Preserve its load, current edge and progress. When reaching B it may enter B–C, then C–D. Six are unloaded once at D. Validate trace independently. If both alternatives close and no fleet can satisfy D, expose remaining six and a non-success status. Reopening a path can restore a stalled simulation.
 
+
+## Live telemetry and tie ordering
+
+A road entry commits its full distance and exit time to the van. Live metrics.distance_km and makespan_minutes include those commitments. metrics.traveled_km measures physical distance up to the displayed instant using progress on every occupied edge. All converge to the independent trace totals at the final stop. metrics.balanced is the number of stations at target. A vehicle's eta is the absolute exit minute of its occupied edge. destination_eta is the projected absolute minute of its next service. Both use the simulation clock.
+
+Scheduled changes at a timestamp take precedence over new admissions. A manual command acts after the last state already shown, even if the timestamp is the same. Road records preserve source as scheduled or manual. Simultaneous services take stable vehicle-ID order, including zero-duration local edges. A vehicle in flight keeps status running after its committed arrival misses the deadline. The deadline flag turns false and completed late service yields status late.
+
+The three original city files include four explicit target_profiles keyed by the selected run period. Their authored default targets are preserved. Other profiles are synthetic zone-type weights apportioned to whole scooters with deterministic largest remainders. Each period conserves the city's stock. The loader leaves externally supplied targets alone when a profile is absent. Coordinates may be signed. Changing period starts a scenario with its own inventory, traffic and period horizon.
+
+The external v2 route sheet associates each travelled leg with a subsequent station service. If a truck is stranded at an ordinary junction after its last service, this export cannot express the final leg. The canonical execution trace preserves the distance, elapsed time and onboard load in this case.

@@ -1,0 +1,103 @@
+{
+  "scenario_id": "easy_mill_district_morning",
+  "allocations": [
+    {
+      "station_id": "flour_homes",
+      "name": "Flour Mill Homes",
+      "kind": "residential",
+      "node_id": "e01",
+      "initial": 42,
+      "target": 24,
+      "final": 24,
+      "picked_up": 18,
+      "dropped_off": 0,
+      "net_change": -18,
+      "target_gap": 0,
+      "balanced": true
+    },
+    {
+      "station_id": "tram_stop",
+      "name": "Old Tram Stop",
+      "kind": "transit",
+      "node_id": "e06",
+      "initial": 26,
+      "target": 16,
+      "final": 16,
+      "picked_up": 10,
+      "dropped_off": 0,
+      "net_change": -10,
+      "target_gap": 0,
+      "balanced": true
+    },
+    {
+      "station_id": "market_hall",
+      "name": "Mill Market Hall",
+      "kind": "retail",
+      "node_id": "e08",
+      "initial": 18,
+      "target": 24,
+      "final": 24,
+      "picked_up": 0,
+      "dropped_off": 6,
+      "net_change": 6,
+      "target_gap": 0,
+      "balanced": true
+    },
+    {
+      "station_id": "technopark",
+      "name": "Technopark Gate",
+      "kind": "office",
+      "node_id": "e13",
+      "initial": 12,
+      "target": 26,
+      "final": 26,
+      "picked_up": 0,
+      "dropped_off": 14,
+      "net_change": 14,
+      "target_gap": 0,
+      "balanced": true
+    },
+    {
+      "station_id": "mill_square",
+      "name": "Mill Square",
+      "kind": "mixed",
+      "node_id": "e09",
+      "initial": 20,
+      "target": 20,
+      "final": 20,
+      "picked_up": 0,
+      "dropped_off": 0,
+      "net_change": 0,
+      "target_gap": 0,
+      "balanced": true
+    },
+    {
+      "station_id": "north_campus",
+      "name": "North Campus Court",
+      "kind": "university",
+      "node_id": "e16",
+      "initial": 12,
+      "target": 20,
+      "final": 20,
+      "picked_up": 0,
+      "dropped_off": 8,
+      "net_change": 8,
+      "target_gap": 0,
+      "balanced": true
+    },
+    {
+      "station_id": "river_flats",
+      "name": "Riverbend Flats",
+      "kind": "residential",
+      "node_id": "e15",
+      "initial": 20,
+      "target": 20,
+      "final": 20,
+      "picked_up": 0,
+      "dropped_off": 0,
+      "net_change": 0,
+      "target_gap": 0,
+      "balanced": true
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+# Switchyard
+
+A local dispatch simulator for redistributing 150–200 shared scooters across an urban road network. Run three search strategies on the same fleet, block roads while vans are moving, and replay every pickup, delivery and road traversal independently.
+
+## Start the dispatcher
+
+Python 3.10 or later and a current browser are sufficient. From this checkout run:
+
+    ./start.sh
+
+Open **http://127.0.0.1:8765**. Set PORT to choose another port. The app serves its own street graph, scripts and map assets. The three cities are original schematic networks. No account, external map, database, build or API key is required. Each local server controls one shared simulation.
+
+## Reproduce the live demonstration
+
+1. Open Operations and select **Canal junction**. The two capacity-ten vans start empty.
+2. Click **Step** once. Van v0 holds six scooters and is halfway along AB. Select directed road B → D, leave both directions enabled, and click **Close road**.
+3. Inspect the old and new plan, the load, and the measured replanning time. Continue to minute six. The van finishes AB, then takes BC and CD. It unloads once at campus.
+4. The open-road control takes 2 km and 4 minutes. The closure run takes 3.6 km and 6 minutes. Open the vehicle ledger to inspect the actual services and paths.
+5. The Benchmark tab runs fresh simulations alongside the live dispatch. Select scenarios, algorithms and seeds, then export the comparison. Change the period on an original city to compare target inventories and traffic.
+
+The release default pairs A* road search with hill climbing over a feasible transfer plan. Greedy construction and seeded simulated annealing use the same graph, execution engine and independent validator.
+
+## Evidence
+
+| Material | Location |
+|---|---|
+| English slides and speaker notes | [Switchyard.PDF](presentation/Switchyard.PDF) · [timed demonstration and Q&A](presentation/defense.md) |
+| Offline fallback | [recorded junction replay](presentation/backup/junction.html) · [integrated captures](presentation/backup/) |
+| Original shareable benchmark | [standalone ZIP](benchmarks/switchyard-benchmarks.zip) · [schemas and instructions](benchmarks/README.md) |
+| Local benchmark outputs | [27 matched city runs](benchmarks/results/base/summary.csv) · [10 stress cases](benchmarks/results/stress/summary.csv) |
+| External cross-check | [3,000 results](benchmarks/results/common-v2.csv) · [all executed route exports and external evaluations](benchmarks/results/common-v2-evidence.zip) |
+| Model and implementation | [math](docs/mathematical-model.md) · [search](docs/algorithm-design.md) · [architecture](docs/architecture.md) · [contracts](docs/contracts.md) |
+| Research | [course evidence](docs/research/course-algorithm-compliance.md) · [literature](docs/research/algorithm-research.md) · [six-project comparison](docs/research/competitive-analysis.md) |
+| Acceptance | [release checks](orchestration/GATES.md) · [adversarial tests](docs/qa-adversarial.md) · [rubric mapping](docs/requirements-traceability.md) |
+| Submission | [official requirements](docs/requirements.md) · [deadlines, bonus inquiry and private GitLab handoff](docs/submission.md) |
+
+## Reproduce the checks
+
+    python3 -m unittest discover -s tests -v
+    node --test frontend/tests/*.test.mjs
+    python3 -m benchmarks.generate --check
+    python3 -m benchmarks.runner --suite base --algorithm greedy,hill,anneal --seed 11,23,47 --budget 60 --out artifacts/base
+    python3 -m benchmarks.runner --suite stress --algorithm hill --seed 11 --out artifacts/stress
+    python3 -m benchmarks.runner --zip artifacts/switchyard-benchmarks.zip --package-only
+
+The optional common-suite run requires the course-provided archive. Supply its local path. This generates fresh independent results with explicit executed roads.
+
+    python3 scripts/common_benchmark.py --zip /path/to/benchmarks_v2.zip --all --seeds 0 --budget 60 --out artifacts/common
+
+Browser QA and PDF regeneration use Node and Playwright with Chromium. Install Playwright for those tools, then install its Chromium with npx playwright install chromium, or specify an installed Chromium executable. Start a fresh dispatcher before running the browser check.
+
+    CHROMIUM=/path/to/chromium node tests/defense-browser.cjs
+    python3 scripts/defense_replay.py
+    python3 presentation/build.py --browser /path/to/chromium
+
+The checked-in PDF and backup replay open directly. For submission, copy presentation/team.example.json to presentation/team.json, enter the team's verified name, contributions and GitLab URL, rebuild, and name the submitted PDF after the team. Keep individual email addresses out of the public repository.
+
+## Limits
+
+Slot targets are inputs, and service takes zero simulated minutes. Automatic charging follows the brief. The model omits individual rental trajectories, dwell queues and demand forecasting. An occupied edge finishes at entry-time cost. A heuristic can miss a better schedule. The simulator reports unserved inventory and lateness separately from trace legality. For stranded vans, the execution ledger preserves costs through the last junction even when the external service-stop format cannot encode that junction.

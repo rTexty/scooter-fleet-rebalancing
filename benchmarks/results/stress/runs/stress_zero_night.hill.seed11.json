@@ -1,0 +1,49 @@
+{
+  "scenario_id": "stress_zero_night",
+  "algorithm": "hill",
+  "seed": 11,
+  "metrics": {
+    "valid": true,
+    "complete": true,
+    "deadline_ok": true,
+    "errors": [],
+    "distance_km": 0.0,
+    "makespan_minutes": 0.0,
+    "remaining": 0,
+    "inventory": {
+      "west_homes": 42,
+      "west_depot": 24,
+      "east_business": 18,
+      "east_campus": 14,
+      "central_market": 16,
+      "north_shops": 12,
+      "south_flats": 12,
+      "island_landing": 12
+    },
+    "loads": {
+      "van_01": 0,
+      "van_02": 0
+    }
+  },
+  "runtime_ms": 0.665583,
+  "replan_ms": 0.0,
+  "convergence": [
+    {
+      "iteration": 0,
+      "distance_km": 0.0,
+      "makespan_minutes": 0.0,
+      "accepted": true
+    }
+  ],
+  "routes": [
+    {
+      "truck_id": "van_01",
+      "stops": []
+    },
+    {
+      "truck_id": "van_02",
+      "stops": []
+    }
+  ],
+  "trace": []
+}

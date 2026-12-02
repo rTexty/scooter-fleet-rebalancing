@@ -22,3 +22,15 @@ The target is 10 base points plus one possible bonus. Judges determine the actua
 | Access to source and attribution | Last slides, external v2 guide and licenses in research analysis |
 | Submission/deadline/attendance | docs/requirements.md and operator release instructions |
 
+
+## English defense slide numbers
+
+| Slide | Evidence |
+|---|---|
+| 1–3 | Motivation, inventory and objective, capacity and units |
+| 4–5 | Methods and integrated architecture |
+| 6–7 | Actual application and moving-vehicle closure |
+| 8–10 | Original tournament and independent 1,000-case cross-check |
+| 11–12 | Pros, cons and future experiments |
+| 13 | Extra functionality, origin of external work and bonus status |
+| 14 | Human contributions and GitLab URL await owner confirmation |

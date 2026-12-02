@@ -5,3 +5,5 @@
 - A bounded algorithm can stop with unmet demand. Only a proof, such as a separating cut, establishes infeasibility. Demo results must state what actually happened.
 - Source code remains local. Keep private GitLab visibility through the academic deadline and only change publication after owner authorization. 
 
+
+Release findings: input demand profiles are synthetic; operator-reported traffic applies on entry; planning budgets are finite. The internal execution ledger is authoritative for a van stranded short of a station. The external stop-sheet format loses this last edge. See docs/qa-adversarial.md for the reproduced example. Human submission and benchmark award status require course-team confirmation.

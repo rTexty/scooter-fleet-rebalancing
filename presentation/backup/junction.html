@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Switchyard · recorded incident</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ea;color:#162e2d;font:18px/1.45 system-ui}
+main{margin:auto;max-width:980px;padding:4vw}h1{font-size:clamp(36px,6vw,68px);line-height:1.04;margin:.25em 0}
+small{text-transform:uppercase;letter-spacing:.1em}table{width:100%;border-collapse:collapse;background:white}
+td,th{text-align:left;padding:.45em .7em;border-bottom:1px solid #d5dad4}svg{width:100%;height:auto;background:#e6ebe2;border-radius:4px}
+</style><main><small>Switchyard / Offline record</small><h1>A closure at Canal junction</h1>
+<p>Recorded from the simulator. At minute 1, van v0 was halfway along AB with six scooters. The dispatcher closed BD in both directions.</p>
+<svg viewBox="0 0 760 210" role="img" aria-label="Actual route from Canal homes via B and C to East campus. Road BD was closed.">
+<g fill="none" stroke-width="8"><path d="M75 132H295L456 45L665 132" stroke="#177d69"/><path d="M295 132H665" stroke="#bd573a" stroke-dasharray="14 9"/></g>
+<g fill="#183c38" font-family="system-ui" font-size="21"><text x="35" y="175">A / Homes</text><text x="277" y="175">B</text><text x="458" y="29">C</text><text x="614" y="175">D / Campus</text></g></svg>
+<p>The detour increased fleet distance from <b>2.0 to 3.6 km</b>. The final van finished at <b>6 min</b>, compared with 4 min on the open network. The event handler recorded 0.03 ms on this run.</p>
+<h2>Executed actions</h2><table><thead><tr><th>Minute</th><th>Actor</th><th>Action</th></tr></thead><tbody><tr><td>0</td><td>v0</td><td>home · pick up 6, drop 0</td></tr><tr><td>0</td><td>v0</td><td>enter AB</td></tr><tr><td>1</td><td>Dispatcher</td><td>close BD, DB</td></tr><tr><td>2</td><td>v0</td><td>exit AB</td></tr><tr><td>2</td><td>v0</td><td>enter BC</td></tr><tr><td>4</td><td>v0</td><td>exit BC</td></tr><tr><td>4</td><td>v0</td><td>enter CD</td></tr><tr><td>6</td><td>v0</td><td>exit CD</td></tr><tr><td>6</td><td>v0</td><td>campus · pick up 0, drop 6</td></tr></tbody></table>
+<p>Independent replay confirmed all inventories reached target and all vans finished empty.</p></main></html>

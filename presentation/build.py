@@ -6,7 +6,6 @@ from pathlib import Path
 import shutil
 import statistics
 import subprocess
-import tempfile
 
 HERE = Path(__file__).resolve().parent
 
@@ -48,7 +47,7 @@ def deck(team, evidence, replay):
     slide('How the fleet chooses its stops','Capacitated pickup and delivery with split quantities',
           paragraphs(('Construct a plan','Allocate surplus to deficits in loads up to capacity. Reserve quantities as stops are assigned so two vans cannot promise the same scooters.'),
                      ('Search nearby plans','Evaluate bounded changes to transfer assignments and visit order. Hill climbing retains improvements. Seeded annealing can accept a worse candidate and still preserve its best plan.'))
-          +'<p class="note">The routing search returns a sequence of road IDs for each leg. Kilometres and minutes are evaluated separately.</p>',
+          +'<p class="note">A* returns the actual roads for each leg. Its straight-line estimate is scaled by the lowest cost per coordinate kilometre. We evaluate kilometres and minutes separately.</p>',
           'Course evidence: Assignment 1 and Intro to AI Midterm Recap. Search details and limits are in the algorithm design.')
     slide('One clock governs the moving fleet','A browser action advances the same Python simulator that executes benchmark runs.',
           table(['Component','Input','Observable result'],[
@@ -81,7 +80,7 @@ def deck(team, evidence, replay):
           '¹ Mean on valid, complete, on-time executions. Elapsed runtime includes planning and simulation. Original local cases.')
     rows=[]
     for case in datasets:
-        row=[case]
+        row=[case.replace('_', ' ').title()]
         for alg in ('greedy','hill','anneal'):
             group=[r for r in evidence['rows'] if r['scenario']==case and r['strategy']==alg and r['valid'] and r['complete'] and r['deadline_ok']]
             row.append(f'{statistics.mean(r["distance"] for r in group):.2f} / {statistics.mean(r["makespan"] for r in group):.2f}' if group else 'Incomplete')
@@ -92,9 +91,14 @@ def deck(team, evidence, replay):
     official=HERE/'common-evidence.json'
     if official.exists():
         d=json.loads(official.read_text())
-        slide('Checking the shared benchmark','The external evaluator consumes the exact road IDs our vans actually used.',
-              table(['Cases checked','Complete and on time','Distance/time mismatches'],[[d['tested'],d['passed'],d['mismatches']]])
-              +'<p class="note">'+text(d['description'])+'</p>',d['source'])
+        slide('Hill climbing leads on the shared suite',
+              f"{d['scenarios']:,} cases per strategy. All {d['passed']:,} runs finished on time with matching external costs.",
+              table(['Strategy','Mean fleet km','Mean makespan','Valid and on time'],[
+                  [alg.title(), f"{d['groups'][alg]['internal_distance_km']['mean']:.2f}",
+                   f"{d['groups'][alg]['internal_makespan_minutes']['mean']:.2f} min",
+                   f"{d['groups'][alg]['passed']:,} / {d['groups'][alg]['runs']:,}"]
+                  for alg in ('greedy','hill','anneal')])
+              +'<p class="note">'+text(d['description'])+'</p>', d['source'])
     slide('Strengths and limitations','What the demonstration establishes',
           paragraphs(('Strengths','A road closure preserves the completed trip prefix and the van’s load. The same execution can be replayed and compared in kilometres and minutes.'),
                      ('Limitations','A bounded search can miss a shorter or feasible plan. Targets are supplied, service takes zero time and traffic changes through explicit events.')))
@@ -144,11 +148,9 @@ def main():
     slides=deck(team,evidence,replay)
     source=HERE/'defense.html'
     source.write_text('<!doctype html><meta charset="utf-8"><html lang="en"><title>Switchyard defense</title><style>'+CSS+'</style><body>'+''.join(slides)+'</body></html>')
-    if not args.browser: raise SystemExit('Install Chromium or pass --browser to export PDF')
     outfile=HERE/'Switchyard.PDF'
-    with tempfile.TemporaryDirectory() as profile:
-        subprocess.run([args.browser,'--headless','--disable-gpu','--no-pdf-header-footer','--no-first-run',
-                        '--user-data-dir='+profile,'--print-to-pdf='+str(outfile),source.as_uri()],check=True)
+    subprocess.run(['node',str(HERE/'print.cjs'),str(source),str(outfile),args.browser or ''],
+                   check=True,timeout=60)
     print(f'{len(slides)} slides: {outfile}')
 
 if __name__=='__main__':

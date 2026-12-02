@@ -1,0 +1,1354 @@
+{
+  "scenario_id": "hard_volga_heights_evening",
+  "algorithm": "anneal",
+  "seed": 47,
+  "metrics": {
+    "valid": true,
+    "complete": true,
+    "deadline_ok": true,
+    "errors": [],
+    "distance_km": 43.65499999999999,
+    "makespan_minutes": 55.41899999999998,
+    "remaining": 0,
+    "inventory": {
+      "avalon_homes": 16,
+      "millwright_depot": 12,
+      "ferry_terminal": 10,
+      "old_market": 10,
+      "civic_center": 10,
+      "university_hill": 20,
+      "innovation_quay": 18,
+      "general_hospital": 16,
+      "stadium_gate": 18,
+      "theater_square": 14,
+      "riverside_flats": 16,
+      "botanic_garden": 14,
+      "north_market": 16,
+      "south_campus": 10
+    },
+    "loads": {
+      "van_01": 0,
+      "van_02": 0,
+      "van_03": 0,
+      "van_04": 0,
+      "van_05": 0
+    }
+  },
+  "runtime_ms": 10.553625,
+  "replan_ms": 0.116625,
+  "convergence": [
+    {
+      "iteration": 0,
+      "distance_km": 42.871,
+      "makespan_minutes": 54.099,
+      "accepted": true
+    },
+    {
+      "iteration": 1,
+      "distance_km": 42.871,
+      "makespan_minutes": 54.099,
+      "accepted": false
+    },
+    {
+      "iteration": 2,
+      "distance_km": 47.551,
+      "makespan_minutes": 54.099,
+      "accepted": true
+    },
+    {
+      "iteration": 3,
+      "distance_km": 46.673,
+      "makespan_minutes": 54.099,
+      "accepted": false
+    },
+    {
+      "iteration": 4,
+      "distance_km": 42.967,
+      "makespan_minutes": 54.099,
+      "accepted": false
+    },
+    {
+      "iteration": 5,
+      "distance_km": 47.551,
+      "makespan_minutes": 54.099,
+      "accepted": true
+    },
+    {
+      "iteration": 6,
+      "distance_km": 50.945,
+      "makespan_minutes": 98.659,
+      "accepted": false
+    },
+    {
+      "iteration": 7,
+      "distance_km": 49.298,
+      "makespan_minutes": 54.099,
+      "accepted": false
+    },
+    {
+      "iteration": 8,
+      "distance_km": 47.551,
+      "makespan_minutes": 53.517,
+      "accepted": false
+    },
+    {
+      "iteration": 9,
+      "distance_km": 53.49,
+      "makespan_minutes": 64.063,
+      "accepted": false
+    },
+    {
+      "iteration": 10,
+      "distance_km": 47.551,
+      "makespan_minutes": 54.099,
+      "accepted": true
+    },
+    {
+      "iteration": 11,
+      "distance_km": 38.775,
+      "makespan_minutes": 53.649,
+      "accepted": false
+    },
+    {
+      "iteration": 12,
+      "distance_km": 48.164,
+      "makespan_minutes": 68.817,
+      "accepted": false
+    },
+    {
+      "iteration": 13,
+      "distance_km": 39.554,
+      "makespan_minutes": 54.099,
+      "accepted": false
+    },
+    {
+      "iteration": 14,
+      "distance_km": 39.88,
+      "makespan_minutes": 54.099,
+      "accepted": false
+    },
+    {
+      "iteration": 15,
+      "distance_km": 51.123,
+      "makespan_minutes": 61.527,
+      "accepted": false
+    },
+    {
+      "iteration": 16,
+      "distance_km": 48.412,
+      "makespan_minutes": 57.769,
+      "accepted": false
+    },
+    {
+      "iteration": 17,
+      "distance_km": 50.45,
+      "makespan_minutes": 52.586,
+      "accepted": false
+    },
+    {
+      "iteration": 18,
+      "distance_km": 47.867,
+      "makespan_minutes": 54.099,
+      "accepted": false
+    },
+    {
+      "iteration": 19,
+      "distance_km": 38.058,
+      "makespan_minutes": 54.099,
+      "accepted": false
+    },
+    {
+      "iteration": 20,
+      "distance_km": 50.945,
+      "makespan_minutes": 54.099,
+      "accepted": false
+    },
+    {
+      "iteration": 21,
+      "distance_km": 47.524,
+      "makespan_minutes": 54.099,
+      "accepted": false
+    },
+    {
+      "iteration": 22,
+      "distance_km": 53.424,
+      "makespan_minutes": 60.961,
+      "accepted": false
+    },
+    {
+      "iteration": 23,
+      "distance_km": 47.551,
+      "makespan_minutes": 54.877,
+      "accepted": true
+    },
+    {
+      "iteration": 24,
+      "distance_km": 47.551,
+      "makespan_minutes": 54.877,
+      "accepted": false
+    },
+    {
+      "iteration": 25,
+      "distance_km": 47.551,
+      "makespan_minutes": 54.877,
+      "accepted": true
+    },
+    {
+      "iteration": 26,
+      "distance_km": 44.93,
+      "makespan_minutes": 48.858,
+      "accepted": false
+    },
+    {
+      "iteration": 27,
+      "distance_km": 41.205,
+      "makespan_minutes": 54.877,
+      "accepted": false
+    },
+    {
+      "iteration": 28,
+      "distance_km": 48.906,
+      "makespan_minutes": 54.877,
+      "accepted": false
+    },
+    {
+      "iteration": 29,
+      "distance_km": 44.227,
+      "makespan_minutes": 54.877,
+      "accepted": false
+    },
+    {
+      "iteration": 30,
+      "distance_km": 43.731,
+      "makespan_minutes": 54.877,
+      "accepted": false
+    },
+    {
+      "iteration": 31,
+      "distance_km": 42.642,
+      "makespan_minutes": 54.877,
+      "accepted": false
+    },
+    {
+      "iteration": 32,
+      "distance_km": 47.532,
+      "makespan_minutes": 54.877,
+      "accepted": false
+    },
+    {
+      "iteration": 33,
+      "distance_km": 47.551,
+      "makespan_minutes": 54.877,
+      "accepted": true
+    },
+    {
+      "iteration": 34,
+      "distance_km": 45.632,
+      "makespan_minutes": 48.153,
+      "accepted": false
+    },
+    {
+      "iteration": 35,
+      "distance_km": 53.49,
+      "makespan_minutes": 70.521,
+      "accepted": false
+    },
+    {
+      "iteration": 36,
+      "distance_km": 48.333,
+      "makespan_minutes": 54.877,
+      "accepted": false
+    },
+    {
+      "iteration": 37,
+      "distance_km": 47.551,
+      "makespan_minutes": 51.294,
+      "accepted": false
+    },
+    {
+      "iteration": 38,
+      "distance_km": 53.573,
+      "makespan_minutes": 79.368,
+      "accepted": false
+    },
+    {
+      "iteration": 39,
+      "distance_km": 47.551,
+      "makespan_minutes": 54.877,
+      "accepted": true
+    },
+    {
+      "iteration": 40,
+      "distance_km": 47.551,
+      "makespan_minutes": 54.877,
+      "accepted": false
+    },
+    {
+      "iteration": 41,
+      "distance_km": 47.551,
+      "makespan_minutes": 54.877,
+      "accepted": false
+    },
+    {
+      "iteration": 42,
+      "distance_km": 49.511,
+      "makespan_minutes": 54.877,
+      "accepted": false
+    },
+    {
+      "iteration": 43,
+      "distance_km": 48.639,
+      "makespan_minutes": 54.877,
+      "accepted": false
+    },
+    {
+      "iteration": 44,
+      "distance_km": 47.551,
+      "makespan_minutes": 54.877,
+      "accepted": false
+    },
+    {
+      "iteration": 45,
+      "distance_km": 46.726,
+      "makespan_minutes": 49.552,
+      "accepted": false
+    },
+    {
+      "iteration": 46,
+      "distance_km": 48.906,
+      "makespan_minutes": 54.877,
+      "accepted": false
+    },
+    {
+      "iteration": 47,
+      "distance_km": 42.642,
+      "makespan_minutes": 54.877,
+      "accepted": false
+    },
+    {
+      "iteration": 48,
+      "distance_km": 48.694,
+      "makespan_minutes": 57.812,
+      "accepted": false
+    },
+    {
+      "iteration": 49,
+      "distance_km": 43.545,
+      "makespan_minutes": 54.877,
+      "accepted": false
+    },
+    {
+      "iteration": 50,
+      "distance_km": 48.369,
+      "makespan_minutes": 54.877,
+      "accepted": false
+    },
+    {
+      "iteration": 51,
+      "distance_km": 37.214,
+      "makespan_minutes": 54.877,
+      "accepted": false
+    },
+    {
+      "iteration": 52,
+      "distance_km": 49.511,
+      "makespan_minutes": 54.877,
+      "accepted": false
+    },
+    {
+      "iteration": 53,
+      "distance_km": 47.551,
+      "makespan_minutes": 54.877,
+      "accepted": false
+    },
+    {
+      "iteration": 54,
+      "distance_km": 50.36,
+      "makespan_minutes": 54.877,
+      "accepted": false
+    },
+    {
+      "iteration": 55,
+      "distance_km": 39.554,
+      "makespan_minutes": 54.877,
+      "accepted": false
+    },
+    {
+      "iteration": 56,
+      "distance_km": 48.906,
+      "makespan_minutes": 54.877,
+      "accepted": false
+    },
+    {
+      "iteration": 57,
+      "distance_km": 33.16,
+      "makespan_minutes": 38.803,
+      "accepted": false
+    },
+    {
+      "iteration": 58,
+      "distance_km": 46.726,
+      "makespan_minutes": 49.552,
+      "accepted": false
+    },
+    {
+      "iteration": 59,
+      "distance_km": 43.997,
+      "makespan_minutes": 54.877,
+      "accepted": false
+    },
+    {
+      "iteration": 60,
+      "distance_km": 39.413,
+      "makespan_minutes": 54.877,
+      "accepted": false
+    }
+  ],
+  "routes": [
+    {
+      "truck_id": "van_01",
+      "stops": [
+        {
+          "station_id": "avalon_homes",
+          "pickup": 10,
+          "drop": 0,
+          "edge_ids": []
+        },
+        {
+          "station_id": "theater_square",
+          "pickup": 0,
+          "drop": 8,
+          "edge_ids": [
+            "h00_h11",
+            "h11_h12",
+            "h12_h13"
+          ]
+        },
+        {
+          "station_id": "stadium_gate",
+          "pickup": 0,
+          "drop": 2,
+          "edge_ids": [
+            "h13_h14",
+            "h14_h15",
+            "h15_h16",
+            "h16_h17"
+          ]
+        }
+      ]
+    },
+    {
+      "truck_id": "van_02",
+      "stops": [
+        {
+          "station_id": "millwright_depot",
+          "pickup": 10,
+          "drop": 0,
+          "edge_ids": []
+        },
+        {
+          "station_id": "stadium_gate",
+          "pickup": 0,
+          "drop": 8,
+          "edge_ids": [
+            "h07_h17"
+          ]
+        },
+        {
+          "station_id": "innovation_quay",
+          "pickup": 0,
+          "drop": 2,
+          "edge_ids": [
+            "h17_h27"
+          ]
+        },
+        {
+          "station_id": "millwright_depot",
+          "pickup": 2,
+          "drop": 0,
+          "edge_ids": [
+            "h27_h17",
+            "h17_h07"
+          ]
+        },
+        {
+          "station_id": "avalon_homes",
+          "pickup": 2,
+          "drop": 0,
+          "edge_ids": [
+            "h07_h06",
+            "h06_h05",
+            "h05_h04",
+            "h04_h03",
+            "h03_h02",
+            "h02_h01",
+            "h01_h00"
+          ]
+        },
+        {
+          "station_id": "innovation_quay",
+          "pickup": 0,
+          "drop": 4,
+          "edge_ids": [
+            "h00_h10",
+            "h10_h11",
+            "h11_h12",
+            "h12_h13",
+            "h13_h14",
+            "h14_h24",
+            "h24_h25",
+            "h25_h26",
+            "h26_h27"
+          ]
+        }
+      ]
+    },
+    {
+      "truck_id": "van_03",
+      "stops": [
+        {
+          "station_id": "ferry_terminal",
+          "pickup": 10,
+          "drop": 0,
+          "edge_ids": []
+        },
+        {
+          "station_id": "university_hill",
+          "pickup": 0,
+          "drop": 10,
+          "edge_ids": [
+            "h20_h21",
+            "h21_h22",
+            "h22_h33",
+            "h33_h43",
+            "h43_hr2"
+          ]
+        }
+      ]
+    },
+    {
+      "truck_id": "van_04",
+      "stops": [
+        {
+          "station_id": "old_market",
+          "pickup": 10,
+          "drop": 0,
+          "edge_ids": []
+        },
+        {
+          "station_id": "university_hill",
+          "pickup": 0,
+          "drop": 4,
+          "edge_ids": [
+            "h22_h33",
+            "h33_h43",
+            "h43_hr2"
+          ]
+        },
+        {
+          "station_id": "general_hospital",
+          "pickup": 0,
+          "drop": 6,
+          "edge_ids": [
+            "hr2_h43",
+            "h43_h44",
+            "h44_h35"
+          ]
+        }
+      ]
+    },
+    {
+      "truck_id": "van_05",
+      "stops": [
+        {
+          "station_id": "civic_center",
+          "pickup": 8,
+          "drop": 0,
+          "edge_ids": []
+        },
+        {
+          "station_id": "ferry_terminal",
+          "pickup": 2,
+          "drop": 0,
+          "edge_ids": [
+            "h33_h22",
+            "h22_h21",
+            "h21_h20"
+          ]
+        },
+        {
+          "station_id": "general_hospital",
+          "pickup": 0,
+          "drop": 4,
+          "edge_ids": [
+            "h20_h21",
+            "h21_h22",
+            "h22_h33",
+            "h33_h34",
+            "h34_h35"
+          ]
+        },
+        {
+          "station_id": "innovation_quay",
+          "pickup": 0,
+          "drop": 6,
+          "edge_ids": [
+            "h35_h26",
+            "h26_h27"
+          ]
+        }
+      ]
+    }
+  ],
+  "trace": [
+    {
+      "type": "service",
+      "truck_id": "van_01",
+      "station_id": "avalon_homes",
+      "pickup": 10,
+      "drop": 0,
+      "minute": 0.0,
+      "id": "svc-1"
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "h00_h11",
+      "minute": 0.0
+    },
+    {
+      "type": "service",
+      "truck_id": "van_02",
+      "station_id": "millwright_depot",
+      "pickup": 10,
+      "drop": 0,
+      "minute": 0.0,
+      "id": "svc-2"
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "h07_h17",
+      "minute": 0.0
+    },
+    {
+      "type": "service",
+      "truck_id": "van_03",
+      "station_id": "ferry_terminal",
+      "pickup": 10,
+      "drop": 0,
+      "minute": 0.0,
+      "id": "svc-3"
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "h20_h21",
+      "minute": 0.0
+    },
+    {
+      "type": "service",
+      "truck_id": "van_04",
+      "station_id": "old_market",
+      "pickup": 10,
+      "drop": 0,
+      "minute": 0.0,
+      "id": "svc-4"
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_04",
+      "edge_id": "h22_h33",
+      "minute": 0.0
+    },
+    {
+      "type": "service",
+      "truck_id": "van_05",
+      "station_id": "civic_center",
+      "pickup": 8,
+      "drop": 0,
+      "minute": 0.0,
+      "id": "svc-5"
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_05",
+      "edge_id": "h33_h22",
+      "minute": 0.0
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "h20_h21",
+      "minute": 2.146
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "h21_h22",
+      "minute": 2.146
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "h07_h17",
+      "minute": 3.651
+    },
+    {
+      "type": "service",
+      "truck_id": "van_02",
+      "station_id": "stadium_gate",
+      "pickup": 0,
+      "drop": 8,
+      "minute": 3.651,
+      "id": "svc-6"
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "h17_h27",
+      "minute": 3.651
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "h21_h22",
+      "minute": 4.091
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "h22_h33",
+      "minute": 4.091
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_05",
+      "edge_id": "h33_h22",
+      "minute": 5.627
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_05",
+      "edge_id": "h22_h21",
+      "minute": 5.627
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_04",
+      "edge_id": "h22_h33",
+      "minute": 5.779
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_04",
+      "edge_id": "h33_h43",
+      "minute": 5.779
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "h00_h11",
+      "minute": 6.146
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "h11_h12",
+      "minute": 6.146
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "h17_h27",
+      "minute": 6.724
+    },
+    {
+      "type": "service",
+      "truck_id": "van_02",
+      "station_id": "innovation_quay",
+      "pickup": 0,
+      "drop": 2,
+      "minute": 6.724,
+      "id": "svc-7"
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "h27_h17",
+      "minute": 6.724
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_05",
+      "edge_id": "h22_h21",
+      "minute": 7.574
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_05",
+      "edge_id": "h21_h20",
+      "minute": 7.574
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "h11_h12",
+      "minute": 8.489
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "h12_h13",
+      "minute": 8.489
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_04",
+      "edge_id": "h33_h43",
+      "minute": 8.876999999999999
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_04",
+      "edge_id": "h43_hr2",
+      "minute": 8.876999999999999
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_05",
+      "edge_id": "h21_h20",
+      "minute": 9.568
+    },
+    {
+      "type": "service",
+      "truck_id": "van_05",
+      "station_id": "ferry_terminal",
+      "pickup": 2,
+      "drop": 0,
+      "minute": 9.568,
+      "id": "svc-8"
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_05",
+      "edge_id": "h20_h21",
+      "minute": 9.568
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "h27_h17",
+      "minute": 9.616
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "h17_h07",
+      "minute": 9.616
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "h22_h33",
+      "minute": 9.870000000000001
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "h33_h43",
+      "minute": 9.870000000000001
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "h12_h13",
+      "minute": 10.816
+    },
+    {
+      "type": "service",
+      "truck_id": "van_01",
+      "station_id": "theater_square",
+      "pickup": 0,
+      "drop": 8,
+      "minute": 10.816,
+      "id": "svc-9"
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "h13_h14",
+      "minute": 10.816
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_04",
+      "edge_id": "h43_hr2",
+      "minute": 11.53
+    },
+    {
+      "type": "service",
+      "truck_id": "van_04",
+      "station_id": "university_hill",
+      "pickup": 0,
+      "drop": 4,
+      "minute": 11.53,
+      "id": "svc-10"
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_04",
+      "edge_id": "hr2_h43",
+      "minute": 11.53
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_05",
+      "edge_id": "h20_h21",
+      "minute": 11.713999999999999
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_05",
+      "edge_id": "h21_h22",
+      "minute": 11.713999999999999
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "h13_h14",
+      "minute": 12.786000000000001
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "h14_h15",
+      "minute": 12.786000000000001
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "h33_h43",
+      "minute": 12.968
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "h43_hr2",
+      "minute": 12.968
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "h17_h07",
+      "minute": 13.207
+    },
+    {
+      "type": "service",
+      "truck_id": "van_02",
+      "station_id": "millwright_depot",
+      "pickup": 2,
+      "drop": 0,
+      "minute": 13.207,
+      "id": "svc-11"
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "h07_h06",
+      "minute": 13.207
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_05",
+      "edge_id": "h21_h22",
+      "minute": 13.658999999999999
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_05",
+      "edge_id": "h22_h33",
+      "minute": 13.658999999999999
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_04",
+      "edge_id": "hr2_h43",
+      "minute": 14.009
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_04",
+      "edge_id": "h43_h44",
+      "minute": 14.009
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "h14_h15",
+      "minute": 15.304000000000002
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "h15_h16",
+      "minute": 15.304000000000002
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "h43_hr2",
+      "minute": 15.621
+    },
+    {
+      "type": "service",
+      "truck_id": "van_03",
+      "station_id": "university_hill",
+      "pickup": 0,
+      "drop": 10,
+      "minute": 15.621,
+      "id": "svc-12"
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "h07_h06",
+      "minute": 15.679
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "h06_h05",
+      "minute": 15.679
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_04",
+      "edge_id": "h43_h44",
+      "minute": 16.967
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_04",
+      "edge_id": "h44_h35",
+      "minute": 16.967
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "h15_h16",
+      "minute": 17.608
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "h16_h17",
+      "minute": 17.608
+    },
+    {
+      "type": "road",
+      "source": "scheduled",
+      "kind": "close",
+      "edge_ids": [
+        "h23_h24",
+        "h24_h23"
+      ],
+      "factor": 1.0,
+      "minute": 18.0
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "h06_h05",
+      "minute": 18.278
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "h05_h04",
+      "minute": 18.278
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_05",
+      "edge_id": "h22_h33",
+      "minute": 19.438
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_05",
+      "edge_id": "h33_h34",
+      "minute": 19.438
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "h16_h17",
+      "minute": 20.774
+    },
+    {
+      "type": "service",
+      "truck_id": "van_01",
+      "station_id": "stadium_gate",
+      "pickup": 0,
+      "drop": 2,
+      "minute": 20.774,
+      "id": "svc-13"
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "h05_h04",
+      "minute": 21.012999999999998
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "h04_h03",
+      "minute": 21.012999999999998
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_04",
+      "edge_id": "h44_h35",
+      "minute": 22.423
+    },
+    {
+      "type": "service",
+      "truck_id": "van_04",
+      "station_id": "general_hospital",
+      "pickup": 0,
+      "drop": 6,
+      "minute": 22.423,
+      "id": "svc-14"
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_05",
+      "edge_id": "h33_h34",
+      "minute": 22.654999999999998
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_05",
+      "edge_id": "h34_h35",
+      "minute": 22.654999999999998
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "h04_h03",
+      "minute": 23.686999999999998
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "h03_h02",
+      "minute": 23.686999999999998
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_05",
+      "edge_id": "h34_h35",
+      "minute": 25.320999999999998
+    },
+    {
+      "type": "service",
+      "truck_id": "van_05",
+      "station_id": "general_hospital",
+      "pickup": 0,
+      "drop": 4,
+      "minute": 25.320999999999998,
+      "id": "svc-15"
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_05",
+      "edge_id": "h35_h26",
+      "minute": 25.320999999999998
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "h03_h02",
+      "minute": 26.086999999999996
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "h02_h01",
+      "minute": 26.086999999999996
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "h02_h01",
+      "minute": 29.358999999999995
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "h01_h00",
+      "minute": 29.358999999999995
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_05",
+      "edge_id": "h35_h26",
+      "minute": 29.889999999999997
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_05",
+      "edge_id": "h26_h27",
+      "minute": 29.889999999999997
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_05",
+      "edge_id": "h26_h27",
+      "minute": 32.345
+    },
+    {
+      "type": "service",
+      "truck_id": "van_05",
+      "station_id": "innovation_quay",
+      "pickup": 0,
+      "drop": 6,
+      "minute": 32.345,
+      "id": "svc-16"
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "h01_h00",
+      "minute": 32.63099999999999
+    },
+    {
+      "type": "service",
+      "truck_id": "van_02",
+      "station_id": "avalon_homes",
+      "pickup": 2,
+      "drop": 0,
+      "minute": 32.63099999999999,
+      "id": "svc-17"
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "h00_h10",
+      "minute": 32.63099999999999
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "h00_h10",
+      "minute": 36.26599999999999
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "h10_h11",
+      "minute": 36.26599999999999
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "h10_h11",
+      "minute": 38.62799999999999
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "h11_h12",
+      "minute": 38.62799999999999
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "h11_h12",
+      "minute": 40.97099999999999
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "h12_h13",
+      "minute": 40.97099999999999
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "h12_h13",
+      "minute": 43.29799999999999
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "h13_h14",
+      "minute": 43.29799999999999
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "h13_h14",
+      "minute": 45.26799999999999
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "h14_h24",
+      "minute": 45.26799999999999
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "h14_h24",
+      "minute": 48.15799999999999
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "h24_h25",
+      "minute": 48.15799999999999
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "h24_h25",
+      "minute": 50.58799999999999
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "h25_h26",
+      "minute": 50.58799999999999
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "h25_h26",
+      "minute": 52.963999999999984
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "h26_h27",
+      "minute": 52.963999999999984
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "h26_h27",
+      "minute": 55.41899999999998
+    },
+    {
+      "type": "service",
+      "truck_id": "van_02",
+      "station_id": "innovation_quay",
+      "pickup": 0,
+      "drop": 4,
+      "minute": 55.41899999999998,
+      "id": "svc-18"
+    }
+  ]
+}

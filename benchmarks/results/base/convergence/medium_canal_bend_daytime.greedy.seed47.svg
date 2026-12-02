@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" role="img" aria-label="Solver convergence chart">
+<rect width="100%" height="100%" fill="#fbfaf6"/>
+<text x="56" y="24" font-family="system-ui" font-size="19" font-weight="650" fill="#183c38">medium_canal_bend_daytime · greedy · seed 47</text>
+<line x1="56" x2="736" y1="42.00" y2="42.00" stroke="#d8ddd6" stroke-width="1"/><line x1="56" x2="736" y1="94.50" y2="94.50" stroke="#d8ddd6" stroke-width="1"/><line x1="56" x2="736" y1="147.00" y2="147.00" stroke="#d8ddd6" stroke-width="1"/><line x1="56" x2="736" y1="199.50" y2="199.50" stroke="#d8ddd6" stroke-width="1"/><line x1="56" x2="736" y1="252.00" y2="252.00" stroke="#d8ddd6" stroke-width="1"/>
+<line x1="56" x2="56" y1="42" y2="252" stroke="#59635f"/>
+<line x1="56" x2="736" y1="252" y2="252" stroke="#59635f"/>
+<polyline points="56.00,42.00" fill="none" stroke="#177d69" stroke-width="2.5"/>
+<polyline points="56.00,42.00" fill="none" stroke="#315f9f" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="56.00" cy="42.00" r="4" fill="#177d69"><title>iteration 0, distance 44.581 km</title></circle>
+<text x="56" y="286" font-family="system-ui" font-size="12" fill="#59635f">iteration 0–0; accepted points green, rejected red</text>
+<text x="736" y="24" text-anchor="end" font-family="system-ui" font-size="12" fill="#177d69">distance km, max 44.581</text>
+<text x="736" y="40" text-anchor="end" font-family="system-ui" font-size="12" fill="#315f9f">makespan minutes, max 44.96</text>
+</svg>

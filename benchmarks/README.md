@@ -156,3 +156,11 @@ In an isolated benchmark worktree those peer modules may be absent; that is an
 integration limitation, and final cross-workstream execution should be performed
 or curated by the integration lead.  No result should be reported as real unless
 it came from that integrated execution path.
+
+## Running the standalone package
+
+Extract the ZIP and open its switchyard_benchmarks directory. Implement a planner in any language using schemas/input.schema.json and schemas/output.schema.json. Record a trace in chronological order. Run the independent Python 3 validator with the following command using your trace filename.
+
+    python3 validator.py scenarios/junction.json my-trace.json
+
+Exit zero indicates a legal trace. Read complete, remaining and deadline_ok separately. A legal empty trace for isolated zones can still leave unmet demand. The full application provides the benchmark runner and visual comparison. The three city scenarios also include conserved target profiles for every selectable period.

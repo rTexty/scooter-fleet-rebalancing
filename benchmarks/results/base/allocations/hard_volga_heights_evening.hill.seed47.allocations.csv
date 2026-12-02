@@ -1,0 +1,15 @@
+station_id,name,kind,node_id,initial,target,final,picked_up,dropped_off,net_change,target_gap,balanced
+avalon_homes,Avalon Homes,residential,h00,28,16,16,12,0,-12,0,True
+millwright_depot,Millwright Depot,industrial,h07,24,12,12,12,0,-12,0,True
+ferry_terminal,Volga Ferry Terminal,transit,h20,22,10,10,12,0,-12,0,True
+old_market,Old Market Arches,retail,h22,20,10,10,10,0,-10,0,True
+civic_center,Civic Center Steps,civic,h33,18,10,10,8,0,-8,0,True
+university_hill,University Hill Court,university,hr2,6,20,20,0,14,14,0,True
+innovation_quay,Innovation Quay,office,h27,6,18,18,0,12,12,0,True
+general_hospital,General Hospital Gate,hospital,h35,6,16,16,0,10,10,0,True
+stadium_gate,Heights Stadium Gate,leisure,h17,8,18,18,0,10,10,0,True
+theater_square,Theater Square,culture,h13,6,14,14,0,8,8,0,True
+riverside_flats,Riverside Flats,residential,h30,16,16,16,0,0,0,0,True
+botanic_garden,Botanic Garden Gate,park,hr4,14,14,14,0,0,0,0,True
+north_market,North Ridge Market,retail,hr0,16,16,16,0,0,0,0,True
+south_campus,South Campus Green,university,h03,10,10,10,0,0,0,0,True

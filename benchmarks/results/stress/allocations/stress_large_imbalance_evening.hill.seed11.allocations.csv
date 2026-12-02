@@ -1,0 +1,9 @@
+station_id,name,kind,node_id,initial,target,final,picked_up,dropped_off,net_change,target_gap,balanced
+west_homes,West Control Homes,residential,w0,62,22,22,40,0,-40,0,True
+west_depot,West Depot Yard,industrial,w1,28,13,13,15,0,-15,0,True
+east_business,East Control Business,business,e0,8,38,38,0,30,30,0,True
+east_campus,East Campus Gate,university,e1,5,30,30,0,25,25,0,True
+central_market,Central Control Market,retail,c0,17,17,17,0,0,0,0,True
+north_shops,North Detour Shops,retail,n0,12,12,12,0,0,0,0,True
+south_flats,South Detour Flats,residential,s0,10,10,10,0,0,0,0,True
+island_landing,Island Landing,transit,iso,8,8,8,0,0,0,0,True

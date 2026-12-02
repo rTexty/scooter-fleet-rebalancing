@@ -1,0 +1,11 @@
+scenario_id,title,difficulty,period,algorithm,seed,valid,complete,deadline_ok,remaining,distance_km,makespan_minutes,runtime_ms,replan_ms,convergence_iterations,trace_records,route_stops
+stress_disconnected_morning,Disconnected island control,stress,morning,hill,11,True,False,True,30,0.0,0.0,2.156167,0.0,7,0,0
+stress_full_capacity_daytime,Full-capacity transfers control,stress,daytime,hill,11,True,True,True,0,15.306,18.004,2.220125,0.0,61,38,6
+stress_impossible_deadline_daytime,Impossible deadline control,stress,daytime,hill,11,True,True,False,0,15.211999999999998,18.130999999999997,2.120042,0.0,61,38,6
+stress_inaccessible_deficit_daytime,Inaccessible island deficit control,stress,daytime,hill,11,True,False,True,30,0.0,0.0,0.816666,0.0,7,0,0
+stress_large_imbalance_evening,Large imbalance control,stress,evening,hill,11,True,True,True,0,39.72299999999999,56.913,3.234,0.0,61,94,12
+stress_mid_edge_closure_morning,Mid-edge closure control,stress,morning,hill,11,True,True,True,0,20.096000000000004,40.20199999999999,2.25125,0.089583,61,47,6
+stress_repeated_replans_night,Repeated replanning control,stress,night,hill,11,True,True,True,0,21.839,34.300000000000004,2.471542,0.100416,61,53,6
+stress_severe_congestion_morning,Severe congestion control,stress,morning,hill,11,True,True,True,0,15.142999999999999,76.741,2.248167,0.0,61,38,6
+stress_simultaneous_closures_evening,Simultaneous closures control,stress,evening,hill,11,True,True,True,0,18.726000000000003,36.89099999999999,2.332833,0.078125,61,46,6
+stress_zero_night,Zero redistribution control,stress,night,hill,11,True,True,True,0,0.0,0.0,0.665583,0.0,1,0,0

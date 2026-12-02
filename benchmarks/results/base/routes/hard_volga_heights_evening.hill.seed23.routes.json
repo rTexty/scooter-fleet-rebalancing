@@ -1,0 +1,197 @@
+{
+  "routes": [
+    {
+      "truck_id": "van_01",
+      "stops": [
+        {
+          "station_id": "avalon_homes",
+          "pickup": 10,
+          "drop": 0,
+          "edge_ids": []
+        },
+        {
+          "station_id": "theater_square",
+          "pickup": 0,
+          "drop": 8,
+          "edge_ids": [
+            "h00_h11",
+            "h11_h12",
+            "h12_h13"
+          ]
+        },
+        {
+          "station_id": "stadium_gate",
+          "pickup": 0,
+          "drop": 2,
+          "edge_ids": [
+            "h13_h14",
+            "h14_h15",
+            "h15_h16",
+            "h16_h17"
+          ]
+        },
+        {
+          "station_id": "millwright_depot",
+          "pickup": 10,
+          "drop": 0,
+          "edge_ids": [
+            "h17_h07"
+          ]
+        },
+        {
+          "station_id": "stadium_gate",
+          "pickup": 0,
+          "drop": 8,
+          "edge_ids": [
+            "h07_h17"
+          ]
+        },
+        {
+          "station_id": "innovation_quay",
+          "pickup": 0,
+          "drop": 2,
+          "edge_ids": [
+            "h17_h27"
+          ]
+        }
+      ]
+    },
+    {
+      "truck_id": "van_02",
+      "stops": [
+        {
+          "station_id": "millwright_depot",
+          "pickup": 2,
+          "drop": 0,
+          "edge_ids": []
+        },
+        {
+          "station_id": "avalon_homes",
+          "pickup": 2,
+          "drop": 0,
+          "edge_ids": [
+            "h07_h06",
+            "h06_h05",
+            "h05_h04",
+            "h04_h03",
+            "h03_h02",
+            "h02_h01",
+            "h01_h00"
+          ]
+        },
+        {
+          "station_id": "innovation_quay",
+          "pickup": 0,
+          "drop": 4,
+          "edge_ids": [
+            "h00_h10",
+            "h10_h11",
+            "h11_h12",
+            "h12_h13",
+            "h13_h14",
+            "h14_h24",
+            "h24_h25",
+            "h25_h26",
+            "h26_h27"
+          ]
+        }
+      ]
+    },
+    {
+      "truck_id": "van_03",
+      "stops": [
+        {
+          "station_id": "ferry_terminal",
+          "pickup": 10,
+          "drop": 0,
+          "edge_ids": []
+        },
+        {
+          "station_id": "university_hill",
+          "pickup": 0,
+          "drop": 10,
+          "edge_ids": [
+            "h20_h21",
+            "h21_h22",
+            "h22_h33",
+            "h33_h43",
+            "h43_hr2"
+          ]
+        }
+      ]
+    },
+    {
+      "truck_id": "van_04",
+      "stops": [
+        {
+          "station_id": "old_market",
+          "pickup": 10,
+          "drop": 0,
+          "edge_ids": []
+        },
+        {
+          "station_id": "university_hill",
+          "pickup": 0,
+          "drop": 4,
+          "edge_ids": [
+            "h22_h33",
+            "h33_h43",
+            "h43_hr2"
+          ]
+        },
+        {
+          "station_id": "general_hospital",
+          "pickup": 0,
+          "drop": 6,
+          "edge_ids": [
+            "hr2_h43",
+            "h43_h44",
+            "h44_h35"
+          ]
+        }
+      ]
+    },
+    {
+      "truck_id": "van_05",
+      "stops": [
+        {
+          "station_id": "civic_center",
+          "pickup": 8,
+          "drop": 0,
+          "edge_ids": []
+        },
+        {
+          "station_id": "ferry_terminal",
+          "pickup": 2,
+          "drop": 0,
+          "edge_ids": [
+            "h33_h22",
+            "h22_h21",
+            "h21_h20"
+          ]
+        },
+        {
+          "station_id": "general_hospital",
+          "pickup": 0,
+          "drop": 4,
+          "edge_ids": [
+            "h20_h21",
+            "h21_h22",
+            "h22_h33",
+            "h33_h34",
+            "h34_h35"
+          ]
+        },
+        {
+          "station_id": "innovation_quay",
+          "pickup": 0,
+          "drop": 6,
+          "edge_ids": [
+            "h35_h26",
+            "h26_h27"
+          ]
+        }
+      ]
+    }
+  ]
+}

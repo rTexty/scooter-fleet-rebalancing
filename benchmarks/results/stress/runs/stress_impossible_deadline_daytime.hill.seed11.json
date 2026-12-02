@@ -1,0 +1,714 @@
+{
+  "scenario_id": "stress_impossible_deadline_daytime",
+  "algorithm": "hill",
+  "seed": 11,
+  "metrics": {
+    "valid": true,
+    "complete": true,
+    "deadline_ok": false,
+    "errors": [],
+    "distance_km": 15.211999999999998,
+    "makespan_minutes": 18.130999999999997,
+    "remaining": 0,
+    "inventory": {
+      "west_homes": 30,
+      "west_depot": 20,
+      "east_business": 35,
+      "east_campus": 20,
+      "central_market": 15,
+      "north_shops": 12,
+      "south_flats": 10,
+      "island_landing": 8
+    },
+    "loads": {
+      "van_01": 0,
+      "van_02": 0
+    }
+  },
+  "runtime_ms": 2.120042,
+  "replan_ms": 0.0,
+  "convergence": [
+    {
+      "iteration": 0,
+      "distance_km": 15.212,
+      "makespan_minutes": 19.724,
+      "accepted": true
+    },
+    {
+      "iteration": 1,
+      "distance_km": 17.59,
+      "makespan_minutes": 21.737,
+      "accepted": false
+    },
+    {
+      "iteration": 2,
+      "distance_km": 15.212,
+      "makespan_minutes": 18.131,
+      "accepted": true
+    },
+    {
+      "iteration": 3,
+      "distance_km": 17.59,
+      "makespan_minutes": 20.144,
+      "accepted": false
+    },
+    {
+      "iteration": 4,
+      "distance_km": 15.212,
+      "makespan_minutes": 19.724,
+      "accepted": false
+    },
+    {
+      "iteration": 5,
+      "distance_km": 19.074,
+      "makespan_minutes": 33.136,
+      "accepted": false
+    },
+    {
+      "iteration": 6,
+      "distance_km": 18.838,
+      "makespan_minutes": 32.712,
+      "accepted": false
+    },
+    {
+      "iteration": 7,
+      "distance_km": 16.165,
+      "makespan_minutes": 23.403,
+      "accepted": false
+    },
+    {
+      "iteration": 8,
+      "distance_km": 15.212,
+      "makespan_minutes": 18.131,
+      "accepted": false
+    },
+    {
+      "iteration": 9,
+      "distance_km": 10.397,
+      "makespan_minutes": 18.131,
+      "accepted": false
+    },
+    {
+      "iteration": 10,
+      "distance_km": 7.488,
+      "makespan_minutes": 8.325,
+      "accepted": false
+    },
+    {
+      "iteration": 11,
+      "distance_km": 12.539,
+      "makespan_minutes": 13.412,
+      "accepted": false
+    },
+    {
+      "iteration": 12,
+      "distance_km": 7.488,
+      "makespan_minutes": 8.325,
+      "accepted": false
+    },
+    {
+      "iteration": 13,
+      "distance_km": 11.35,
+      "makespan_minutes": 11.399,
+      "accepted": false
+    },
+    {
+      "iteration": 14,
+      "distance_km": 17.59,
+      "makespan_minutes": 22.234,
+      "accepted": false
+    },
+    {
+      "iteration": 15,
+      "distance_km": 16.165,
+      "makespan_minutes": 21.39,
+      "accepted": false
+    },
+    {
+      "iteration": 16,
+      "distance_km": 7.488,
+      "makespan_minutes": 6.732,
+      "accepted": false
+    },
+    {
+      "iteration": 17,
+      "distance_km": 11.35,
+      "makespan_minutes": 19.724,
+      "accepted": false
+    },
+    {
+      "iteration": 18,
+      "distance_km": 11.586,
+      "makespan_minutes": 20.144,
+      "accepted": false
+    },
+    {
+      "iteration": 19,
+      "distance_km": 15.212,
+      "makespan_minutes": 20.144,
+      "accepted": false
+    },
+    {
+      "iteration": 20,
+      "distance_km": 6.535,
+      "makespan_minutes": 6.732,
+      "accepted": false
+    },
+    {
+      "iteration": 21,
+      "distance_km": 10.397,
+      "makespan_minutes": 18.131,
+      "accepted": false
+    },
+    {
+      "iteration": 22,
+      "distance_km": 13.492,
+      "makespan_minutes": 23.403,
+      "accepted": false
+    },
+    {
+      "iteration": 23,
+      "distance_km": 11.35,
+      "makespan_minutes": 11.399,
+      "accepted": false
+    },
+    {
+      "iteration": 24,
+      "distance_km": 20.027,
+      "makespan_minutes": 34.802,
+      "accepted": false
+    },
+    {
+      "iteration": 25,
+      "distance_km": 12.303,
+      "makespan_minutes": 21.39,
+      "accepted": false
+    },
+    {
+      "iteration": 26,
+      "distance_km": 20.027,
+      "makespan_minutes": 34.802,
+      "accepted": false
+    },
+    {
+      "iteration": 27,
+      "distance_km": 11.35,
+      "makespan_minutes": 19.724,
+      "accepted": false
+    },
+    {
+      "iteration": 28,
+      "distance_km": 17.59,
+      "makespan_minutes": 21.737,
+      "accepted": false
+    },
+    {
+      "iteration": 29,
+      "distance_km": 8.913,
+      "makespan_minutes": 8.822,
+      "accepted": false
+    },
+    {
+      "iteration": 30,
+      "distance_km": 16.165,
+      "makespan_minutes": 19.3,
+      "accepted": false
+    },
+    {
+      "iteration": 31,
+      "distance_km": 9.866,
+      "makespan_minutes": 8.822,
+      "accepted": false
+    },
+    {
+      "iteration": 32,
+      "distance_km": 7.488,
+      "makespan_minutes": 8.325,
+      "accepted": false
+    },
+    {
+      "iteration": 33,
+      "distance_km": 15.212,
+      "makespan_minutes": 21.737,
+      "accepted": false
+    },
+    {
+      "iteration": 34,
+      "distance_km": 12.303,
+      "makespan_minutes": 16.671,
+      "accepted": false
+    },
+    {
+      "iteration": 35,
+      "distance_km": 9.866,
+      "makespan_minutes": 8.822,
+      "accepted": false
+    },
+    {
+      "iteration": 36,
+      "distance_km": 6.535,
+      "makespan_minutes": 6.732,
+      "accepted": false
+    },
+    {
+      "iteration": 37,
+      "distance_km": 12.539,
+      "makespan_minutes": 21.737,
+      "accepted": false
+    },
+    {
+      "iteration": 38,
+      "distance_km": 12.539,
+      "makespan_minutes": 21.737,
+      "accepted": false
+    },
+    {
+      "iteration": 39,
+      "distance_km": 14.976,
+      "makespan_minutes": 25.98,
+      "accepted": false
+    },
+    {
+      "iteration": 40,
+      "distance_km": 11.35,
+      "makespan_minutes": 11.399,
+      "accepted": false
+    },
+    {
+      "iteration": 41,
+      "distance_km": 12.539,
+      "makespan_minutes": 21.737,
+      "accepted": false
+    },
+    {
+      "iteration": 42,
+      "distance_km": 11.586,
+      "makespan_minutes": 20.144,
+      "accepted": false
+    },
+    {
+      "iteration": 43,
+      "distance_km": 12.775,
+      "makespan_minutes": 22.234,
+      "accepted": false
+    },
+    {
+      "iteration": 44,
+      "distance_km": 10.397,
+      "makespan_minutes": 18.131,
+      "accepted": false
+    },
+    {
+      "iteration": 45,
+      "distance_km": 10.397,
+      "makespan_minutes": 18.131,
+      "accepted": false
+    },
+    {
+      "iteration": 46,
+      "distance_km": 14.259,
+      "makespan_minutes": 24.811,
+      "accepted": false
+    },
+    {
+      "iteration": 47,
+      "distance_km": 10.397,
+      "makespan_minutes": 18.131,
+      "accepted": false
+    },
+    {
+      "iteration": 48,
+      "distance_km": 12.303,
+      "makespan_minutes": 21.39,
+      "accepted": false
+    },
+    {
+      "iteration": 49,
+      "distance_km": 10.397,
+      "makespan_minutes": 18.131,
+      "accepted": false
+    },
+    {
+      "iteration": 50,
+      "distance_km": 11.35,
+      "makespan_minutes": 19.724,
+      "accepted": false
+    },
+    {
+      "iteration": 51,
+      "distance_km": 9.866,
+      "makespan_minutes": 8.822,
+      "accepted": false
+    },
+    {
+      "iteration": 52,
+      "distance_km": 9.866,
+      "makespan_minutes": 8.822,
+      "accepted": false
+    },
+    {
+      "iteration": 53,
+      "distance_km": 13.492,
+      "makespan_minutes": 14.581,
+      "accepted": false
+    },
+    {
+      "iteration": 54,
+      "distance_km": 7.488,
+      "makespan_minutes": 8.325,
+      "accepted": false
+    },
+    {
+      "iteration": 55,
+      "distance_km": 6.535,
+      "makespan_minutes": 6.732,
+      "accepted": false
+    },
+    {
+      "iteration": 56,
+      "distance_km": 7.488,
+      "makespan_minutes": 8.325,
+      "accepted": false
+    },
+    {
+      "iteration": 57,
+      "distance_km": 7.488,
+      "makespan_minutes": 8.325,
+      "accepted": false
+    },
+    {
+      "iteration": 58,
+      "distance_km": 12.303,
+      "makespan_minutes": 16.671,
+      "accepted": false
+    },
+    {
+      "iteration": 59,
+      "distance_km": 11.35,
+      "makespan_minutes": 11.399,
+      "accepted": false
+    },
+    {
+      "iteration": 60,
+      "distance_km": 10.397,
+      "makespan_minutes": 11.399,
+      "accepted": false
+    }
+  ],
+  "routes": [
+    {
+      "truck_id": "van_01",
+      "stops": [
+        {
+          "station_id": "west_homes",
+          "pickup": 10,
+          "drop": 0,
+          "edge_ids": []
+        },
+        {
+          "station_id": "east_campus",
+          "pickup": 0,
+          "drop": 10,
+          "edge_ids": [
+            "w0_w1",
+            "w1_c0",
+            "c0_c1",
+            "c1_e0",
+            "e0_e1"
+          ]
+        }
+      ]
+    },
+    {
+      "truck_id": "van_02",
+      "stops": [
+        {
+          "station_id": "west_depot",
+          "pickup": 10,
+          "drop": 0,
+          "edge_ids": []
+        },
+        {
+          "station_id": "east_business",
+          "pickup": 0,
+          "drop": 10,
+          "edge_ids": [
+            "w1_c0",
+            "c0_c1",
+            "c1_e0"
+          ]
+        },
+        {
+          "station_id": "west_homes",
+          "pickup": 10,
+          "drop": 0,
+          "edge_ids": [
+            "e0_c1",
+            "c1_c0",
+            "c0_w1",
+            "w1_w0"
+          ]
+        },
+        {
+          "station_id": "east_business",
+          "pickup": 0,
+          "drop": 10,
+          "edge_ids": [
+            "w0_w1",
+            "w1_c0",
+            "c0_c1",
+            "c1_e0"
+          ]
+        }
+      ]
+    }
+  ],
+  "trace": [
+    {
+      "type": "service",
+      "truck_id": "van_01",
+      "station_id": "west_homes",
+      "pickup": 10,
+      "drop": 0,
+      "minute": 0.0,
+      "id": "svc-1"
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w0_w1",
+      "minute": 0.0
+    },
+    {
+      "type": "service",
+      "truck_id": "van_02",
+      "station_id": "west_depot",
+      "pickup": 10,
+      "drop": 0,
+      "minute": 0.0,
+      "id": "svc-2"
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1_c0",
+      "minute": 0.0
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1_c0",
+      "minute": 1.486
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "c0_c1",
+      "minute": 1.486
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w0_w1",
+      "minute": 2.013
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1_c0",
+      "minute": 2.013
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "c0_c1",
+      "minute": 3.2199999999999998
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "c1_e0",
+      "minute": 3.2199999999999998
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1_c0",
+      "minute": 3.4989999999999997
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "c0_c1",
+      "minute": 3.4989999999999997
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "c1_e0",
+      "minute": 4.718999999999999
+    },
+    {
+      "type": "service",
+      "truck_id": "van_02",
+      "station_id": "east_business",
+      "pickup": 0,
+      "drop": 10,
+      "minute": 4.718999999999999,
+      "id": "svc-3"
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "e0_c1",
+      "minute": 4.718999999999999
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "c0_c1",
+      "minute": 5.233
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "c1_e0",
+      "minute": 5.233
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "e0_c1",
+      "minute": 6.151
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "c1_c0",
+      "minute": 6.151
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "c1_e0",
+      "minute": 6.731999999999999
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "e0_e1",
+      "minute": 6.731999999999999
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "c1_c0",
+      "minute": 7.818
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "c0_w1",
+      "minute": 7.818
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "e0_e1",
+      "minute": 8.325
+    },
+    {
+      "type": "service",
+      "truck_id": "van_01",
+      "station_id": "east_campus",
+      "pickup": 0,
+      "drop": 10,
+      "minute": 8.325,
+      "id": "svc-4"
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "c0_w1",
+      "minute": 9.309
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1_w0",
+      "minute": 9.309
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1_w0",
+      "minute": 11.399
+    },
+    {
+      "type": "service",
+      "truck_id": "van_02",
+      "station_id": "west_homes",
+      "pickup": 10,
+      "drop": 0,
+      "minute": 11.399,
+      "id": "svc-5"
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w0_w1",
+      "minute": 11.399
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w0_w1",
+      "minute": 13.411999999999999
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1_c0",
+      "minute": 13.411999999999999
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1_c0",
+      "minute": 14.898
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "c0_c1",
+      "minute": 14.898
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "c0_c1",
+      "minute": 16.631999999999998
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "c1_e0",
+      "minute": 16.631999999999998
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "c1_e0",
+      "minute": 18.130999999999997
+    },
+    {
+      "type": "service",
+      "truck_id": "van_02",
+      "station_id": "east_business",
+      "pickup": 0,
+      "drop": 10,
+      "minute": 18.130999999999997,
+      "id": "svc-6"
+    }
+  ]
+}

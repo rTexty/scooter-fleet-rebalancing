@@ -6,3 +6,5 @@ coverage.json
 .venv/
 node_modules/
 
+artifacts/
+presentation/team.json

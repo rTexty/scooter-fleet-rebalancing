@@ -1,0 +1,11 @@
+station_id,name,kind,node_id,initial,target,final,picked_up,dropped_off,net_change,target_gap,balanced
+campus_gate,Campus Gate Steps,university,m02,10,24,24,0,14,14,0,True
+science_park,Science Park Terrace,office,m30,8,16,16,0,8,8,0,True
+north_market,North Market Hall,retail,m10,8,13,13,0,5,5,0,True
+old_town,Old Town Exchange,mixed,m14,32,18,18,14,0,-14,0,True
+river_terminal,River Ferry Terminal,transit,m12,28,14,14,14,0,-14,0,True
+west_homes,West Bank Homes,residential,m18,34,20,20,14,0,-14,0,True
+south_homes,South Garden Homes,residential,m25,30,18,18,12,0,-12,0,True
+east_business,East Business Quay,business,m16,9,21,21,0,12,12,0,True
+stadium_gate,Stadium Gate Plaza,leisure,m22,12,20,20,0,8,8,0,True
+hospital_hill,Hospital Hill Entrance,civic,m28,9,16,16,0,7,7,0,True

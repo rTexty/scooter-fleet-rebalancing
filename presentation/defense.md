@@ -27,3 +27,5 @@ The presentation is in English. Use a single laptop on loopback. Keep the backup
 - **What does the bonus demonstrate?** We can export original robustness scenarios, quantify event latency, and show route changes from actual state. The supplied v2 suite is external and the common-benchmark bonus depends on instructor confirmation.
 - **What happens to battery charge?** The brief assigns charging to the operator automatically. Slot targets abstract rental flows; battery wear, charging queues and individual rider trajectories fall outside this simulation.
 
+
+**Measured figures for slides 8–10.** On the supplied 1,000 cases, all three strategies completed every case on time. Mean kilometres / makespan minutes were greedy 45.23 / 70.91, hill 43.32 / 54.70 and annealing 44.54 / 68.50. On the original 27 runs hill also had the lowest mean distance, but greedy had the earliest mean finish. For slide 7 show the load and edge progress before applying the closure. For slide 14, show only confirmed human roles and the team's actual source link.

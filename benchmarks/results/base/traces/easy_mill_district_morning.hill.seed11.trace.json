@@ -1,0 +1,245 @@
+[
+  {
+    "type": "service",
+    "truck_id": "van_01",
+    "station_id": "flour_homes",
+    "pickup": 8,
+    "drop": 0,
+    "minute": 0.0,
+    "id": "svc-1"
+  },
+  {
+    "type": "enter",
+    "truck_id": "van_01",
+    "edge_id": "e01_e06",
+    "minute": 0.0
+  },
+  {
+    "type": "enter",
+    "truck_id": "van_02",
+    "edge_id": "e06_e01",
+    "minute": 0.0
+  },
+  {
+    "type": "exit",
+    "truck_id": "van_01",
+    "edge_id": "e01_e06",
+    "minute": 2.689
+  },
+  {
+    "type": "enter",
+    "truck_id": "van_01",
+    "edge_id": "e06_e07",
+    "minute": 2.689
+  },
+  {
+    "type": "exit",
+    "truck_id": "van_02",
+    "edge_id": "e06_e01",
+    "minute": 2.7
+  },
+  {
+    "type": "service",
+    "truck_id": "van_02",
+    "station_id": "flour_homes",
+    "pickup": 10,
+    "drop": 0,
+    "minute": 2.7,
+    "id": "svc-2"
+  },
+  {
+    "type": "enter",
+    "truck_id": "van_02",
+    "edge_id": "e01_e02",
+    "minute": 2.7
+  },
+  {
+    "type": "exit",
+    "truck_id": "van_01",
+    "edge_id": "e06_e07",
+    "minute": 4.931
+  },
+  {
+    "type": "enter",
+    "truck_id": "van_01",
+    "edge_id": "e07_e12",
+    "minute": 4.931
+  },
+  {
+    "type": "exit",
+    "truck_id": "van_02",
+    "edge_id": "e01_e02",
+    "minute": 4.966
+  },
+  {
+    "type": "enter",
+    "truck_id": "van_02",
+    "edge_id": "e02_e03",
+    "minute": 4.966
+  },
+  {
+    "type": "exit",
+    "truck_id": "van_02",
+    "edge_id": "e02_e03",
+    "minute": 7.406000000000001
+  },
+  {
+    "type": "enter",
+    "truck_id": "van_02",
+    "edge_id": "e03_e08",
+    "minute": 7.406000000000001
+  },
+  {
+    "type": "exit",
+    "truck_id": "van_01",
+    "edge_id": "e07_e12",
+    "minute": 7.773
+  },
+  {
+    "type": "enter",
+    "truck_id": "van_01",
+    "edge_id": "e12_e16",
+    "minute": 7.773
+  },
+  {
+    "type": "exit",
+    "truck_id": "van_02",
+    "edge_id": "e03_e08",
+    "minute": 9.774000000000001
+  },
+  {
+    "type": "service",
+    "truck_id": "van_02",
+    "station_id": "market_hall",
+    "pickup": 0,
+    "drop": 6,
+    "minute": 9.774000000000001,
+    "id": "svc-3"
+  },
+  {
+    "type": "enter",
+    "truck_id": "van_02",
+    "edge_id": "e08_e13",
+    "minute": 9.774000000000001
+  },
+  {
+    "type": "exit",
+    "truck_id": "van_01",
+    "edge_id": "e12_e16",
+    "minute": 10.596
+  },
+  {
+    "type": "service",
+    "truck_id": "van_01",
+    "station_id": "north_campus",
+    "pickup": 0,
+    "drop": 8,
+    "minute": 10.596,
+    "id": "svc-4"
+  },
+  {
+    "type": "enter",
+    "truck_id": "van_01",
+    "edge_id": "e16_e12",
+    "minute": 10.596
+  },
+  {
+    "type": "exit",
+    "truck_id": "van_02",
+    "edge_id": "e08_e13",
+    "minute": 12.188
+  },
+  {
+    "type": "service",
+    "truck_id": "van_02",
+    "station_id": "technopark",
+    "pickup": 0,
+    "drop": 4,
+    "minute": 12.188,
+    "id": "svc-5"
+  },
+  {
+    "type": "exit",
+    "truck_id": "van_01",
+    "edge_id": "e16_e12",
+    "minute": 13.597999999999999
+  },
+  {
+    "type": "enter",
+    "truck_id": "van_01",
+    "edge_id": "e12_e07",
+    "minute": 13.597999999999999
+  },
+  {
+    "type": "exit",
+    "truck_id": "van_01",
+    "edge_id": "e12_e07",
+    "minute": 16.526999999999997
+  },
+  {
+    "type": "enter",
+    "truck_id": "van_01",
+    "edge_id": "e07_e06",
+    "minute": 16.526999999999997
+  },
+  {
+    "type": "exit",
+    "truck_id": "van_01",
+    "edge_id": "e07_e06",
+    "minute": 18.816999999999997
+  },
+  {
+    "type": "service",
+    "truck_id": "van_01",
+    "station_id": "tram_stop",
+    "pickup": 10,
+    "drop": 0,
+    "minute": 18.816999999999997,
+    "id": "svc-6"
+  },
+  {
+    "type": "enter",
+    "truck_id": "van_01",
+    "edge_id": "e06_e07",
+    "minute": 18.816999999999997
+  },
+  {
+    "type": "exit",
+    "truck_id": "van_01",
+    "edge_id": "e06_e07",
+    "minute": 21.058999999999997
+  },
+  {
+    "type": "enter",
+    "truck_id": "van_01",
+    "edge_id": "e07_e12",
+    "minute": 21.058999999999997
+  },
+  {
+    "type": "exit",
+    "truck_id": "van_01",
+    "edge_id": "e07_e12",
+    "minute": 23.900999999999996
+  },
+  {
+    "type": "enter",
+    "truck_id": "van_01",
+    "edge_id": "e12_e13",
+    "minute": 23.900999999999996
+  },
+  {
+    "type": "exit",
+    "truck_id": "van_01",
+    "edge_id": "e12_e13",
+    "minute": 26.878999999999998
+  },
+  {
+    "type": "service",
+    "truck_id": "van_01",
+    "station_id": "technopark",
+    "pickup": 0,
+    "drop": 10,
+    "minute": 26.878999999999998,
+    "id": "svc-7"
+  }
+]

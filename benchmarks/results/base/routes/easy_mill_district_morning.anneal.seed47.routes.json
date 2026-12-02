@@ -1,0 +1,76 @@
+{
+  "routes": [
+    {
+      "truck_id": "van_01",
+      "stops": [
+        {
+          "station_id": "flour_homes",
+          "pickup": 10,
+          "drop": 0,
+          "edge_ids": []
+        },
+        {
+          "station_id": "market_hall",
+          "pickup": 0,
+          "drop": 6,
+          "edge_ids": [
+            "e01_e02",
+            "e02_e03",
+            "e03_e08"
+          ]
+        },
+        {
+          "station_id": "technopark",
+          "pickup": 0,
+          "drop": 4,
+          "edge_ids": [
+            "e08_e13"
+          ]
+        }
+      ]
+    },
+    {
+      "truck_id": "van_02",
+      "stops": [
+        {
+          "station_id": "tram_stop",
+          "pickup": 10,
+          "drop": 0,
+          "edge_ids": []
+        },
+        {
+          "station_id": "technopark",
+          "pickup": 0,
+          "drop": 10,
+          "edge_ids": [
+            "e06_e07",
+            "e07_e12",
+            "e12_e13"
+          ]
+        },
+        {
+          "station_id": "flour_homes",
+          "pickup": 8,
+          "drop": 0,
+          "edge_ids": [
+            "e13_e08",
+            "e08_e03",
+            "e03_e02",
+            "e02_e01"
+          ]
+        },
+        {
+          "station_id": "north_campus",
+          "pickup": 0,
+          "drop": 8,
+          "edge_ids": [
+            "e01_e06",
+            "e06_e07",
+            "e07_e12",
+            "e12_e16"
+          ]
+        }
+      ]
+    }
+  ]
+}

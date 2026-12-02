@@ -1,0 +1,12 @@
+{
+  "routes": [
+    {
+      "truck_id": "van_01",
+      "stops": []
+    },
+    {
+      "truck_id": "van_02",
+      "stops": []
+    }
+  ]
+}
