@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:switchyard:schemas:validator-output",
+  "title": "Switchyard independent validator result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "valid",
+    "complete",
+    "deadline_ok",
+    "errors",
+    "distance_km",
+    "makespan_minutes",
+    "remaining",
+    "inventory",
+    "loads"
+  ],
+  "properties": {
+    "valid": {"type": "boolean"},
+    "complete": {"type": "boolean"},
+    "deadline_ok": {"type": "boolean"},
+    "errors": {"type": "array", "items": {"type": "string"}},
+    "distance_km": {"type": "number", "minimum": 0},
+    "makespan_minutes": {"type": "number", "minimum": 0},
+    "remaining": {"type": "integer", "minimum": 0},
+    "inventory": {
+      "type": "object",
+      "additionalProperties": {"type": "integer", "minimum": 0}
+    },
+    "loads": {
+      "type": "object",
+      "additionalProperties": {"type": "integer", "minimum": 0}
+    }
+  }
+}
