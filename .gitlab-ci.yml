@@ -1,0 +1,9 @@
+stages:
+  - test
+
+unit-tests:
+  stage: test
+  image: python:3.11
+  script:
+    - python3 --version
+    - sh scripts/test.sh
