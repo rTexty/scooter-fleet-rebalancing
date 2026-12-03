@@ -1,75 +1,78 @@
 # Switchyard
 
-Switchyard plans van routes to move shared scooters from surplus locations to shortages. In the Downtown Manhattan daytime simulation, three vans deliver 54 scooters in 19.13 minutes. The economy plan finishes in 37.28 minutes and uses 1.72 fewer fleet kilometres.
+A scooter fleet dispatcher for Lower Manhattan. Plan van routes from surplus locations to shortages, then watch the vans pick up and deliver scooters on an OpenStreetMap road network.
 
-**Hackathon defense** · [Open the 15-slide PDF](presentation/dispatch-2026/CoachБратаны.PDF) · [Edit the same slides in PowerPoint](presentation/dispatch-2026/CoachБратаны.pptx) · [Timed demo and Q&A](presentation/dispatch-2026/defense.md)
+**[Open the live demo](https://acceptable-respect-production.up.railway.app/)** · [Defense slides (PDF)](presentation/dispatch-2026/CoachБратаны.PDF)
 
-**[Open the live prototype](https://acceptable-respect-production.up.railway.app/)**
+[![Switchyard showing Truck 2 carrying ten scooters and its next stops in Lower Manhattan](docs/assets/dispatch.webp)](https://acceptable-respect-production.up.railway.app/)
 
-## Lower Manhattan fleet dispatcher
+## Try a road closure
 
-The current release uses the geographic map, editable pickup and drop-off locations, live van loads and a service ledger. To run it locally, use Python 3.10+ and a WebGL2-capable browser and start from the repository root.
+1. In **Plan settings**, select **Downtown Manhattan**, **Daytime**, and **3 trucks**. Select **Start new plan**, then **Start routes**.
+2. Pause near simulated minute **2.25**. Open **Trucks → Truck 2** to see its ten scooters and next stops.
+3. Open **Roads**, search for **Liberty Street**, select it, then choose **Close street**. Resume playback and follow the detour. The truck keeps its cargo and finishes any road section it has already entered.
 
-    ./start.sh
+Use **Locations → Add on map** to place a pickup or drop-off point and preview where a van can stop. **Trucks → Change fleet size** supports 2–12 vans. The course presets use 2, 3, or 5 empty vans, each with room for ten scooters.
 
-Open **http://127.0.0.1:8765/**. Set `PORT` to choose another port. The default Downtown plan covers 111 named streets, 523 junctions and 898 directed sections. Choose **Trucks → Change fleet size** to start a plan with 2–12 empty capacity-ten vans. The course presets retain their original 2, 3 and 5 vans. Use **Start routes**, select a truck to inspect its stops, or open **Roads** and search a street to close or reopen its sections together. Clicking the map edits an individual section. **Locations → Add on map** lets you click or tap the exact place for a new scooter location. You can preview its roadside stop before applying it. OpenFreeMap supplies the online background tiles. The Python service runs the simulation using the bundled routing graph, stock and traffic scenarios.
+The hosted demo shares its simulation with other visitors. Run it locally for an independent session.
 
-The geographic dashboard focuses on dispatch. Compare algorithms with the benchmark runner:
+## Run locally
 
-    python3 -m benchmarks.runner --scenario-dir frontend/map-demo/scenarios --scenario manhattan_easy,manhattan_medium,manhattan_hard --algorithm greedy,hill,anneal --seed 11,23,47 --budget 60 --out artifacts/manhattan
+Requires **Python 3.10+** and a browser with **WebGL2**.
 
-On Railway, set the start command to `./start.sh` and add a domain in **Networking → Public Networking**. Railway supplies `RAILWAY_PUBLIC_DOMAIN` and `PORT`. If you set a target port on the domain, match it to `PORT`. The health check path is `/health`. The public demo shares one simulation per replica, so visitors can change the same run.
+```bash
+git clone https://github.com/rTexty/scooter-fleet-rebalancing.git
+cd scooter-fleet-rebalancing
+./start.sh
+```
 
-## Project folders
+Open [localhost:8765](http://127.0.0.1:8765/). Set `PORT=8766` before `./start.sh` to use a different port. The road graph and simulator are bundled. The map background loads from OpenFreeMap.
 
-| Folder | Purpose |
-|---|---|
-| `frontend/map-demo/` | Main Manhattan dispatcher, road data, map controls and location editor. |
-| `frontend/examples/taxi/` | Original third-party rendering example with its sample data and licenses. |
-| `backend/` | The routing, allocation and simulation engine for the Manhattan dispatcher and benchmark runner. |
-| `benchmarks/` | Reproducible scenarios, the independent validator and measured results. |
-| `presentation/`, `docs/` | The team’s defense, evidence and technical documentation. |
-| `tests/`, `frontend/tests/`, `scripts/` | Automated checks and reproduction commands. |
-| `orchestration/` | Development decisions and task records. |
+<details>
+<summary>Deploy on Railway</summary>
 
-## Evidence
+Use `./start.sh` as the start command, generate a public domain, and set the health check to `/health`. Railway supplies `PORT` and `RAILWAY_PUBLIC_DOMAIN`. If you set a target port for the domain, match it to `PORT`.
 
-| Material | Location |
-|---|---|
-| Grading readiness | [Current audit against the Week 14 rubric](presentation/dispatch-2026/rubric.md) |
-| Downtown release evidence | [Live dispatch trace and economy control](presentation/dispatch-2026/evidence/downtown-defense.json) · [9 economy-mode runs](benchmarks/results/manhattan-downtown.csv) · [economy route sheets](presentation/dispatch-2026/evidence/downtown-route-sheets.zip) · [rerun the Liberty Street closure and fleet-size experiment](presentation/dispatch-2026/downtown_replay.py) |
-| Original geographic benchmarks | [27 runs](presentation/dispatch-2026/evidence/manhattan-runs.csv) · [complete route sheets](presentation/dispatch-2026/evidence/manhattan-route-sheets.zip) · [rerun the Church Street incident](presentation/dispatch-2026/replay.py) |
-| Offline fallback | [Downtown geographic replay](presentation/dispatch-2026/downtown_replay.py) · [recorded Canal junction trace](presentation/backup/junction.html) |
-| Original shareable benchmark | [standalone ZIP](benchmarks/switchyard-benchmarks.zip) · [schemas and instructions](benchmarks/README.md) |
-| Local benchmark outputs | [27 matched city runs](benchmarks/results/base/summary.csv) · [10 stress cases](benchmarks/results/stress/summary.csv) |
-| External cross-check | [3,000 results](benchmarks/results/common-v2.csv) · [all executed route exports and external evaluations](benchmarks/results/common-v2-evidence.zip) |
-| Model and implementation | [math](docs/mathematical-model.md) · [search](docs/algorithm-design.md) · [architecture](docs/architecture.md) · [contracts](docs/contracts.md) |
-| Research | [course evidence](docs/research/course-algorithm-compliance.md) · [literature](docs/research/algorithm-research.md) · [six-project comparison](docs/research/competitive-analysis.md) |
-| Acceptance | [release checks](orchestration/GATES.md) · [adversarial tests](docs/qa-adversarial.md) · [rubric mapping](docs/requirements-traceability.md) |
-| Submission | [official requirements](docs/requirements.md) · [deadlines, bonus inquiry and source access](docs/submission.md) |
+</details>
 
-## Reproduce the checks
+## Downtown benchmark
 
-    python3 -m unittest discover -s tests -v
-    BACKEND_ROOT="$PWD" python3 -m unittest discover -s frontend/tests
-    node --test frontend/tests/*.test.mjs
-    python3 -m benchmarks.generate --check
-    python3 -m benchmarks.runner --suite base --algorithm greedy,hill,anneal --seed 11,23,47 --budget 60 --out artifacts/base
-    python3 -m benchmarks.runner --suite stress --algorithm hill --seed 11 --out artifacts/stress
-    python3 -m benchmarks.runner --zip artifacts/switchyard-benchmarks.zip --package-only
+The daytime scenario starts with **180 scooters across 10 locations**. Three vans move **54 scooters** on a graph with **523 junctions and 898 directed road sections**.
 
-The optional common-suite run requires the course-provided archive. Supply its local path. This generates fresh independent results with explicit executed roads.
+| Run | Total fleet distance | Last delivery | Scooters left to move |
+| --- | ---: | ---: | ---: |
+| Economy, open roads | 19.11 km | 37.28 min | 0 |
+| Live dispatch, open roads | 20.83 km | 19.13 min | 0 |
+| Live dispatch, Liberty Street closed at 2.25 min | 21.25 km | 19.13 min | 0 |
 
-    python3 scripts/common_benchmark.py --zip /path/to/benchmarks_v2.zip --all --seeds 0 --budget 60 --out artifacts/common
+In this scenario, live dispatch finished **18.15 minutes earlier** than the economy plan and drove **1.72 km farther**. Closing Liberty Street added **0.42 km** while the last delivery time stayed the same. Times are simulated. Demand and traffic come from scenario inputs, and loading takes zero simulated minutes.
 
-For the geographic defense, reproduce the open-road run and the Liberty Street closure locally.
+Run the same experiment from the bundled graph without loading map tiles.
 
-    python3 presentation/dispatch-2026/downtown_replay.py
+```bash
+python3 presentation/dispatch-2026/downtown_replay.py
+```
 
-The [Manhattan browser checks](frontend/map-demo/README.md#verification) exercise the live dispatcher, vehicle movement and scooter location editor.
+[Downtown event trace](presentation/dispatch-2026/evidence/downtown-defense.json) · [27 runs on the three geographic presets](presentation/dispatch-2026/evidence/manhattan-runs.csv) · [3,000 runs on the supplied course suite](benchmarks/results/common-v2.csv) · [Benchmark runner and route exports](benchmarks/README.md)
 
-The PDF is named for team CoachБратаны. Slide 12 lists the five team members, their development roles and the GitHub source link. Confirm each member’s actual contribution for grading. [Submission details](docs/submission.md)
+## How routes are planned
 
-## Limits
+- **Greedy allocation** matches surplus and shortage locations and splits transfers to fit van capacity.
+- **A*** finds legal paths on the directed graph using distance or traffic-adjusted time. **Hill climbing** revises assignments and stop order. In live dispatch, the search can spend up to 15% more distance than the economy plan to finish sooner without increasing unmet demand or lateness.
+- The **simulator** records road traversal and service events. An **independent validator** replays them to check road access, scooter conservation, capacity, delivery times, and distance.
 
-Slot targets are inputs, and service takes zero simulated minutes. Automatic charging follows the brief. The model omits individual rental trajectories, dwell queues and demand forecasting. An occupied edge finishes at entry-time cost. A heuristic can miss a better schedule. The simulator reports unserved inventory and lateness separately from trace legality. For stranded vans, the execution ledger preserves costs through the last junction even when the external service-stop format cannot encode that junction.
+The map renders the Python simulator’s actual state. The [algorithm notes](docs/algorithm-design.md) explain the objectives and search limits. See the [API contract](docs/contracts.md) for request and trace formats.
+
+## Verification
+
+Run the Python and JavaScript checks from the repository root. The JavaScript tests require Node.js.
+
+```bash
+./scripts/test.sh
+BACKEND_ROOT="$PWD" python3 -m unittest discover -s frontend/tests
+node --test frontend/tests/*.test.mjs
+```
+
+[Browser test setup](frontend/map-demo/README.md#verification) · [Architecture](docs/architecture.md) · [Defense materials and speaker notes](presentation/README.md)
+
+Built by **CoachБратаны** for Innopolis University’s Introduction to AI hackathon. Road data © OpenStreetMap contributors.
