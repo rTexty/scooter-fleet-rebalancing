@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Switchyard's map workspace, built on deck.gl, MapLibre and OpenFreeMap.">
+  <title>Switchyard · Map workspace</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../vendor/maplibre/maplibre-gl.css">
+  <link rel="stylesheet" href="./controls.css">
+  <script defer src="./vendor/deck.gl.min.js"></script>
+  <script type="module" src="./setup.js"></script>
+</head>
+<body>
+  <main id="map-host" aria-label="Interactive map of New York taxi trips" data-ready="false"></main>
+  <aside id="toolbar" aria-label="Map controls">
+    <div><h1>Switchyard</h1><p>New York taxi sample</p><p id="dataset-detail">OpenFreeMap + deck.gl</p></div>
+    <button id="playback" type="button" disabled>Pause routes</button>
+    <a href="https://deck.gl/examples/trips-layer" target="_blank" rel="noopener noreferrer">Original example</a>
+  </aside>
+  <div id="status" role="status" aria-live="polite">
+    <p id="status-text">Loading map and routes…</p>
+    <button id="retry" type="button" hidden>Reload map</button>
+  </div>
+  <noscript>Enable JavaScript to explore the map. Internet access is required for map imagery.</noscript>
+</body>
+</html>

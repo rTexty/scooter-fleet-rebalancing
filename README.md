@@ -2,7 +2,19 @@
 
 A local dispatch simulator for redistributing 150–200 shared scooters across an urban road network. Run three search strategies on the same fleet, block roads while vans are moving, and replay every pickup, delivery and road traversal independently.
 
-## Start the dispatcher
+## Lower Manhattan fleet dispatcher
+
+The current release uses the geographic map, editable pickup and drop-off locations, live van loads and a service ledger. Run it from the repository root with Python 3.10+ and a WebGL2-capable browser.
+
+    python3 frontend/map-demo/serve.py --backend . --port 58647
+
+Open **http://127.0.0.1:58647/**. Under Plan settings choose a fleet and service window. Use **Start routes**, select a truck to inspect its stops, or select a street to change its condition. **Locations** lets you preview a change before applying it. OpenFreeMap supplies the online background tiles. The routing graph, stock, traffic scenarios and Python simulation are local.
+
+The geographic dashboard focuses on dispatch. Compare algorithms with the benchmark runner:
+
+    python3 -m benchmarks.runner --scenario-dir frontend/map-demo/scenarios --scenario manhattan_easy,manhattan_medium,manhattan_hard --algorithm greedy,hill,anneal --seed 11,23,47 --budget 60 --out artifacts/manhattan
+
+## Classic offline dispatcher
 
 Python 3.10 or later and a current browser are sufficient. From this checkout run:
 
@@ -10,7 +22,7 @@ Python 3.10 or later and a current browser are sufficient. From this checkout ru
 
 Open **http://127.0.0.1:8765**. Set PORT to choose another port. The app serves its own street graph, scripts and map assets. The three cities are original schematic networks. No account, external map, database, build or API key is required. Each local server controls one shared simulation.
 
-## Reproduce the live demonstration
+## Reproduce the classic junction demonstration
 
 1. Open Operations and select **Canal junction**. The two capacity-ten vans start empty.
 2. Click **Step** once. Van v0 holds six scooters and is halfway along AB. Select directed road B → D, leave both directions enabled, and click **Close road**.

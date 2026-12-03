@@ -55,7 +55,7 @@ main{max-width:1920px;margin:auto;padding:27px 30px 0}
 .page-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:23px}
 .page-heading p{color:var(--muted);font-size:13px;margin-top:8px;line-height:1.5}
 .run-state{display:flex;align-items:center;gap:8px;font-size:12px;padding:8px 11px;border:1px solid var(--line);border-radius:6px;background:#fff;white-space:nowrap}
-.configuration{display:flex;align-items:flex-end;gap:14px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:15px 18px}
+.configuration{display:flex;align-items:flex-end;gap:14px;background:transparent;border:0;border-radius:0;padding:15px 18px}
 .field{display:flex;flex-direction:column;gap:7px;font-size:12px;font-weight:600;color:var(--muted)}
 .field select,.field input{font-size:13px;font-weight:450;color:var(--ink);min-height:37px}
 .scenario-field{width:270px}
@@ -63,7 +63,7 @@ main{max-width:1920px;margin:auto;padding:27px 30px 0}
 .configuration-note{font-size:12px;line-height:1.5;color:var(--muted);margin:0 auto 7px 4px;max-width:160px}
 .configuration>.button{margin-bottom:0}
 .metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:24px 0;padding:0 0 0 4px}
-.metrics>div{border-right:1px solid var(--line);padding-left:23px;padding-right:12px;min-width:0}
+.metrics>div{border-right:0;padding-left:23px;padding-right:12px;min-width:0}
 .metrics>div:first-child{padding-left:0}
 .metrics>div:last-child{border:0}
 .operation-facts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin:-7px 0 23px;padding:13px 4px 0;border-top:1px solid var(--line);font-size:12px}

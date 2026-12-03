@@ -78,7 +78,7 @@ function accept(value, reset = false) {
   snapshot = next;
   connected = true;
   if (reset || different) {
-    selection = next.vehicles.length ? { type: 'vehicle', id: next.vehicles[0].id } : null;
+    selection = null;
     sheetVehicle = next.vehicles[0]?.id ?? null;
     network.fit();
   }
@@ -113,11 +113,20 @@ function select(next) {
   if (!snapshot) return;
   if (next?.type === 'road') pause('Playback paused to edit the road.');
   selection = next;
+  document.body.classList.add('inspector-open');
+  document.body.classList.remove('fleet-open', 'setup-open', 'facts-open');
+  syncDrawers();
   inspectorTab = 'details';
   press('[data-inspector]', 'details', 'inspector');
   if (next?.type === 'vehicle') sheetVehicle = next.id;
   render();
   announce(next ? `Selected ${next.type} ${next.id}.` : 'Network overview selected.');
+}
+
+function syncDrawers() {
+  for (const [control, panel] of [['setup', 'setup'], ['fleet', 'fleet'], ['inspector', 'inspector'], ['sheet', 'ledger'], ['facts', 'facts']]) {
+    $(`#toggle-${control}`).setAttribute('aria-pressed', String(document.body.classList.contains(`${panel}-open`)));
+  }
 }
 
 function press(selector, value, key) {
@@ -194,6 +203,7 @@ $('#clear-selection').addEventListener('click', () => select(null));
 $('#zoom-in').addEventListener('click', () => network.viewport(1.25));
 $('#zoom-out').addEventListener('click', () => network.viewport(0.8));
 $('#fit-map').addEventListener('click', () => network.fit());
+$('#fit-workspace').addEventListener('click', () => network.fit());
 for (const id of ['close-planned', 'close-random']) $(`#${id}`).addEventListener('click', async () => {
   if (busy || !connected || !snapshot) return;
   const road = incidentRoad(snapshot, id === 'close-random');
@@ -202,7 +212,18 @@ for (const id of ['close-planned', 'close-random']) $(`#${id}`).addEventListener
   select({ type: 'road', id: road });
   await event('close');
 });
-$('#projector').addEventListener('click', () => { const active = document.documentElement.classList.toggle('focus-map'); $('#projector').setAttribute('aria-pressed', String(active)); });
+$('#projector').addEventListener('click', () => { const active = document.documentElement.classList.toggle('focus-map'); $('#projector').setAttribute('aria-pressed', String(active)); network.fit(); });
+for (const [id, name] of [['setup', 'setup'], ['fleet', 'fleet'], ['inspector', 'inspector'], ['sheet', 'ledger'], ['facts', 'facts']]) {
+  $(`#toggle-${id}`).addEventListener('click', () => {
+    const open = !document.body.classList.contains(`${name}-open`);
+    if (innerWidth < 760) document.body.classList.remove('setup-open', 'fleet-open', 'inspector-open', 'ledger-open', 'facts-open');
+    document.body.classList.toggle(`${name}-open`, open);
+    if (name === 'facts') $('#timing-details').open = open;
+    syncDrawers();
+  });
+}
+if (innerWidth < 760) document.body.classList.remove('inspector-open');
+syncDrawers();
 document.addEventListener('visibilitychange', () => { if (document.hidden && playing) pause(); });
 
 document.addEventListener('click', eventObject => {

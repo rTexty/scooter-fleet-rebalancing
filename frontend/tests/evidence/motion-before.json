@@ -1,0 +1,360 @@
+{
+  "actualBackend": true,
+  "errors": [],
+  "observations": [
+    {
+      "name": "initial tilted map",
+      "markers": [
+        {
+          "id": "station:campus_gate",
+          "errorPx": 0.3404163737082929,
+          "position": "static",
+          "classes": "station-marker deficit "
+        },
+        {
+          "id": "station:science_park",
+          "errorPx": 37.736452830437564,
+          "position": "static",
+          "classes": "station-marker deficit "
+        },
+        {
+          "id": "station:north_market",
+          "errorPx": 75.59514040716793,
+          "position": "static",
+          "classes": "station-marker deficit "
+        },
+        {
+          "id": "station:old_town",
+          "errorPx": 113.63258135009235,
+          "position": "static",
+          "classes": "station-marker surplus "
+        },
+        {
+          "id": "station:river_terminal",
+          "errorPx": 151.92698752636318,
+          "position": "static",
+          "classes": "station-marker surplus "
+        },
+        {
+          "id": "station:west_homes",
+          "errorPx": 190.03505790230403,
+          "position": "static",
+          "classes": "station-marker surplus "
+        },
+        {
+          "id": "station:south_homes",
+          "errorPx": 227.72326868877602,
+          "position": "static",
+          "classes": "station-marker surplus "
+        },
+        {
+          "id": "station:east_business",
+          "errorPx": 265.5852824821372,
+          "position": "static",
+          "classes": "station-marker deficit "
+        },
+        {
+          "id": "station:stadium_gate",
+          "errorPx": 303.6404702960327,
+          "position": "static",
+          "classes": "station-marker deficit "
+        },
+        {
+          "id": "station:hospital_hill",
+          "errorPx": 342.4093327963946,
+          "position": "static",
+          "classes": "station-marker deficit "
+        },
+        {
+          "id": "vehicle:van_01",
+          "errorPx": 38.01858876729031,
+          "position": "static",
+          "classes": "truck-marker "
+        },
+        {
+          "id": "vehicle:van_02",
+          "errorPx": 71.58590936622313,
+          "position": "static",
+          "classes": "truck-marker "
+        },
+        {
+          "id": "vehicle:van_03",
+          "errorPx": 106.29160544186631,
+          "position": "static",
+          "classes": "truck-marker "
+        }
+      ]
+    },
+    {
+      "name": "after actual simulation step",
+      "markers": [
+        {
+          "id": "station:campus_gate",
+          "errorPx": 0.3404163737082929,
+          "position": "static",
+          "classes": "station-marker deficit "
+        },
+        {
+          "id": "station:science_park",
+          "errorPx": 37.736452830437564,
+          "position": "static",
+          "classes": "station-marker deficit "
+        },
+        {
+          "id": "station:north_market",
+          "errorPx": 75.59514040716793,
+          "position": "static",
+          "classes": "station-marker deficit "
+        },
+        {
+          "id": "station:old_town",
+          "errorPx": 113.63258135009235,
+          "position": "static",
+          "classes": "station-marker surplus "
+        },
+        {
+          "id": "station:river_terminal",
+          "errorPx": 151.92698752636318,
+          "position": "static",
+          "classes": "station-marker surplus "
+        },
+        {
+          "id": "station:west_homes",
+          "errorPx": 190.03505790230403,
+          "position": "static",
+          "classes": "station-marker surplus "
+        },
+        {
+          "id": "station:south_homes",
+          "errorPx": 227.72326868877602,
+          "position": "static",
+          "classes": "station-marker surplus "
+        },
+        {
+          "id": "station:east_business",
+          "errorPx": 265.5852824821372,
+          "position": "static",
+          "classes": "station-marker deficit "
+        },
+        {
+          "id": "station:stadium_gate",
+          "errorPx": 303.6404702960327,
+          "position": "static",
+          "classes": "station-marker deficit "
+        },
+        {
+          "id": "station:hospital_hill",
+          "errorPx": 342.4093327963946,
+          "position": "static",
+          "classes": "station-marker deficit "
+        },
+        {
+          "id": "vehicle:van_01",
+          "errorPx": 38.351413109345295,
+          "position": "static",
+          "classes": "truck-marker "
+        },
+        {
+          "id": "vehicle:van_02",
+          "errorPx": 72.47489698856678,
+          "position": "static",
+          "classes": "truck-marker "
+        },
+        {
+          "id": "vehicle:van_03",
+          "errorPx": 106.29160544186631,
+          "position": "static",
+          "classes": "truck-marker "
+        }
+      ]
+    },
+    {
+      "name": "after pan, zoom and rotation",
+      "markers": [
+        {
+          "id": "station:campus_gate",
+          "errorPx": 0.08541172139684294,
+          "position": "static",
+          "classes": "station-marker deficit "
+        },
+        {
+          "id": "station:science_park",
+          "errorPx": 38.14820979097336,
+          "position": "static",
+          "classes": "station-marker deficit "
+        },
+        {
+          "id": "station:north_market",
+          "errorPx": 75.78783196579958,
+          "position": "static",
+          "classes": "station-marker deficit "
+        },
+        {
+          "id": "station:old_town",
+          "errorPx": 114.04212820503633,
+          "position": "static",
+          "classes": "station-marker surplus "
+        },
+        {
+          "id": "station:river_terminal",
+          "errorPx": 151.6860836878603,
+          "position": "static",
+          "classes": "station-marker surplus "
+        },
+        {
+          "id": "station:west_homes",
+          "errorPx": 189.58030427797945,
+          "position": "static",
+          "classes": "station-marker surplus "
+        },
+        {
+          "id": "station:south_homes",
+          "errorPx": 227.6767568952843,
+          "position": "static",
+          "classes": "station-marker surplus "
+        },
+        {
+          "id": "station:east_business",
+          "errorPx": 265.756784202309,
+          "position": "static",
+          "classes": "station-marker deficit "
+        },
+        {
+          "id": "station:stadium_gate",
+          "errorPx": 304.303944386673,
+          "position": "static",
+          "classes": "station-marker deficit "
+        },
+        {
+          "id": "station:hospital_hill",
+          "errorPx": 341.93143915642816,
+          "position": "static",
+          "classes": "station-marker deficit "
+        },
+        {
+          "id": "vehicle:van_01",
+          "errorPx": 37.83486776838737,
+          "position": "static",
+          "classes": "truck-marker "
+        },
+        {
+          "id": "vehicle:van_02",
+          "errorPx": 71.55061451194926,
+          "position": "static",
+          "classes": "truck-marker "
+        },
+        {
+          "id": "vehicle:van_03",
+          "errorPx": 106.25627852676982,
+          "position": "static",
+          "classes": "truck-marker "
+        }
+      ]
+    },
+    {
+      "name": "mobile",
+      "markers": [
+        {
+          "id": "station:campus_gate",
+          "errorPx": 0.5717843366233571,
+          "position": "static",
+          "classes": "station-marker deficit "
+        },
+        {
+          "id": "station:science_park",
+          "errorPx": 38.09066300110873,
+          "position": "static",
+          "classes": "station-marker deficit "
+        },
+        {
+          "id": "station:north_market",
+          "errorPx": 75.78436802606792,
+          "position": "static",
+          "classes": "station-marker deficit "
+        },
+        {
+          "id": "station:old_town",
+          "errorPx": 113.67900826797704,
+          "position": "static",
+          "classes": "station-marker surplus "
+        },
+        {
+          "id": "station:river_terminal",
+          "errorPx": 152.0180445705802,
+          "position": "static",
+          "classes": "station-marker surplus "
+        },
+        {
+          "id": "station:west_homes",
+          "errorPx": 190.25797111952727,
+          "position": "static",
+          "classes": "station-marker surplus "
+        },
+        {
+          "id": "station:south_homes",
+          "errorPx": 227.8587924651409,
+          "position": "static",
+          "classes": "station-marker surplus "
+        },
+        {
+          "id": "station:east_business",
+          "errorPx": 266.2823355837861,
+          "position": "static",
+          "classes": "station-marker deficit "
+        },
+        {
+          "id": "station:stadium_gate",
+          "errorPx": 304.1658813741455,
+          "position": "static",
+          "classes": "station-marker deficit "
+        },
+        {
+          "id": "station:hospital_hill",
+          "errorPx": 342.4345064627877,
+          "position": "static",
+          "classes": "station-marker deficit "
+        },
+        {
+          "id": "vehicle:van_01",
+          "errorPx": 38.383331463228686,
+          "position": "static",
+          "classes": "truck-marker "
+        },
+        {
+          "id": "vehicle:van_02",
+          "errorPx": 71.76622308143553,
+          "position": "static",
+          "classes": "truck-marker "
+        },
+        {
+          "id": "vehicle:van_03",
+          "errorPx": 105.85972340235769,
+          "position": "static",
+          "classes": "truck-marker "
+        }
+      ]
+    }
+  ],
+  "stepTimes": [
+    0,
+    0,
+    1,
+    0.003399999976158142,
+    0.02009999997615796,
+    0.03679999997615778,
+    0.053399999976158144,
+    0.07009999997615796,
+    0.8534999999761586,
+    0.9033999999761582,
+    0.9366999999761583,
+    0.9700999999761579,
+    1
+  ],
+  "backwards": [
+    {
+      "from": 1,
+      "to": 0.003399999976158142
+    }
+  ],
+  "maxPixelError": 342.4345064627877
+}

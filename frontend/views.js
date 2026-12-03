@@ -10,7 +10,7 @@ export function metrics(snapshot) {
   const items = [
     ['Stations balanced', `${number(m.balanced)} <small>/ ${snapshot.scenario.stations.length}</small>`, 'Actual inventory'],
     ['Scooters remaining', number(m.remaining), 'Unmet demand'],
-    [Number.isFinite(m.traveled_km) ? 'Actual distance' : 'Committed distance', `${number(Number.isFinite(m.traveled_km) ? m.traveled_km : m.distance_km, 2)} <small>km</small>`, `${number(m.planned_distance_km, 2)} km projected at finish`],
+    [Number.isFinite(m.traveled_km) ? 'Actual distance' : 'Committed distance', `${number(Number.isFinite(m.traveled_km) ? m.traveled_km : m.distance_km, 2)} <small>km</small>`, `Projected: ${number(m.planned_distance_km, 2)} km`],
     ['Fleet utilization', `${number(Number.isFinite(m.utilization) ? m.utilization * 100 : undefined, 0)} <small>%</small>`, 'Current load / capacity'],
     ['Solver time', `${number(inspector.latency_ms, 1)} <small>ms</small>`, ALGORITHMS[snapshot.algorithm] ?? snapshot.algorithm],
   ];
@@ -103,8 +103,12 @@ function roadInspector(snapshot, id, bothDirections) {
 }
 
 function overview(snapshot) {
+  const states = inventoryStates(snapshot);
+  const imbalanced = snapshot.scenario.stations.map(station => ({ station, ...states.get(station.id) })).filter(item => item.delta !== 0).sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta));
+  const largest = Math.max(1, ...imbalanced.map(item => Math.abs(item.delta)));
+  const ranking = imbalanced.slice(0, 8).map(({ station, delta, label }) => `<button class="imbalance-row ${delta < 0 ? 'deficit' : 'surplus'}" data-kind="station" data-id="${esc(station.id)}" aria-label="Inspect ${esc(stationName(snapshot, station.id))}, ${esc(label)}, imbalance ${signed(delta)}"><span class="imbalance-value">${signed(delta)}</span><span class="imbalance-bar"><i aria-hidden="true" style="width:${100 * Math.abs(delta) / largest}%"></i><span>${esc(stationName(snapshot, station.id))}</span></span></button>`).join('');
   const next = (snapshot.scenario.events ?? []).find(event => event.at_minute > snapshot.minute);
-  return `<div class="inspector-body"><div class="inspector-title"><div><h2>Network overview</h2><p>Every state comes from the local service.</p></div></div><dl class="detail-grid">${detail('Vehicles', number(snapshot.vehicles.length))}${detail('Stations', number(snapshot.scenario.stations.length))}${detail('Closed roads', number(snapshot.closed.length))}${detail('Projected finish', number(snapshot.metrics.planned_makespan_minutes, 1), 'min')}</dl><section class="detail-section"><h3>Actual and projected totals</h3><p>Actual distance uses the live odometer, including progress on occupied roads. Committed makespan includes their exit times. Projected finish uses the current plan; an incomplete run has no completion estimate.</p></section><section class="detail-section"><h3>Next scheduled event</h3><p>${next ? `Closure at ${number(next.at_minute, 1)} min on ${next.edge_ids.map(esc).join(', ')}.` : 'No future scheduled events in this scenario.'}</p></section><section class="detail-section"><h3>Inspect the network</h3><p>Select a vehicle for its actual load and route. Select a station for its balance. Select a road to close, reopen or change traffic.</p></section></div>`;
+  return `<div class="inspector-body"><div class="inspector-title"><div><h2>Network overview</h2><p>${imbalanced.length} stations out of balance · ${number(snapshot.metrics.remaining)} scooters still needed</p></div></div><dl class="detail-grid">${detail('Vehicles', number(snapshot.vehicles.length))}${detail('Stations', number(snapshot.scenario.stations.length))}${detail('Closed roads', number(snapshot.closed.length))}${detail('Projected finish', snapshot.status === 'incomplete' ? 'Unresolved' : number(snapshot.metrics.planned_makespan_minutes, 1), snapshot.status === 'incomplete' ? '' : 'min')}</dl><section class="detail-section"><h3>Largest inventory gaps</h3><div class="imbalance-ranking">${ranking || '<p>All station targets are met.</p>'}</div><p style="margin-top:12px">Actual stock minus target. Select a station to inspect its planned visits.</p></section><section class="detail-section"><h3>Next scheduled event</h3><p>${next ? `Closure at ${number(next.at_minute, 1)} min on ${next.edge_ids.map(esc).join(', ')}.` : 'No future scheduled events in this scenario.'}</p></section></div>`;
 }
 
 function solver(snapshot, expanded) {

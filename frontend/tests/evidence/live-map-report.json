@@ -1,0 +1,12 @@
+{
+  "fixture": false,
+  "scenario": "hard_volga_heights_evening",
+  "minute": 1,
+  "vehicles": 5,
+  "stations": 14,
+  "roads": 164,
+  "preservedEnteredEdges": true,
+  "preservedInventory": true,
+  "errors": [],
+  "externalRequests": []
+}

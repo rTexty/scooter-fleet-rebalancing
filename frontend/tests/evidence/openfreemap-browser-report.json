@@ -1,0 +1,33 @@
+{
+  "liveMap": true,
+  "mockedRenderer": false,
+  "checks": [
+    "Pinned original datasets, licenses and renderer hashes",
+    "Real OpenFreeMap tiles, shared WebGL canvas, 996 animated trips, 999 3D buildings, no key or Google calls",
+    "Real playback pause/resume, hidden-tab pause, native zoom and flat/tilted camera",
+    "Mobile canvas/controls/attribution, no overflow, reduced motion starts paused",
+    "Blocked map service and missing local data surface recovery; reload restores the real map",
+    "Unsupported WebGL has an explicit recovery state"
+  ],
+  "mapFacts": {
+    "pitch": 45,
+    "zoom": 14.3,
+    "features": 10391,
+    "vectorSource": "vector",
+    "sharedCanvas": true,
+    "layerIds": [
+      "trips",
+      "buildings"
+    ],
+    "buildings": 999
+  },
+  "externalHosts": [
+    "tiles.openfreemap.org"
+  ],
+  "successfulMapResponses": 54,
+  "errors": [],
+  "sourceCoveragePercent": {
+    "/map-demo/setup.js": 84.8,
+    "/map-demo/trips.js": 96.1
+  }
+}

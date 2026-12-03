@@ -1,4 +1,4 @@
-export const COLORS = ['#5055d8', '#c2582b', '#087f8c', '#9c4a99', '#34764a', '#8f631b', '#3d71b9', '#ad4261'];
+export const COLORS = ['#47d8c5', '#ffb762', '#8cbcff', '#e398e8', '#a8d776', '#e5cc6d', '#87d8ec', '#f593aa'];
 export const ALGORITHMS = { greedy: 'Greedy', hill: 'Hill climbing', anneal: 'Simulated annealing' };
 export const PERIODS = { morning: 'Morning', daytime: 'Daytime', evening: 'Evening', night: 'Night' };
 export const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));

@@ -1,0 +1,87 @@
+{
+  "realBackend": true,
+  "sizes": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "overflow": false,
+      "dock": {
+        "x": 632.609375,
+        "y": 986,
+        "right": 1287.390625,
+        "bottom": 1048,
+        "width": 654.78125,
+        "height": 62
+      },
+      "header": {
+        "x": 16,
+        "y": 16,
+        "right": 304,
+        "bottom": 193.5,
+        "width": 288,
+        "height": 177.5
+      },
+      "play": {
+        "x": 761.609375,
+        "y": 995,
+        "right": 833.609375,
+        "bottom": 1039,
+        "width": 72,
+        "height": 44
+      },
+      "distance": {
+        "x": 688.578125,
+        "y": 1021.5,
+        "right": 742.71875,
+        "bottom": 1036.5,
+        "width": 54.140625,
+        "height": 15
+      }
+    },
+    {
+      "width": 320,
+      "height": 700,
+      "overflow": false,
+      "dock": {
+        "x": 12,
+        "y": 517,
+        "right": 308,
+        "bottom": 640,
+        "width": 296,
+        "height": 123
+      },
+      "header": {
+        "x": 12,
+        "y": 12,
+        "right": 248,
+        "bottom": 181,
+        "width": 236,
+        "height": 169
+      },
+      "play": {
+        "x": 143,
+        "y": 587,
+        "right": 243,
+        "bottom": 631,
+        "width": 100,
+        "height": 44
+      },
+      "distance": {
+        "x": 63.96875,
+        "y": 612.5,
+        "right": 110.546875,
+        "bottom": 627.5,
+        "width": 46.578125,
+        "height": 15
+      },
+      "attribution": {
+        "x": 10,
+        "y": 646,
+        "right": 310,
+        "bottom": 690,
+        "width": 300,
+        "height": 44
+      }
+    }
+  ]
+}

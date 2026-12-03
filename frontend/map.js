@@ -1,165 +1,184 @@
-import { createGeometry, vehiclePosition, movementFrames, positionAt, pathFor } from './geometry.js';
-import { escapeHTML as esc, colorFor, number, signed, stationName, inventoryStates } from './format.js';
+import { Map as GLMap, Marker, NavigationControl } from './vendor/maplibre/maplibre-gl.mjs';
+import { createGeometry, vehiclePosition, movementFrames, positionAt } from './geometry.js';
+import { escapeHTML as esc, colorFor, number, signed, stationName, inventoryStates, icon } from './format.js';
 
-const shortName = value => String(value).length > 15 ? `${String(value).slice(0, 14)}…` : value;
+const collection = features => ({ type: 'FeatureCollection', features });
+const feature = (type, coordinates, properties = {}) => ({ type: 'Feature', properties, geometry: { type, coordinates } });
+// Local scenario coordinates are projected around a neutral origin, never onto a claimed real city.
+const coordinate = point => [(point.x - 500) / 10000, (350 - point.y) / 10000];
 
 export class NetworkMap {
-  constructor(svg, onSelect) {
-    this.svg = svg;
-    this.zoom = 1;
-    this.pan = { x: 0, y: 0 };
-    this.bounds = { width: 1000, height: 700 };
-    this.animation = null;
-    svg.addEventListener('click', event => {
-      const target = event.target.closest('[data-kind]');
-      if (target) onSelect({ type: target.dataset.kind, id: target.dataset.id });
+  constructor(container, onSelect) {
+    this.container = container;
+    this.onSelect = onSelect;
+    this.markers = [];
+    this.vehiclesById = new Map();
+    this.ready = false;
+    try {
+    this.map = new GLMap({ container, style: { version: 8, sources: {}, layers: [{ id: 'ground', type: 'background', paint: { 'background-color': '#0c1116' } }] }, center: [0, 0], zoom: 13, pitch: 0, bearing: 0, maxPitch: 60, attributionControl: false, renderWorldCopies: false });
+    } catch {
+      document.querySelector('#map-empty').innerHTML = '<h3>Map graphics unavailable</h3><p>This map needs WebGL. Enable browser graphics acceleration or use a WebGL-capable browser. The service data and exports remain available.</p>';
+      return;
+    }
+    this.map.addControl(new NavigationControl({ visualizePitch: true }), 'top-right');
+    this.map.on('load', () => { this.ready = true; if (this.snapshot) this.render(this.snapshot, this.selection, this.expanded); });
+    this.map.on('error', event => { document.querySelector('#map-description').textContent = `Map rendering error: ${event.error?.message ?? 'unknown error'}`; });
+    this.map.on('click', event => {
+      if (!this.map.getLayer('roads-hit')) return;
+      const road = this.map.queryRenderedFeatures(event.point, { layers: ['roads-hit'] })[0];
+      if (road) onSelect({ type: 'road', id: road.properties.id });
     });
-    svg.addEventListener('keydown', event => {
-      const target = event.target.closest('[data-kind]');
-      if (target && ['Enter', ' '].includes(event.key)) { event.preventDefault(); onSelect({ type: target.dataset.kind, id: target.dataset.id }); }
-      if (event.target === svg && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.key)) {
-        event.preventDefault();
-        this.pan = { x: this.pan.x + (event.key === 'ArrowLeft' ? -30 : event.key === 'ArrowRight' ? 30 : 0), y: this.pan.y + (event.key === 'ArrowUp' ? -30 : event.key === 'ArrowDown' ? 30 : 0) };
-        this.viewport();
-      }
+    this.map.on('mousemove', event => {
+      if (this.map.getLayer('roads-hit')) this.map.getCanvas().style.cursor = this.map.queryRenderedFeatures(event.point, { layers: ['roads-hit'] }).length ? 'pointer' : '';
     });
-    svg.addEventListener('pointerdown', event => {
-      if (event.button !== 0 || event.target.closest('[data-kind]')) return;
-      this.drag = { x: event.clientX, y: event.clientY, pan: { ...this.pan } };
-      svg.setPointerCapture(event.pointerId);
+    this.map.on('move', () => { this.container.dataset.zoom = String(this.map.getZoom()); this.updateLabels(); });
+    this.map.on('idle', () => { this.updateLabels(); this.container.dataset.ready = 'true'; });
+    this.map.on('movestart', () => { this.container.dataset.ready = 'false'; });
+    new ResizeObserver(() => { this.container.dataset.ready = 'false'; this.map.resize(); this.fit(); this.map.triggerRepaint(); }).observe(container);
+    document.querySelector('#tilt-map').addEventListener('click', () => {
+      const tilted = this.map.getPitch() > 5;
+      this.map.easeTo({ pitch: tilted ? 0 : 45, bearing: tilted ? 0 : -18, duration: this.duration(550) });
+      document.querySelector('#tilt-map').setAttribute('aria-pressed', String(!tilted));
     });
-    svg.addEventListener('pointermove', event => {
-      if (!this.drag) return;
-      const scale = Math.min(svg.clientWidth / this.bounds.width, svg.clientHeight / this.bounds.height) * this.zoom;
-      this.pan = { x: this.drag.pan.x - (event.clientX - this.drag.x) / scale, y: this.drag.pan.y - (event.clientY - this.drag.y) / scale };
-      this.viewport();
-    });
-    svg.addEventListener('pointerup', () => { this.drag = null; });
-    svg.addEventListener('pointercancel', () => { this.drag = null; });
-    new ResizeObserver(() => this.viewport()).observe(svg);
   }
 
-  viewport(multiplier) {
-    if (multiplier) this.zoom = Math.max(0.7, Math.min(5, this.zoom * multiplier));
-    const width = this.bounds.width / this.zoom, height = this.bounds.height / this.zoom;
-    this.pan = { x: Math.max(-500, Math.min(500, this.pan.x)), y: Math.max(-350, Math.min(350, this.pan.y)) };
-    this.svg.setAttribute('viewBox', `${500 - width / 2 + this.pan.x} ${350 - height / 2 + this.pan.y} ${width} ${height}`);
-    const screenScale = Math.min(this.svg.clientWidth / width, this.svg.clientHeight / height);
-    if (screenScale > 0) {
-      this.svg.style.setProperty('--map-label-size', `${11 / screenScale}px`);
-      this.svg.style.setProperty('--map-symbol-size', `${14 / screenScale}px`);
-      for (const circle of this.svg.querySelectorAll('.station-ring')) circle.setAttribute('r', 9 / screenScale);
-      for (const circle of this.svg.querySelectorAll('.truck-circle')) circle.setAttribute('r', 13 / screenScale);
-      for (const label of this.svg.querySelectorAll('.station-label')) label.setAttribute('y', 25 / screenScale);
-      for (const label of this.svg.querySelectorAll('.station-symbol,.truck-number')) label.setAttribute('y', 4 / screenScale);
-      const occupied = [];
-      const labels = [...this.svg.querySelectorAll('.station-label')].sort((a, b) => Number(b.parentElement.classList.contains('selected')) - Number(a.parentElement.classList.contains('selected')));
-      for (const label of labels) {
-        label.style.visibility = '';
-        const box = label.getBoundingClientRect();
-        if (!box.width) continue;
-        if (occupied.some(other => box.left < other.right + 4 && box.right + 4 > other.left && box.top < other.bottom + 2 && box.bottom + 2 > other.top)) label.style.visibility = 'hidden';
-        else occupied.push(box);
-      }
-    }
-    const scale = document.querySelector('#scale');
-    scale.hidden = !this.geometry || this.geometry.schematic;
-    if (!scale.hidden) {
-      const pixelsPerKm = this.geometry.scale * Math.min(this.svg.clientWidth / width, this.svg.clientHeight / height);
-      scale.textContent = `${number(60 / pixelsPerKm, 2)} km`;
-    }
+  duration(value) { return matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : value; }
+  viewport(multiplier) { if (multiplier && this.map) this.map.zoomTo(this.map.getZoom() + Math.log2(multiplier), { duration: this.duration(250) }); }
+  fit() {
+    if (!this.geometry || !this.ready) return;
+    const coords = [...this.geometry.nodes.values()].map(coordinate);
+    const mobile = innerWidth < 760, focus = document.documentElement.classList.contains('focus-map');
+    this.map.fitBounds([[Math.min(...coords.map(p => p[0])), Math.min(...coords.map(p => p[1]))], [Math.max(...coords.map(p => p[0])), Math.max(...coords.map(p => p[1]))]], { padding: { left: mobile || focus ? 45 : innerWidth < 1101 ? 320 : 365, right: mobile || focus ? 45 : innerWidth < 1101 ? 290 : 345, top: mobile ? 210 : 120, bottom: mobile ? 165 : 145 }, maxZoom: 16, duration: 0 });
   }
 
-  fit() { this.zoom = 1; this.pan = { x: 0, y: 0 }; this.viewport(); }
+  source(id, features) {
+    const data = collection(features);
+    if (this.map.getSource(id)) this.map.getSource(id).setData(data);
+    else this.map.addSource(id, { type: 'geojson', data });
+  }
+
+  layer(id, type, source, paint, layout = {}) {
+    if (!this.map.getLayer(id)) this.map.addLayer({ id, type, source, paint, layout });
+  }
 
   render(snapshot, selection, expanded = false) {
     this.finishAnimation();
-    this.snapshot = snapshot;
+    const changed = this.snapshot?.scenario.id !== snapshot.scenario.id || !this.geometry;
+    this.snapshot = snapshot; this.selection = selection; this.expanded = expanded;
+    if (!this.ready) return;
+    this.container.dataset.ready = 'false';
     this.geometry = createGeometry(snapshot.scenario);
-    const g = this.geometry, focused = selection?.type === 'vehicle' ? selection.id : null;
-    const points = [...g.nodes.values()];
-    if (points.length) this.bounds = { width: Math.max(200, Math.max(...points.map(p => p.x)) - Math.min(...points.map(p => p.x)) + 100), height: Math.max(200, Math.max(...points.map(p => p.y)) - Math.min(...points.map(p => p.y)) + 100) };
-    const roadPairs = new Map();
-    for (const edge of g.edges.values()) {
-      const key = JSON.stringify([edge.from, edge.to].sort());
-      if (!roadPairs.has(key)) roadPairs.set(key, edge);
-    }
-    const roads = [...roadPairs.values()];
-    const allPaths = pathFor(roads.map(edge => edge.id), g);
+    const g = this.geometry;
+    const roads = snapshot.scenario.edges.map(edge => feature('LineString', [coordinate(g.nodes.get(edge.from)), coordinate(g.nodes.get(edge.to))], { id: edge.id }));
     const blocks = g.blocks.map(points => {
       const center = { x: points.reduce((sum, p) => sum + p.x, 0) / points.length, y: points.reduce((sum, p) => sum + p.y, 0) / points.length };
-      return `<polygon class="city-block" points="${points.map(p => {
-        const distance = Math.hypot(center.x - p.x, center.y - p.y), inset = Math.min(14, distance / 4);
-        return distance ? `${p.x + (center.x - p.x) * inset / distance},${p.y + (center.y - p.y) * inset / distance}` : `${p.x},${p.y}`;
-      }).join(' ')}"/>`;
-    }).join('');
-    const routes = snapshot.vehicles.map(vehicle => {
-      const route = snapshot.routes.find(item => item.truck_id === vehicle.id);
-      const ids = [...(vehicle.edge_id ? [vehicle.edge_id] : []), ...(route?.stops ?? []).flatMap(stop => stop.edge_ids)];
-      const path = pathFor(ids, g), opacity = focused && vehicle.id !== focused ? 0.22 : 0.85;
-      return `<path class="fleet-route" d="${path}" stroke="white" stroke-width="8" opacity="${opacity}"/><path class="fleet-route" d="${path}" stroke="${colorFor(snapshot, vehicle.id)}" stroke-width="4" opacity="${opacity}"/>`;
-    }).join('');
-    const hits = roads.map(edge => `<path class="road-hit" d="${pathFor([edge.id], g)}" data-kind="road" data-id="${esc(edge.id)}" tabindex="0" role="button" aria-label="Inspect road ${esc(edge.from)} to ${esc(edge.to)}"><title>${esc(edge.id)} · ${number(edge.distance_km, 2)} km</title></path>`).join('');
-    const closed = `<path class="road-closed" d="${pathFor(snapshot.closed, g)}"/>`;
-    const traffic = `<path class="road-traffic" d="${pathFor(Object.keys(snapshot.traffic ?? {}).filter(id => snapshot.traffic[id] > 1), g)}"/>`;
-    const chosen = selection?.type === 'road' ? `<path class="road-selected" d="${pathFor([selection.id], g)}"/>` : '';
-    const explored = expanded ? (snapshot.inspector?.expanded ?? []).map(id => {
-      const p = g.nodes.get(id);
-      return p ? `<circle cx="${p.x}" cy="${p.y}" r="19" fill="#5055d8" opacity=".15"/>` : '';
-    }).join('') : '';
-    this.svg.innerHTML = `<title>${esc(snapshot.scenario.id)} road network</title><desc>Routes follow scenario edges. Plus means surplus stock; minus means shortage. Dashed red roads are closed.</desc>${blocks}<path class="road-casing" d="${allPaths}"/><path class="road-surface" d="${allPaths}"/><path class="road-center" d="${allPaths}"/>${explored}${traffic}${routes}${chosen}${closed}${hits}${this.stations(snapshot, selection)}<g id="map-vehicles">${this.vehicles(snapshot, selection)}</g>`;
+      const ring = points.map(p => coordinate({ x: p.x + (center.x - p.x) * .07, y: p.y + (center.y - p.y) * .07 }));
+      return feature('Polygon', [[...ring, ring[0]]]);
+    });
+    this.source('blocks', blocks);
+    this.layer('blocks-fill', 'fill', 'blocks', { 'fill-color': '#10171d', 'fill-outline-color': '#1b252e' });
+    this.source('roads', roads);
+    this.layer('roads-casing', 'line', 'roads', { 'line-color': '#29333f', 'line-width': 5 }, { 'line-cap': 'round', 'line-join': 'round' });
+    this.layer('roads-surface', 'line', 'roads', { 'line-color': '#535e6c', 'line-width': 1.4 }, { 'line-cap': 'round', 'line-join': 'round' });
+    const path = ids => ids.filter(id => g.edges.has(id)).map(id => roads.find(road => road.properties.id === id));
+    this.source('traffic', path(Object.keys(snapshot.traffic ?? {}).filter(id => snapshot.traffic[id] !== 1)));
+    this.layer('traffic-lines', 'line', 'traffic', { 'line-color': '#ffbd69', 'line-width': 4, 'line-opacity': .75 });
+    const routes = snapshot.vehicles.flatMap(vehicle => {
+      const ids = [...(vehicle.edge_id ? [vehicle.edge_id] : []), ...(snapshot.routes.find(route => route.truck_id === vehicle.id)?.stops ?? []).flatMap(stop => stop.edge_ids)];
+      return path(ids).map(road => ({ ...road, properties: { ...road.properties, color: colorFor(snapshot, vehicle.id), opacity: selection?.type === 'vehicle' && selection.id !== vehicle.id ? .25 : 1 } }));
+    });
+    this.source('routes', routes);
+    this.layer('routes-border', 'line', 'routes', { 'line-color': '#0c1116', 'line-width': 5, 'line-opacity': ['get', 'opacity'] }, { 'line-cap': 'round' });
+    this.layer('routes-color', 'line', 'routes', { 'line-color': ['get', 'color'], 'line-width': 2.2, 'line-opacity': ['get', 'opacity'], 'line-offset': 1.2 }, { 'line-cap': 'round', 'line-join': 'round' });
+    this.source('closed', path(snapshot.closed));
+    this.layer('closed-lines', 'line', 'closed', { 'line-color': '#ff7975', 'line-width': 6, 'line-dasharray': [1.5, 1.5] });
+    this.source('selected', selection?.type === 'road' ? path([selection.id]) : []);
+    this.layer('selected-road', 'line', 'selected', { 'line-color': '#fff', 'line-width': 2, 'line-gap-width': 14 });
+    this.source('expanded', expanded ? (snapshot.inspector?.expanded ?? []).filter(id => g.nodes.has(id)).map(id => feature('Point', coordinate(g.nodes.get(id)))) : []);
+    this.layer('expanded-nodes', 'circle', 'expanded', { 'circle-radius': 18, 'circle-color': '#c3d4ff', 'circle-opacity': .2 });
+    this.layer('roads-hit', 'line', 'roads', { 'line-color': '#fff', 'line-width': 22, 'line-opacity': 0 });
+    this.renderMarkers(snapshot, selection);
     document.querySelector('#map-empty').hidden = true;
-    document.querySelector('#map-description').textContent = g.schematic ? 'Topology only · coordinates unavailable' : `${snapshot.scenario.nodes.length} junctions · ${snapshot.scenario.edges.length} directed roads · coordinates in km`;
-    this.viewport();
+    document.querySelector('#map-title').textContent = snapshot.scenario.title ?? snapshot.scenario.id;
+    document.querySelector('#map-description').textContent = `${snapshot.scenario.nodes.length} junctions · ${snapshot.scenario.edges.length} directed roads · ${g.schematic ? 'topology only' : 'local scenario coordinates'}`;
+    document.querySelector('#scale').hidden = true;
+    this.container.dataset.renderer = 'maplibre';
+    this.container.dataset.blocks = blocks.length;
+    if (changed) this.fit();
+    this.updateLabels();
   }
 
-  stations(snapshot, selection) {
+  marker(element, point) {
+    const marker = new Marker({ element, anchor: 'center' }).setLngLat(coordinate(point)).addTo(this.map);
+    this.markers.push(marker);
+    return marker;
+  }
+
+  renderMarkers(snapshot, selection) {
+    this.markers.forEach(marker => marker.remove()); this.markers = []; this.vehiclesById.clear();
     const inventory = inventoryStates(snapshot);
     for (const kind of ['inaccessible', 'unresolved']) document.querySelector(`#${kind}-legend`).hidden = ![...inventory.values()].some(value => value.kind === kind);
-    return snapshot.scenario.stations.map(station => {
-      const p = this.geometry.nodes.get(station.node_id);
-      if (!p) return '';
-      const actual = snapshot.inventory[station.id], { delta, kind, label } = inventory.get(station.id);
-      const [fill, ink, symbol] = { surplus: ['#deebfb', '#3766a5', '+'], deficit: ['#f5d69c', '#79500c', '−'], balanced: ['#d8e9df', '#287454', '·'], inaccessible: ['#a93636', '#fff', '×'], unresolved: ['#fbe1dc', '#a93636', '!'] }[kind];
-      return `<g class="station-marker ${kind} ${selection?.type === 'station' && selection.id === station.id ? 'selected' : ''}" transform="translate(${p.x},${p.y})" data-kind="station" data-id="${esc(station.id)}" role="button" tabindex="0" aria-label="Station ${esc(stationName(snapshot, station.id))}, ${label}, ${number(actual)} scooters, target ${number(station.target)}"><title>${esc(stationName(snapshot, station.id))} (${esc(station.id)}) · ${label} · stock ${number(actual)} / target ${number(station.target)}</title><circle class="station-ring" r="13" fill="${fill}"/><text class="station-symbol" y="5" fill="${ink}">${symbol}</text><text class="station-label" y="30">${esc(shortName(stationName(snapshot, station.id)))} · ${signed(delta)}</text></g>`;
-    }).join('');
+    for (const station of snapshot.scenario.stations) {
+      const { delta, kind, label } = inventory.get(station.id), name = stationName(snapshot, station.id);
+      const button = document.createElement('button');
+      button.className = `station-marker ${kind} ${selection?.id === station.id ? 'selected' : ''}`;
+      button.dataset.id = station.id;
+      button.setAttribute('aria-label', `Station ${name}, ${label}, ${snapshot.inventory[station.id]} scooters, target ${station.target}`);
+      button.innerHTML = `<span class="station-ring">${kind === 'inaccessible' ? '×' : kind === 'unresolved' ? '!' : delta === 0 ? '✓' : signed(delta)}</span><span class="station-label">${esc(name)}</span>`;
+      button.addEventListener('click', event => { event.stopPropagation(); this.onSelect({ type: 'station', id: station.id }); });
+      this.marker(button, this.geometry.nodes.get(station.node_id));
+    }
+    snapshot.vehicles.forEach((vehicle, index) => {
+      const point = vehiclePosition(vehicle, this.geometry);
+      if (!point) return;
+      const button = document.createElement('button');
+      button.className = `truck-marker ${selection?.id === vehicle.id ? 'selected' : ''}`;
+      button.dataset.id = vehicle.id;
+      button.style.setProperty('--fleet-color', colorFor(snapshot, vehicle.id));
+      button.setAttribute('aria-label', `Vehicle ${vehicle.id}, load ${vehicle.load}`);
+      button.innerHTML = `<span class="truck-symbol">${icon('truck', 19)}<b>${index + 1}</b></span><span class="truck-load">${number(vehicle.load)} / ${snapshot.scenario.trucks.find(truck => truck.id === vehicle.id)?.capacity}</span>`;
+      button.addEventListener('click', event => { event.stopPropagation(); this.onSelect({ type: 'vehicle', id: vehicle.id }); });
+      this.vehiclesById.set(vehicle.id, this.marker(button, point));
+    });
   }
 
-  vehicles(snapshot, selection) {
-    return snapshot.vehicles.map(vehicle => {
-      const p = vehiclePosition(vehicle, this.geometry);
-      if (!p) return '';
-      const index = snapshot.scenario.trucks.findIndex(truck => truck.id === vehicle.id);
-      return `<g class="truck-marker ${selection?.type === 'vehicle' && selection.id === vehicle.id ? 'selected' : ''}" data-kind="vehicle" data-id="${esc(vehicle.id)}" transform="translate(${p.x},${p.y})" role="button" tabindex="0" aria-label="Vehicle ${esc(vehicle.id)}, load ${number(vehicle.load)}"><title>${esc(vehicle.id)} · ${number(vehicle.load)} scooters onboard</title><circle class="truck-circle" r="15" fill="${colorFor(snapshot, vehicle.id)}"/><text class="truck-number" y="4.5">${index + 1}</text></g>`;
-    }).join('');
+  updateLabels() {
+    const viewport = this.container.getBoundingClientRect();
+    const boxes = [...this.container.querySelectorAll('.truck-marker')].map(element => {
+      const box = element.getBoundingClientRect();
+      return { left: box.left - 6, right: box.right + 6, top: box.top, bottom: box.bottom + 25 };
+    });
+    for (const panel of document.querySelectorAll('.command-panel, .inspector, .map-heading, .workspace-tools, .incident-tools, .playback')) {
+      const box = panel.getBoundingClientRect();
+      if (box.width && box.height) boxes.push(box);
+    }
+    for (const label of this.container.querySelectorAll('.station-label')) {
+      label.style.visibility = '';
+      const box = label.getBoundingClientRect();
+      if (box.left < viewport.left + 8 || box.right > viewport.right - 8 || box.top < viewport.top + 8 || box.bottom > viewport.bottom - 8 || boxes.some(other => box.left < other.right + 8 && box.right + 8 > other.left && box.top < other.bottom + 5 && box.bottom + 5 > other.top)) label.style.visibility = 'hidden';
+      else boxes.push(box);
+    }
   }
 
   animate(before, after, duration) {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !before || duration <= 0) return Promise.resolve();
-    const markers = [...this.svg.querySelectorAll('.truck-marker')].map(element => ({ element, frames: movementFrames(before, after, element.dataset.id, this.geometry) }));
+    if (!this.ready || !before || !this.duration(duration)) return Promise.resolve();
+    const frames = after.vehicles.map(vehicle => ({ id: vehicle.id, frames: movementFrames(before, after, vehicle.id, this.geometry) }));
     return new Promise(resolve => {
-      const start = performance.now();
-      const update = progress => {
-        for (const marker of markers) {
-          const point = positionAt(marker.frames, progress);
-          if (point) marker.element.setAttribute('transform', `translate(${point.x},${point.y})`);
-        }
-      };
-      const tick = time => {
-        const progress = Math.min(1, (time - start) / duration);
-        update(progress);
-        if (progress < 1) this.animation.frame = requestAnimationFrame(tick);
+      const started = performance.now();
+      const tick = now => {
+        const t = Math.min(1, (now - started) / duration);
+        for (const item of frames) { const point = positionAt(item.frames, t); if (point) this.vehiclesById.get(item.id)?.setLngLat(coordinate(point)); }
+        if (t < 1) this.animation.frame = requestAnimationFrame(tick);
         else { this.animation = null; resolve(); }
       };
-      this.animation = { frame: requestAnimationFrame(tick), finish: () => { update(1); resolve(); } };
-      update(0);
+      this.animation = { frame: requestAnimationFrame(tick), resolve };
     });
   }
 
   finishAnimation() {
     if (!this.animation) return;
     cancelAnimationFrame(this.animation.frame);
-    this.animation.finish();
-    this.animation = null;
+    this.animation.resolve(); this.animation = null;
+    if (this.snapshot && this.geometry) for (const vehicle of this.snapshot.vehicles) { const point = vehiclePosition(vehicle, this.geometry); if (point) this.vehiclesById.get(vehicle.id)?.setLngLat(coordinate(point)); }
   }
 }

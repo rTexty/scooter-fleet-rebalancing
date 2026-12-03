@@ -1,0 +1,345 @@
+{
+  "actualBackend": true,
+  "mockedRenderer": false,
+  "checks": [
+    "Real Python state, geographic OSM network, real tiles and shared deck.gl canvas",
+    "Entered-edge closure/traffic/reopen preserve actual load, position, inventory and committed ETA",
+    "Play/pause/speed, keyboard vehicle selection and actual execution CSV",
+    "Business overview shows actual inventory, work remaining and clearly labeled distance",
+    "Three workspace sections, explicit plan application and no algorithm comparison workflow",
+    "Mobile map-first controls, keyboard paths, no overflow and reduced-motion step",
+    "Failed writes and invalid geography stop playback; reconnect preserves live state",
+    "Actual completion balances every station and empties every van; reset starts a new run"
+  ],
+  "rendering": {
+    "features": 2773,
+    "shared": true,
+    "paths": 211,
+    "coordinate": [
+      -74.0088231,
+      40.7137935
+    ],
+    "buildingVisibility": [
+      "none"
+    ],
+    "overlayLayers": [
+      "roads",
+      "draft-access-roads",
+      "planned",
+      "conditions",
+      "executed",
+      "selected",
+      "access-connections",
+      "road-side-stops",
+      "editing-bounds"
+    ]
+  },
+  "errors": [],
+  "externalHosts": [
+    "tiles.openfreemap.org"
+  ],
+  "calls": [
+    {
+      "path": "/api/scenarios",
+      "method": "GET"
+    },
+    {
+      "path": "/api/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/step",
+      "method": "POST"
+    },
+    {
+      "path": "/api/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/event",
+      "method": "POST"
+    },
+    {
+      "path": "/api/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/event",
+      "method": "POST"
+    },
+    {
+      "path": "/api/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/event",
+      "method": "POST"
+    },
+    {
+      "path": "/api/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/step",
+      "method": "POST"
+    },
+    {
+      "path": "/api/step",
+      "method": "POST"
+    },
+    {
+      "path": "/api/step",
+      "method": "POST"
+    },
+    {
+      "path": "/api/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/reset",
+      "method": "POST"
+    },
+    {
+      "path": "/api/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/scenarios",
+      "method": "GET"
+    },
+    {
+      "path": "/api/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/reset",
+      "method": "POST"
+    },
+    {
+      "path": "/api/step",
+      "method": "POST"
+    },
+    {
+      "path": "/api/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/step",
+      "method": "POST"
+    },
+    {
+      "path": "/api/scenarios",
+      "method": "GET"
+    },
+    {
+      "path": "/api/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/step",
+      "method": "POST"
+    },
+    {
+      "path": "/api/scenarios",
+      "method": "GET"
+    },
+    {
+      "path": "/api/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/scenarios",
+      "method": "GET"
+    },
+    {
+      "path": "/api/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/step",
+      "method": "POST"
+    },
+    {
+      "path": "/api/step",
+      "method": "POST"
+    },
+    {
+      "path": "/api/step",
+      "method": "POST"
+    },
+    {
+      "path": "/api/step",
+      "method": "POST"
+    },
+    {
+      "path": "/api/step",
+      "method": "POST"
+    },
+    {
+      "path": "/api/step",
+      "method": "POST"
+    },
+    {
+      "path": "/api/step",
+      "method": "POST"
+    },
+    {
+      "path": "/api/step",
+      "method": "POST"
+    },
+    {
+      "path": "/api/step",
+      "method": "POST"
+    },
+    {
+      "path": "/api/step",
+      "method": "POST"
+    },
+    {
+      "path": "/api/step",
+      "method": "POST"
+    },
+    {
+      "path": "/api/step",
+      "method": "POST"
+    },
+    {
+      "path": "/api/step",
+      "method": "POST"
+    },
+    {
+      "path": "/api/step",
+      "method": "POST"
+    },
+    {
+      "path": "/api/step",
+      "method": "POST"
+    },
+    {
+      "path": "/api/step",
+      "method": "POST"
+    },
+    {
+      "path": "/api/step",
+      "method": "POST"
+    },
+    {
+      "path": "/api/step",
+      "method": "POST"
+    },
+    {
+      "path": "/api/step",
+      "method": "POST"
+    },
+    {
+      "path": "/api/step",
+      "method": "POST"
+    },
+    {
+      "path": "/api/step",
+      "method": "POST"
+    },
+    {
+      "path": "/api/step",
+      "method": "POST"
+    },
+    {
+      "path": "/api/step",
+      "method": "POST"
+    },
+    {
+      "path": "/api/step",
+      "method": "POST"
+    },
+    {
+      "path": "/api/step",
+      "method": "POST"
+    },
+    {
+      "path": "/api/step",
+      "method": "POST"
+    },
+    {
+      "path": "/api/step",
+      "method": "POST"
+    },
+    {
+      "path": "/api/step",
+      "method": "POST"
+    },
+    {
+      "path": "/api/step",
+      "method": "POST"
+    },
+    {
+      "path": "/api/step",
+      "method": "POST"
+    },
+    {
+      "path": "/api/step",
+      "method": "POST"
+    },
+    {
+      "path": "/api/step",
+      "method": "POST"
+    },
+    {
+      "path": "/api/step",
+      "method": "POST"
+    },
+    {
+      "path": "/api/step",
+      "method": "POST"
+    },
+    {
+      "path": "/api/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/reset",
+      "method": "POST"
+    },
+    {
+      "path": "/api/state",
+      "method": "GET"
+    }
+  ],
+  "sourceCoveragePercent": {
+    "/map-demo/simulator.js": 85.4,
+    "/map-demo/geographic.js": 95,
+    "/map-demo/panels.js": 92.7,
+    "/map-demo/fleet-map.js": 92.4
+  }
+}

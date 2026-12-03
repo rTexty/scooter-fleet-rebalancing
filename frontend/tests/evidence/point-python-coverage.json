@@ -1,0 +1,20 @@
+{
+  "scope": "Executable lines in imported functions, excluding __main__ CLI entry points; includes HTTP server threads",
+  "files": {
+    "serve.cover": {
+      "executed": 52,
+      "missed": 2,
+      "percent": 96.3
+    },
+    "point_layout.cover": {
+      "executed": 133,
+      "missed": 1,
+      "percent": 99.3
+    },
+    "build_footprints.cover": {
+      "executed": 37,
+      "missed": 2,
+      "percent": 94.9
+    }
+  }
+}

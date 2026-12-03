@@ -1,0 +1,18 @@
+{
+  "liveGoogleMap": false,
+  "reason": "Owner Demo Key not provided; Google SDK stub used only for controller tests.",
+  "checks": [
+    "Pinned original dataset, stylesheet, licenses and renderer hashes",
+    "Real keyless desktop/mobile page, no overflow, no external requests, malformed key rejected",
+    "Mock SDK: original camera, session-only key, pause/resume, hidden-tab pause, key removal",
+    "Mock SDK: reduced motion pauses initially, late auth/quota failure surfaces and reconnect clears key",
+    "Mock SDK: early auth failure wins over the SDK ready callback",
+    "Blocked Maps script surfaces recovery without credential disclosure"
+  ],
+  "errors": [],
+  "browserSourceCoveragePercent": {
+    "/setup.js": 84.5,
+    "/google-loader.js": 93.4,
+    "/trips.js": 90.7
+  }
+}

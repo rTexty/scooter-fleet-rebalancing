@@ -1,0 +1,647 @@
+{
+  "actualBackend": true,
+  "errors": [],
+  "observations": [
+    {
+      "name": "initial tilted map",
+      "markers": [
+        {
+          "id": "station:campus_gate",
+          "errorPx": 0.41108524459034984,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center station-marker deficit"
+        },
+        {
+          "id": "station:science_park",
+          "errorPx": 0.3665082041470768,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center station-marker deficit"
+        },
+        {
+          "id": "station:north_market",
+          "errorPx": 0.5451210713537101,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center station-marker deficit"
+        },
+        {
+          "id": "station:old_town",
+          "errorPx": 0.6172194275638594,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center station-marker surplus"
+        },
+        {
+          "id": "station:river_terminal",
+          "errorPx": 0.4947272301244929,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center station-marker surplus"
+        },
+        {
+          "id": "station:west_homes",
+          "errorPx": 0.1469089901369595,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center station-marker surplus"
+        },
+        {
+          "id": "station:south_homes",
+          "errorPx": 0.5422683256354691,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center station-marker surplus"
+        },
+        {
+          "id": "station:east_business",
+          "errorPx": 0.45423725595484205,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center station-marker deficit"
+        },
+        {
+          "id": "station:stadium_gate",
+          "errorPx": 0.37250021691665464,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center station-marker deficit"
+        },
+        {
+          "id": "station:hospital_hill",
+          "errorPx": 0.5442122267247266,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center station-marker deficit"
+        },
+        {
+          "id": "vehicle:van_01",
+          "errorPx": 0.4947272301244929,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center truck-marker"
+        },
+        {
+          "id": "vehicle:van_02",
+          "errorPx": 0.20644848850084863,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center truck-marker"
+        },
+        {
+          "id": "vehicle:van_03",
+          "errorPx": 0.10642139033452115,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center truck-marker"
+        }
+      ]
+    },
+    {
+      "name": "after actual simulation step",
+      "markers": [
+        {
+          "id": "station:campus_gate",
+          "errorPx": 0.41108524459034984,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center station-marker deficit"
+        },
+        {
+          "id": "station:science_park",
+          "errorPx": 0.3665082041470768,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center station-marker deficit"
+        },
+        {
+          "id": "station:north_market",
+          "errorPx": 0.5451210713537101,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center station-marker deficit"
+        },
+        {
+          "id": "station:old_town",
+          "errorPx": 0.6172194275638594,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center station-marker surplus"
+        },
+        {
+          "id": "station:river_terminal",
+          "errorPx": 0.4947272301244929,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center station-marker surplus"
+        },
+        {
+          "id": "station:west_homes",
+          "errorPx": 0.1469089901369595,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center station-marker surplus"
+        },
+        {
+          "id": "station:south_homes",
+          "errorPx": 0.5422683256354691,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center station-marker surplus"
+        },
+        {
+          "id": "station:east_business",
+          "errorPx": 0.45423725595484205,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center station-marker deficit"
+        },
+        {
+          "id": "station:stadium_gate",
+          "errorPx": 0.37250021691665464,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center station-marker deficit"
+        },
+        {
+          "id": "station:hospital_hill",
+          "errorPx": 0.5442122267247266,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center station-marker deficit"
+        },
+        {
+          "id": "vehicle:van_01",
+          "errorPx": 0.5980696974513672,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center truck-marker"
+        },
+        {
+          "id": "vehicle:van_02",
+          "errorPx": 0.2832173256160617,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center truck-marker"
+        },
+        {
+          "id": "vehicle:van_03",
+          "errorPx": 0.10642139033452115,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center truck-marker"
+        }
+      ]
+    },
+    {
+      "name": "after pan, zoom and rotation",
+      "markers": [
+        {
+          "id": "station:campus_gate",
+          "errorPx": 0.08541172139684294,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center station-marker deficit"
+        },
+        {
+          "id": "station:science_park",
+          "errorPx": 0.47001260962164826,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center station-marker deficit"
+        },
+        {
+          "id": "station:north_market",
+          "errorPx": 0.35975780102937216,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center station-marker deficit"
+        },
+        {
+          "id": "station:old_town",
+          "errorPx": 0.42889943130053726,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center station-marker surplus"
+        },
+        {
+          "id": "station:river_terminal",
+          "errorPx": 0.356287721902795,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center station-marker surplus"
+        },
+        {
+          "id": "station:west_homes",
+          "errorPx": 0.5953442052686182,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center station-marker surplus"
+        },
+        {
+          "id": "station:south_homes",
+          "errorPx": 0.46629145145946077,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center station-marker surplus"
+        },
+        {
+          "id": "station:east_business",
+          "errorPx": 0.472657890256774,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center station-marker deficit"
+        },
+        {
+          "id": "station:stadium_gate",
+          "errorPx": 0.5496358438276835,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center station-marker deficit"
+        },
+        {
+          "id": "station:hospital_hill",
+          "errorPx": 0.36538006588460714,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center station-marker deficit"
+        },
+        {
+          "id": "vehicle:van_01",
+          "errorPx": 0.36823089701622924,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center truck-marker"
+        },
+        {
+          "id": "vehicle:van_02",
+          "errorPx": 0.22281720385381967,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center truck-marker"
+        },
+        {
+          "id": "vehicle:van_03",
+          "errorPx": 0.36131991043929934,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center truck-marker"
+        }
+      ]
+    },
+    {
+      "name": "mobile",
+      "markers": [
+        {
+          "id": "station:campus_gate",
+          "errorPx": 0.41226309172818326,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center station-marker deficit"
+        },
+        {
+          "id": "station:science_park",
+          "errorPx": 0.43338095368163176,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center station-marker deficit"
+        },
+        {
+          "id": "station:north_market",
+          "errorPx": 0.6539644168360209,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center station-marker deficit"
+        },
+        {
+          "id": "station:old_town",
+          "errorPx": 0.4194012826706435,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center station-marker surplus"
+        },
+        {
+          "id": "station:river_terminal",
+          "errorPx": 0.3496216975964958,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center station-marker surplus"
+        },
+        {
+          "id": "station:west_homes",
+          "errorPx": 0.46927734625433204,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center station-marker surplus"
+        },
+        {
+          "id": "station:south_homes",
+          "errorPx": 0.38155469685631876,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center station-marker surplus"
+        },
+        {
+          "id": "station:east_business",
+          "errorPx": 0.3303364339924027,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center station-marker deficit"
+        },
+        {
+          "id": "station:stadium_gate",
+          "errorPx": 0.5032208280563173,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center station-marker deficit"
+        },
+        {
+          "id": "station:hospital_hill",
+          "errorPx": 0.27640112185671717,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center station-marker deficit"
+        },
+        {
+          "id": "vehicle:van_01",
+          "errorPx": 0.095039067065349,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center truck-marker"
+        },
+        {
+          "id": "vehicle:van_02",
+          "errorPx": 0.5526998973340602,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center truck-marker"
+        },
+        {
+          "id": "vehicle:van_03",
+          "errorPx": 0.08517964288628492,
+          "position": "absolute",
+          "classes": "maplibregl-marker maplibregl-marker-anchor-center truck-marker"
+        }
+      ]
+    }
+  ],
+  "stepTimes": [
+    0,
+    0,
+    0,
+    0,
+    0.01309999997615796,
+    0.029699999976158326,
+    0.0629999999761585,
+    0.07969999997615833,
+    0.8296999999761583,
+    0.8629999999761585,
+    0.9129999999761585,
+    0.9462999999761578,
+    0.9962999999761578,
+    1
+  ],
+  "replayTimes": [
+    0,
+    0,
+    0,
+    0,
+    0.01309999997615796,
+    0.029699999976158326,
+    0.0629999999761585,
+    0.07969999997615833,
+    0.8296999999761583,
+    0.8629999999761585,
+    0.9129999999761585,
+    0.9462999999761578,
+    0.9962999999761578,
+    1,
+    1,
+    1,
+    1,
+    1.0041749999940395,
+    1.0083249999940394,
+    1.0124999999940396,
+    1.0166749999940397,
+    1.0208249999940395,
+    1.0249999999940396,
+    1.0249999999940396,
+    1.0291499999940394,
+    1.0333249999940395,
+    1.0416499999940394,
+    1.0541749999940395,
+    1.0624999999940397,
+    1.0749999999940396,
+    1.0916499999940394,
+    1.1041499999940394,
+    1.1124999999940397,
+    1.1249999999940397,
+    1.1333249999940394,
+    1.1458249999940395,
+    1.1541749999940396,
+    1.1624999999940395,
+    1.1749749999940395,
+    1.1833249999940394,
+    1.1958249999940394,
+    1.2041499999940395,
+    1.2124749999940396,
+    1.2249999999940395,
+    1.2332999999940395,
+    1.2458249999940394,
+    1.25,
+    1.25,
+    1.25,
+    1.2574749999940396,
+    1.2658249999940394,
+    1.2783249999940394,
+    1.2866499999940395,
+    1.2949749999940394,
+    1.3074999999940395,
+    1.3199749999940396,
+    1.3324999999940397,
+    1.3407999999940396,
+    1.3491499999940395,
+    1.3616499999940395,
+    1.3699999999940395,
+    1.3824749999940396,
+    1.3908249999940394,
+    1.4032999999940394,
+    1.4116499999940397,
+    1.4199749999940394,
+    1.4324749999940396,
+    1.4408249999940395,
+    1.4533249999940394,
+    1.4616249999940396,
+    1.4699749999940395,
+    1.4824749999940394,
+    1.4907999999940393,
+    1.5,
+    1.5,
+    1.5,
+    1.5079250000000002,
+    1.51625,
+    1.528775,
+    1.5370749999999997,
+    1.75,
+    1.75
+  ],
+  "layerStyles": {
+    "dashed": [
+      4,
+      3
+    ],
+    "colors": [
+      [
+        "van_01",
+        [
+          71,
+          216,
+          197,
+          245
+        ]
+      ],
+      [
+        "van_01",
+        [
+          71,
+          216,
+          197,
+          245
+        ]
+      ],
+      [
+        "van_01",
+        [
+          71,
+          216,
+          197,
+          245
+        ]
+      ],
+      [
+        "van_01",
+        [
+          71,
+          216,
+          197,
+          245
+        ]
+      ],
+      [
+        "van_01",
+        [
+          71,
+          216,
+          197,
+          245
+        ]
+      ],
+      [
+        "van_01",
+        [
+          71,
+          216,
+          197,
+          245
+        ]
+      ],
+      [
+        "van_01",
+        [
+          71,
+          216,
+          197,
+          245
+        ]
+      ],
+      [
+        "van_01",
+        [
+          71,
+          216,
+          197,
+          245
+        ]
+      ],
+      [
+        "van_01",
+        [
+          71,
+          216,
+          197,
+          245
+        ]
+      ],
+      [
+        "van_01",
+        [
+          71,
+          216,
+          197,
+          245
+        ]
+      ],
+      [
+        "van_01",
+        [
+          71,
+          216,
+          197,
+          245
+        ]
+      ],
+      [
+        "van_01",
+        [
+          71,
+          216,
+          197,
+          245
+        ]
+      ],
+      [
+        "van_02",
+        [
+          255,
+          183,
+          98,
+          35
+        ]
+      ],
+      [
+        "van_02",
+        [
+          255,
+          183,
+          98,
+          35
+        ]
+      ],
+      [
+        "van_02",
+        [
+          255,
+          183,
+          98,
+          35
+        ]
+      ],
+      [
+        "van_02",
+        [
+          255,
+          183,
+          98,
+          35
+        ]
+      ],
+      [
+        "van_02",
+        [
+          255,
+          183,
+          98,
+          35
+        ]
+      ],
+      [
+        "van_02",
+        [
+          255,
+          183,
+          98,
+          35
+        ]
+      ],
+      [
+        "van_02",
+        [
+          255,
+          183,
+          98,
+          35
+        ]
+      ],
+      [
+        "van_02",
+        [
+          255,
+          183,
+          98,
+          35
+        ]
+      ],
+      [
+        "van_02",
+        [
+          255,
+          183,
+          98,
+          35
+        ]
+      ],
+      [
+        "van_02",
+        [
+          255,
+          183,
+          98,
+          35
+        ]
+      ]
+    ],
+    "selected": "van_01"
+  },
+  "backwards": [],
+  "maxPixelError": 0.6539644168360209
+}

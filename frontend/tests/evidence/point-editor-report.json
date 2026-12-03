@@ -1,0 +1,52 @@
+{
+  "checks": [
+    "Cancel discards the draft without touching actual inventory, time or routes",
+    "Map click previews actual OSM facade/road approach; point and van stop are distinct; quantities balance before applying",
+    "Real backend executes pickup/dropoff, reload retains custom layout, actual route CSV contains both services",
+    "390px editor has touch-sized inputs, no horizontal overflow, keyboard cancel preserves completed inventory",
+    "Replacing an existing custom layout refreshes the clickable road network, even though its catalog ID stays the same"
+  ],
+  "errors": [],
+  "layout": {
+    "overflow": false,
+    "inputs": [
+      {
+        "width": 68,
+        "height": 44
+      },
+      {
+        "width": 68,
+        "height": 44
+      }
+    ]
+  },
+  "coverage": {
+    "/map-demo/simulator.js": 69.9,
+    "/map-demo/fleet-map.js": 91.2,
+    "/map-demo/point-editor.js": 94.5
+  },
+  "finalInventory": {
+    "point_5912e7b300364902b9baea5266bb398b": 0,
+    "point_a0e7a281463d4de2b9c100d4fc8f5018": 8
+  },
+  "services": [
+    {
+      "type": "service",
+      "truck_id": "van_01",
+      "station_id": "point_5912e7b300364902b9baea5266bb398b",
+      "pickup": 8,
+      "drop": 0,
+      "minute": 1.1128160490903904,
+      "id": "svc-1"
+    },
+    {
+      "type": "service",
+      "truck_id": "van_01",
+      "station_id": "point_a0e7a281463d4de2b9c100d4fc8f5018",
+      "pickup": 0,
+      "drop": 8,
+      "minute": 1.579732213276035,
+      "id": "svc-2"
+    }
+  ]
+}

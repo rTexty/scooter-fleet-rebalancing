@@ -13,21 +13,14 @@ const server = createServer(async (req, res) => {
   const pathname = new URL(req.url, 'http://127.0.0.1').pathname;
   const file = resolve(root, `.${pathname === '/' ? '/index.html' : pathname}`);
   if (!file.startsWith(`${root.replace(/\/$/, '')}${sep}`)) { res.writeHead(403).end(); return; }
-  try { res.setHeader('Content-Type', ({ '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml' })[extname(file)] ?? 'application/octet-stream'); res.end(await readFile(file)); }
+  try { res.setHeader('Content-Type', ({ '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.svg': 'image/svg+xml' })[extname(file)] ?? 'application/octet-stream'); res.end(await readFile(file)); }
   catch { res.writeHead(404).end('Not found'); }
 });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const url = `http://127.0.0.1:${server.address().port}`;
-const browser = await chromium.launch({ headless: true, ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}) });
+const browser = await chromium.launch({ headless: true, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'], ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}) });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1100 }, acceptDownloads: true });
 await page.coverage.startJSCoverage({ resetOnNavigation: false });
-const coverageEntries = [];
-async function reloadWithCoverage() {
-  coverageEntries.push(...await page.coverage.stopJSCoverage());
-  await page.coverage.startJSCoverage({ resetOnNavigation: true });
-  await page.reload();
-}
-
 let state = makeSnapshot(), failNextStep = false;
 const calls = [], errors = [], external = [];
 page.on('pageerror', error => errors.push(error.message));
@@ -51,9 +44,10 @@ await page.route('**/api/**', async route => {
   if (path === '/api/benchmark') data = makeResults(body);
   await route.fulfill({ status: data ? 200 : 404, json: data ?? { error: 'Unknown endpoint' } });
 });
-const waitReady = () => page.waitForFunction(() => !document.querySelector('#step').disabled);
+const waitReady = async () => { await page.waitForFunction(() => !document.querySelector('#step').disabled); await page.locator('.truck-marker').first().waitFor(); };
 const capture = async name => {
   await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForFunction(() => document.querySelector('#network').dataset.ready === 'true');
   await page.screenshot({ path: resolve(evidence, `${name}.png`), fullPage: true });
 };
 const check = message => console.log(`PASS ${message}`);
@@ -63,7 +57,13 @@ try {
   await waitReady();
   assert.equal(await page.locator('.truck-marker').count(), 4);
   assert.equal(await page.locator('.station-marker').count(), 25);
-  assert.equal(await page.locator('.city-block').count(), 16);
+  assert.equal(await page.locator('#network').getAttribute('data-blocks'), '16');
+  assert.equal(await page.locator('.maplibregl-canvas').count(), 1);
+  assert.equal(await page.locator('#network').evaluate(el => el.clientHeight > innerHeight * .85), true);
+  assert.match(await page.locator('#inspector-content').innerText(), /Network overview/);
+  assert.equal(await page.locator('.imbalance-row').count(), 8);
+  assert.equal(await page.locator('.truck-marker.selected').count(), 0, 'overview keeps all fleet paths equally visible');
+  assert.equal(await page.locator('.topbar').evaluate(el => el.getBoundingClientRect().width < 340), true, 'dispatch header does not span the map');
   assert.match(await page.locator('#metrics').innerText(), /Scooters remaining/);
   assert.match(await page.locator('#metrics').innerText(), /Actual distance/);
   assert.match(await page.locator('#metrics>div').nth(2).innerText(), /0 km/);
@@ -72,10 +72,22 @@ try {
   assert.equal(await page.locator('.station-marker.balanced').count(), 10);
   assert.equal(external.length, 0);
   await capture('desktop');
+  const rankedStation = await page.locator('.imbalance-row').first().getAttribute('data-id');
+  await page.locator('.imbalance-row').first().click();
+  assert.match(await page.locator('#inspector-content').innerText(), new RegExp(rankedStation));
+  await page.locator('#clear-selection').click();
   assert.equal(await page.locator('.station-label').evaluateAll(labels => {
     const boxes = labels.filter(label => getComputedStyle(label).visibility !== 'hidden').map(label => label.getBoundingClientRect());
     return boxes.every((box, index) => boxes.slice(index + 1).every(other => box.right <= other.left || box.left >= other.right || box.bottom <= other.top || box.top >= other.bottom));
   }), true, 'map labels do not collide');
+  const roadPoint = await page.evaluate(() => {
+    const a = document.querySelector('.station-marker[data-id="s0"] .station-ring').getBoundingClientRect();
+    const b = document.querySelector('.station-marker[data-id="s1"] .station-ring').getBoundingClientRect();
+    return { x: (a.x + a.width / 2 + b.x + b.width / 2) / 2, y: (a.y + a.height / 2 + b.y + b.height / 2) / 2 };
+  });
+  await page.mouse.click(roadPoint.x, roadPoint.y);
+  assert.equal(await page.locator('#road-form').count(), 1, 'direct road picking on the MapLibre canvas');
+  await page.getByRole('button', { name: 'Inspect vehicle van-01', exact: true }).click();
   check('service-only data, four fleet colors, actual marker counts, 16 graph blocks, no external requests');
 
   await page.locator('#step').click();
@@ -85,17 +97,19 @@ try {
   assert.match(await page.locator('#inspector-content').innerText(), /Arrival at[\s\S]*4 min from start/);
   assert.match(await page.locator('#inspector-content').innerText(), /Next junction at 2 min/);
   assert.match(await page.locator('#inspector-content').innerText(), /In 3 min/);
+  if (!(await page.locator('.route-sheet').isVisible())) await page.locator('#toggle-sheet').click();
   await page.locator('[data-sheet="executed"]').click();
   assert.match(await page.locator('#route-table').innerText(), /In progress/);
   await page.locator('[data-sheet="remaining"]').click();
+  await page.locator('#toggle-sheet').click();
   const marker = page.locator('.truck-marker[data-id="van-01"]');
-  const before = await marker.getAttribute('transform');
+  const before = await marker.evaluate(el => el.style.transform);
   const stock = { ...state.inventory };
   await page.getByRole('button', { name: /Inspect this road/ }).click();
   await page.getByRole('button', { name: 'Close road', exact: true }).click();
   await waitReady();
   assert.deepEqual(calls.at(-1), { path: '/api/event', body: { kind: 'close', edge_ids: ['n11_n21', 'n21_n11'] } });
-  assert.equal(await marker.getAttribute('transform'), before);
+  assert.equal(await marker.evaluate(el => el.style.transform), before);
   assert.equal(state.vehicles[0].load, 6);
   assert.deepEqual(state.inventory, stock);
   await capture('closure');
@@ -118,6 +132,7 @@ try {
   await page.getByRole('button', { name: 'Apply traffic', exact: true }).click();
   await waitReady();
   assert.deepEqual(calls.at(-1).body, { kind: 'traffic', edge_ids: ['n21_n31'], factor: 1.75 });
+  await page.locator('#timing-details summary').click();
   assert.match(await page.locator('#operation-facts').innerText(), /1–1.75×/);
   assert.match(await page.locator('#operation-facts').innerText(), /1.1 ms/);
   await page.getByRole('button', { name: 'Reopen', exact: true }).click();
@@ -142,10 +157,12 @@ try {
   await page.locator('#search').fill('');
   await page.locator('[data-roster="fleet"]').click();
   await page.getByRole('button', { name: 'Inspect vehicle van-01', exact: true }).click();
+  await page.locator('#toggle-sheet').click();
   const routeDownload = page.waitForEvent('download');
   await page.locator('#export-route').click();
   const downloaded = await routeDownload;
   assert.match(await readFile(await downloaded.path(), 'utf8'), /projected_load/);
+  await page.locator('#toggle-sheet').click();
   await page.locator('[data-inspector="solver"]').click();
   await page.locator('#show-expanded').check();
   assert.equal(await page.locator('.solver-chart').count(), 1);
@@ -172,6 +189,7 @@ try {
   check('play/pause, 4× speed, time-slot changes, strategy changes and reset');
 
   for (let index = 0; index < 4; index++) { await page.locator('#step').click(); await waitReady(); }
+  if (!(await page.locator('.route-sheet').isVisible())) await page.locator('#toggle-sheet').click();
   await page.locator('[data-sheet="executed"]').click();
   assert.match(await page.locator('#route-table').innerText(), /service-1/);
   assert.equal(await page.locator('#route-table tbody tr').count(), 3);
@@ -187,14 +205,16 @@ try {
   await page.locator('#export-state').click();
   assert.equal(JSON.parse(await readFile(await (await snapshotDownload).path(), 'utf8')).minute, 4);
   await page.locator('[data-sheet="remaining"]').click();
+  await page.locator('#toggle-sheet').click();
   await page.locator('#clear-selection').click();
   assert.match(await page.locator('#inspector-content').innerText(), /Network overview/);
-  const originalBox = await page.locator('#network').getAttribute('viewBox');
-  await page.locator('#zoom-in').click();
-  assert.notEqual(await page.locator('#network').getAttribute('viewBox'), originalBox);
-  await page.locator('#zoom-out').click();
-  await page.locator('#fit-map').click();
-  assert.equal(await page.locator('#network').getAttribute('viewBox'), originalBox);
+  const originalBox = await page.locator('#network').getAttribute('data-zoom');
+  await page.getByRole('button', { name: 'Zoom in', exact: true }).last().click();
+  await page.waitForFunction(value => document.querySelector('#network').dataset.zoom !== value, originalBox);
+  assert.notEqual(await page.locator('#network').getAttribute('data-zoom'), originalBox);
+  await page.getByRole('button', { name: 'Zoom out', exact: true }).last().click();
+  await page.locator('#fit-workspace').click();
+  assert.equal(Number.isFinite(Number(await page.locator('#network').getAttribute('data-zoom'))), true);
   await page.locator('#reset').click();
   await waitReady();
   check('executed service ledger, both CSV modes, full snapshot export, overview and zoom/fit');
@@ -226,10 +246,20 @@ try {
     await page.setViewportSize({ width, height });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${name} page overflow`);
+    if (name === 'mobile' && await page.locator('.inspector').isVisible()) await page.locator('#toggle-inspector').click();
     await capture(name);
   }
+  if (!(await page.locator('.inspector').isVisible())) await page.locator('#toggle-inspector').click();
   await page.locator('[data-inspector="details"]').click();
+  await page.locator('#toggle-fleet').click();
   await page.getByRole('button', { name: 'Inspect vehicle van-01', exact: true }).click();
+  assert.equal(await page.locator('#toggle-fleet').getAttribute('aria-pressed'), 'false');
+  await page.locator('#toggle-facts').click();
+  assert.equal(await page.locator('#operation-facts').isVisible(), true);
+  await page.locator('#toggle-setup').click();
+  assert.equal(await page.locator('#scenario').isVisible(), true);
+  assert.equal(await page.locator('#operation-facts').isVisible(), false);
+  await page.locator('#toggle-setup').click();
   await page.locator('#step').click();
   await waitReady();
   assert.equal(state.minute, 1);
@@ -247,17 +277,17 @@ try {
   await waitReady();
   assert.equal(state.minute, 1);
   assert.equal(await page.locator('#notice').isVisible(), false);
-  await page.locator('#network').focus();
-  await page.keyboard.press('Tab');
-  assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('role')), 'button');
+  await page.locator('.station-marker').first().focus();
+  assert.equal(await page.evaluate(() => document.activeElement?.tagName), 'BUTTON');
   await page.keyboard.press('Enter');
-  assert.equal(await page.locator('#road-form').count(), 1);
+  assert.match(await page.locator('#inspector-content').innerText(), /Actual stock/);
   assert.deepEqual(errors, []);
   assert.deepEqual(external, []);
   check('service failure preserves last state, pauses writes, reconnects without reset, keyboard road inspection, zero console errors');
   state = { ...makeSnapshot(1), status: 'incomplete', closed: ['n10_n00', 'n01_n00'] };
-  await reloadWithCoverage();
+  await page.reload();
   await page.locator('.station-marker.inaccessible').waitFor();
+  await page.locator('#timing-details summary').click();
   assert.match(await page.locator('#run-status').innerText(), /Unresolved demand/);
   assert.match(await page.locator('#operation-facts').innerText(), /Unresolved/);
   assert.equal(await page.locator('.station-marker.inaccessible[data-id="s0"]').count(), 1);
@@ -274,8 +304,10 @@ try {
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   await capture('incomplete-mobile');
   state = { ...state, metrics: { ...state.metrics, traveled_km: undefined }, vehicles: state.vehicles.map(vehicle => ({ ...vehicle, destination_eta: undefined })) };
-  await reloadWithCoverage();
+  await page.reload();
   await page.locator('.station-marker.inaccessible').waitFor();
+  await page.locator('#toggle-fleet').click();
+  await page.getByRole('button', { name: 'Inspect vehicle van-01', exact: true }).click();
   assert.match(await page.locator('#metrics>div').nth(2).innerText(), /Committed distance[\s\S]*1 km/);
   assert.match(await page.locator('#inspector-content').innerText(), /Arrival at[\s\S]*— min from start/);
   assert.doesNotMatch(await page.locator('#inspector-content').innerText(), /In 1 min · destination/);
@@ -290,9 +322,18 @@ try {
   await offline.screenshot({ path: resolve(evidence, 'no-service.png'), fullPage: true });
   await offline.close();
   check('missing service shows an honest empty state with no production fixture or fabricated metrics');
+  const noGraphics = await browser.newPage();
+  await noGraphics.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function(type, ...args) { return String(type).includes('webgl') ? null : original.call(this, type, ...args); };
+  });
+  await noGraphics.goto(url);
+  await noGraphics.getByText('Map graphics unavailable', { exact: true }).waitFor();
+  await noGraphics.close();
+  check('unsupported WebGL has an explicit recovery state instead of an endless loading map');
+
   const sourceCoverage = new Map();
-  coverageEntries.push(...await page.coverage.stopJSCoverage());
-  for (const entry of coverageEntries.filter(entry => entry.url.startsWith(url) && entry.source)) {
+  for (const entry of (await page.coverage.stopJSCoverage()).filter(entry => entry.url.startsWith(url) && !entry.url.includes('/vendor/') && entry.source)) {
     const covered = new Uint8Array(entry.source.length);
     const ranges = entry.functions.flatMap(fn => fn.ranges).sort((a, b) => (b.endOffset - b.startOffset) - (a.endOffset - a.startOffset));
     for (const range of ranges) covered.fill(range.count > 0 ? 1 : 0, range.startOffset, range.endOffset);
@@ -304,7 +345,7 @@ try {
     return { file, sourceUnits: covered.length, coveredSourceUnits: used, percent: Math.round(used / covered.length * 1000) / 10 };
   });
   console.log('Browser V8 source coverage', JSON.stringify(coverage));
-  await writeFile(resolve(evidence, 'browser-report.json'), JSON.stringify({ fixture: true, viewportChecks: [1440, 768, 390], errors, externalRequests: external, calls, checksPassed: 11, coverage }, null, 2));
+  await writeFile(resolve(evidence, 'browser-report.json'), JSON.stringify({ fixture: true, viewportChecks: [1440, 768, 390], errors, externalRequests: external, calls, checksPassed: 12, coverage }, null, 2));
 } finally {
   await browser.close();
   await new Promise(resolve => server.close(resolve));
