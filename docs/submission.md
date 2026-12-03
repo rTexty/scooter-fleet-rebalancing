@@ -10,7 +10,7 @@ A 1,000-case package, benchmarks_v2.zip, already exists. Its presence does not i
 Supply the generated original benchmark ZIP and presentation/backup/junction.html. The archive given to the course belongs to its providers. Credit it when showing their inputs or evaluator output.
 
 ## Presentation, 3 December by 08:50 Innopolis time
-One member uploads [CoachБратаны.PDF](../presentation/dispatch-2026/CoachБратаны.PDF) to Moodle. The [editable slides](../presentation/dispatch-2026/CoachБратаны.pptx) include the five team members, their assigned defense topics and the GitHub link on slide 12. Each participant should confirm their own work before submission.
+One member uploads [CoachБратаны.PDF](../presentation/dispatch-2026/CoachБратаны.PDF) to Moodle. The [editable slides](../presentation/dispatch-2026/CoachБратаны.pptx) include the five team members, their development roles and the GitHub link on slide 12. Each participant should confirm their own work before submission.
 
 The team uses a private GitHub repository. The brief names GitLab. Confirm whether the course accepts GitHub and whether the judges can open the link. Repository visibility and Moodle submission remain under the team's control.
 

@@ -19,17 +19,17 @@ Use the [PDF for projection](CoachБратаны.PDF) and the [editable PowerPoi
 | 8:55–9:25 | 11 | Propose measuring actual time at the curb and comparing simulated finish times with driver logs. |
 | 9:25–10:00 | 12 | Credit the authors of the shared course evaluator and data, then state each person's verified contribution. Open the source repository if judges request it. |
 
-## Presenters
+## Development roles
 
-| Presenter | Assigned defense topic |
-|---|---|
-| Kamil Akhmadiev | Introduce the dispatch problem and drive the live map on slides 1–3 and 9. |
-| Artem Tiglev | Explain directed roads, weights and A* on slide 4. |
-| Danil Lebedev | Explain allocation and the mileage limit on slides 4–5. |
-| Pavel Romanov | Demonstrate the Liberty Street closure and preserved van state on slide 6. |
-| Daniil Vishnevskii | Compare fleet sizes and benchmark modes on slides 7–8. |
+| Team member | Role | Project area |
+|---|---|---|
+| Kamil Akhmadiev | Backend Developer | Dispatch API and simulation state |
+| Artem Tiglev | Frontend Developer | Interactive map and location editor |
+| Danil Lebedev | Algorithm Developer | Fleet allocation and route search |
+| Pavel Romanov | Simulation Developer | Van movements and road closures |
+| Daniil Vishnevskii | QA Engineer | Benchmarks and route validation |
 
-Kamil closes the main presentation and credits the external sources. Each member can use slides 13–15 to answer questions about their topic and describe their own contribution.
+For the handoff, Artem can show the map on slides 3 and 9. Kamil can trace a request into the backend, Danil can explain the optimizer, Pavel can walk through the street closure, and Daniil can interpret the results. For an individual contribution question, give one example you personally worked on.
 
 ## Live benchmark and fallback
 
@@ -65,4 +65,4 @@ The command runs the live and economy controls, four live fleet sizes and the ma
 | What are the course assumptions? | The three original presets use 150, 180 and 200 scooters and 2, 3 and 5 initially empty vans of capacity ten. Four demand windows are available. The model assumes automatic charging and represents rentals through aggregate targets. |
 | What is the bonus claim? | The location editor computes a legal roadside stop and previews a balanced transfer before applying it. Flexible fleet sizing adds a measurable second example. The shared course benchmark and evaluator were supplied externally. |
 
-Team CoachБратаны uses GitHub. Slide 12 contains the five team members, their assigned defense topics and the repository link. The Week 14 brief specifies GitLab, so acceptance of GitHub is a course decision. One member submits `CoachБратаны.PDF` to Moodle by 3 December 2026 at 08:50 Innopolis time. Defenses begin at 11:00.
+Team CoachБратаны uses GitHub. Slide 12 contains the five team members, their development roles and the repository link. The Week 14 brief specifies GitLab, so acceptance of GitHub is a course decision. One member submits `CoachБратаны.PDF` to Moodle by 3 December 2026 at 08:50 Innopolis time. Defenses begin at 11:00.

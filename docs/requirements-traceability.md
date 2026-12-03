@@ -6,7 +6,7 @@ The [Downtown grading matrix](../presentation/dispatch-2026/rubric.md) records t
 |---|---:|---|
 | Prototype and benchmarks | 3 | Slides 2–7 and the live Liberty Street closure. Slide 8 compares strategies. Slides 13–15 provide the route sheets and original course-size runs. |
 | Methodology | 2 | Slides 4–5 explain allocation, A* and hill climbing. Slide 8 compares fleet distance and time to the last delivery in economy mode. |
-| Individual contribution | 2 | Slide 12 lists all five members of CoachБратаны and their assigned presentation topics. Each member supplies their actual individual contribution. |
+| Individual contribution | 2 | Slide 12 lists all five members of CoachБратаны and their development roles and areas of responsibility. Each member supplies their actual individual contribution. |
 | Presentation quality | 1 | Slides 1–12, speaker notes and the [ten-minute demo script](../presentation/dispatch-2026/defense.md). |
 | Pros and cons | 1 | Slide 10 covers auditability, closures, simulated demand and search limits. |
 | Future work | 1 | Slide 11 proposes tests using field demand, loading times and matched fleet starting positions. |

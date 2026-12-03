@@ -85,7 +85,7 @@ For the classic offline fallback, run the browser check with Playwright and an i
     CHROMIUM=/path/to/chromium node tests/defense-browser.cjs
     python3 scripts/defense_replay.py
 
-The PDF is named for team CoachБратаны. Slide 12 lists the five presenters, their assigned defense topics and the GitHub source link. Confirm each member’s actual contribution for grading. [Submission details](docs/submission.md)
+The PDF is named for team CoachБратаны. Slide 12 lists the five team members, their development roles and the GitHub source link. Confirm each member’s actual contribution for grading. [Submission details](docs/submission.md)
 
 ## Limits
 
