@@ -8,7 +8,7 @@ import sys
 import time
 import unittest
 from urllib.error import HTTPError
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -22,14 +22,20 @@ class LauncherTest(unittest.TestCase):
         self.assertEqual(result.stderr.strip(), b'Usage: ./start.sh')
 
     def test_public_launchers_serve_manhattan(self):
-        for command in ([ROOT / 'start.sh'], [sys.executable, ROOT / 'backend/server.py']):
-            with self.subTest(command=command):
+        launchers = (
+            ([ROOT / 'start.sh'], ''),
+            ([sys.executable, '-u', ROOT / 'backend/server.py'], ''),
+            ([ROOT / 'start.sh'], 'switchyard.up.railway.app'),
+        )
+        for command, domain in launchers:
+            with self.subTest(command=command, domain=domain):
                 with socket.socket() as sock:
                     sock.bind(('127.0.0.1', 0))
                     port = sock.getsockname()[1]
                 origin = f'http://127.0.0.1:{port}'
-                run = subprocess.Popen(command, cwd=ROOT, env={**os.environ, 'PORT': str(port)},
-                                       stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+                env = {**os.environ, 'PORT': str(port), 'RAILWAY_PUBLIC_DOMAIN': domain}
+                run = subprocess.Popen(command, cwd=ROOT, env=env,
+                                       stdout=subprocess.PIPE, stderr=subprocess.PIPE)
                 try:
                     deadline = time.monotonic() + 12
                     while run.poll() is None:
@@ -51,6 +57,35 @@ class LauncherTest(unittest.TestCase):
                         urlopen(origin + '/classic/index.html', timeout=5)
                     with error.exception as response:
                         self.assertEqual(response.code, 404)
+                    if domain:
+                        self.check_railway_writes(origin, domain)
                 finally:
                     run.terminate()
-                    run.communicate(timeout=5)
+                    stdout, _ = run.communicate(timeout=5)
+                bind_host = '0.0.0.0' if domain else '127.0.0.1'
+                self.assertIn(f'http://{bind_host}:{port}/'.encode(), stdout)
+
+    def check_railway_writes(self, origin, domain):
+        for minute, headers in enumerate((
+            {'Host': domain},
+            {'Host': 'internal', 'X-Forwarded-Host': domain},
+        ), start=1):
+            request = Request(origin + '/api/step', data=b'{"minutes":1}', headers={
+                **headers, 'Content-Type': 'application/json', 'Origin': f'https://{domain}',
+            })
+            with urlopen(request, timeout=5) as response:
+                self.assertEqual(json.load(response)['minute'], minute)
+
+        for headers in (
+            {'Host': domain, 'Origin': 'https://other.example'},
+            {'Host': 'other.example', 'Origin': f'https://{domain}'},
+            {'Host': domain, 'Origin': f'http://{domain}'},
+            {'Host': domain},
+        ):
+            with self.subTest(headers=headers):
+                request = Request(origin + '/api/step', data=b'{"minutes":1}',
+                                  headers={**headers, 'Content-Type': 'application/json'})
+                with self.assertRaises(HTTPError) as error:
+                    urlopen(request, timeout=5)
+                with error.exception as response:
+                    self.assertEqual(response.code, 403)

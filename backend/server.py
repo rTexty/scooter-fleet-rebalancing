@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Loopback HTTP service for the Switchyard live simulation.
+"""HTTP service for the Switchyard live simulation.
 
-The service is intentionally small and offline-only: it uses the Python
-standard library, binds to loopback, serves assets from frontend/, and exposes
-only the frozen /api/ contract from docs/contracts.md. Live snapshots are always
+The service uses the Python standard library, serves assets from frontend/, and
+binds to loopback by default. Railway terminates HTTPS for the public demo.
+The service exposes the /api/ contract from docs/contracts.md. Live snapshots are
 produced by backend.simulation; this module never fabricates simulation data.
 """
 
@@ -15,6 +15,7 @@ import ipaddress
 import json
 import mimetypes
 import os
+import re
 import sys
 import threading
 import traceback
@@ -79,12 +80,12 @@ def parse_port(value: str | None) -> int:
     except (TypeError, ValueError) as exc:
         raise StartupError(
             f"PORT must be an integer between 1 and 65535; got {value!r}. "
-            "Unset PORT or set it to a free loopback port such as 8765."
+            "Unset PORT or set it to an available port such as 8765."
         ) from exc
     if not 1 <= port <= 65535:
         raise StartupError(
             f"PORT must be an integer between 1 and 65535; got {port}. "
-            "Set PORT to a free loopback port such as 8765."
+            "Set PORT to an available port such as 8765."
         )
     return port
 
@@ -432,10 +433,12 @@ class SwitchyardHTTPServer(ThreadingHTTPServer):
         service: SwitchyardService,
         frontend_root: Path,
         entry_document: str,
+        public_domain: str | None = None,
     ):
         self.service = service
         self.frontend_root = frontend_root
         self.entry_document = entry_document
+        self.public_domain = public_domain
         super().__init__(server_address, handler_class)
 
 
@@ -617,13 +620,24 @@ class SwitchyardHandler(BaseHTTPRequestHandler):
             raise ApiError(403, "cross-site writes are not allowed")
 
         host = self.headers.get("Host")
+        origin = self.headers.get("Origin")
+        public_domain = self.server.public_domain
+        if public_domain is not None:
+            # Railway forwards the original host after terminating HTTPS.
+            public_host = self.headers.get("X-Forwarded-Host", host or "").lower()
+            if (
+                public_host not in {public_domain, f"{public_domain}:443"}
+                or origin != f"https://{public_domain}"
+            ):
+                raise ApiError(403, "writes require the configured HTTPS origin")
+            return
+
         if host is None:
             raise ApiError(403, "same-origin writes require a Host header")
         host_authority = _normalized_authority(host)
         if host_authority is None or not _is_loopback_host(host_authority[0]):
             raise ApiError(403, "writes are only accepted for the loopback service")
 
-        origin = self.headers.get("Origin")
         if origin is None:
             return
         try:
@@ -719,12 +733,20 @@ def create_server(
     benchmark_runner: Callable[..., dict] | None = None,
     *,
     entry_document: str | None = None,
+    public_domain: str | None = None,
 ) -> SwitchyardHTTPServer:
-    """Validate startup inputs, construct the service, and bind loopback."""
-    if not _is_loopback_host(host):
+    """Validate startup inputs, construct the service, and bind its address."""
+    if public_domain is not None:
+        public_domain = public_domain.lower()
+        labels = public_domain.split(".")
+        if len(public_domain) > 253 or not all(
+            re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", label) for label in labels
+        ):
+            raise StartupError("RAILWAY_PUBLIC_DOMAIN must be a hostname without a scheme, port, or path.")
+    if not _is_loopback_host(host) and (host != "0.0.0.0" or public_domain is None):
         raise StartupError(
-            f"Refusing to bind non-loopback host {host!r}. Switchyard is an offline "
-            "single-user demo and must bind to 127.0.0.1, localhost, or ::1."
+            f"Refusing to bind non-loopback host {host!r}. "
+            "Use a loopback host, or configure a Railway public domain for 0.0.0.0."
         )
     if type(port) is not int or not 0 <= port <= 65535:
         raise StartupError("Internal port must be an integer between 0 and 65535")
@@ -756,7 +778,7 @@ def create_server(
                 sys.path.insert(0, map_module_dir)
             from serve import geographic_handler
             handler = geographic_handler(sys.modules[__name__], frontend_path / "map-demo")
-        return SwitchyardHTTPServer((host, port), handler, service, frontend_path, entry_document)
+        return SwitchyardHTTPServer((host, port), handler, service, frontend_path, entry_document, public_domain)
     except OSError as exc:
         if exc.errno == errno.EADDRINUSE:
             raise StartupError(
@@ -764,21 +786,22 @@ def create_server(
                 "process or restart with PORT=<free-port>."
             ) from exc
         raise StartupError(
-            f"Cannot bind loopback address {host}:{port}: {exc.strerror or exc}. "
-            "Check the loopback host and PORT value."
+            f"Cannot bind address {host}:{port}: {exc.strerror or exc}. Check the host and PORT value."
         ) from exc
 
 
 def main() -> int:
     try:
         port = parse_port(os.environ.get("PORT"))
-        httpd = create_server(host="127.0.0.1", port=port)
+        public_domain = os.environ.get("RAILWAY_PUBLIC_DOMAIN") or None
+        host = "0.0.0.0" if public_domain else "127.0.0.1"
+        httpd = create_server(host=host, port=port, public_domain=public_domain)
     except StartupError as exc:
         print(f"Switchyard startup error: {exc}", file=sys.stderr)
         return 2
 
     actual_port = httpd.server_address[1]
-    print(f"Switchyard Manhattan at http://127.0.0.1:{actual_port}/ (Ctrl+C to stop)")
+    print(f"Switchyard Manhattan at http://{host}:{actual_port}/ (Ctrl+C to stop)")
     try:
         httpd.serve_forever(poll_interval=0.2)
     except KeyboardInterrupt:

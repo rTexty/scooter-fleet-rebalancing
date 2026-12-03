@@ -16,6 +16,8 @@ The geographic dashboard focuses on dispatch. Compare algorithms with the benchm
 
     python3 -m benchmarks.runner --scenario-dir frontend/map-demo/scenarios --scenario manhattan_easy,manhattan_medium,manhattan_hard --algorithm greedy,hill,anneal --seed 11,23,47 --budget 60 --out artifacts/manhattan
 
+On Railway, set the start command to `./start.sh` and add a domain in **Networking → Public Networking**. Railway supplies `RAILWAY_PUBLIC_DOMAIN` and `PORT`. If you set a target port on the domain, match it to `PORT`. The health check path is `/health`. The public demo shares one simulation per replica, so visitors can change the same run.
+
 ## Project folders
 
 | Folder | Purpose |
