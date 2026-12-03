@@ -1,62 +1,56 @@
-# Switchyard defense
+# Switchyard Downtown defense
 
-Use the [English PDF](Switchyard.PDF) for projection. The [PowerPoint](Switchyard.pptx) has editable text and speaker notes on every slide. Prepare two browser tabs and a terminal before the room opens. The slide numbers below refer to the 12-slide Lower Manhattan edition.
+Use the [PDF for projection](Switchyard.PDF) and the [editable PowerPoint with speaker notes](Switchyard.pptx). Twelve slides make up the ten-minute defense. Slides 13–15 provide the complete Downtown service ledger and supporting results for questions.
 
-## Rehearse the ten minutes
+## Timed rehearsal
 
-| Time | Slide | What to say or do |
+| Time | Slide | Presenter cue |
 |---|---|---|
-| 0:00–0:25 | 1 | “We have enough scooters in the city. We need them on the right streets before the next shift.” Identify the two van routes on the cover. |
-| 0:25–1:05 | 2 | Broadway and Cedar have 18 spare and Church and Dey have ten. Three other stations need those 28 scooters. Two empty capacity-ten vans have to make multiple pickups. |
-| 1:05–2:10 | 3 | Define legal service, A* and hill climbing. Trace one decision from a surplus through a directed road path to a recipient. Explain the ranking when distance and finish time disagree. |
-| 2:10–4:35 | 4–6, live app | Run the geographic benchmark. Select the two-van morning case, start, pause and inspect a truck. Close a road on its remaining route, resume and show service history and final stock. Return to slide 5 for the executed stops and slide 6 for the controlled incident. |
-| 4:35–5:15 | 7 | Open Locations. Change one pickup, preview its roadside approach, then cancel. Explain when the underlying inventory changes. |
-| 5:15–6:20 | 8 | Read one pair aloud as kilometres and final-arrival minutes. All 27 runs reached their targets on time. Greedy can finish earlier on the morning case. |
-| 6:20–7:15 | 9 | Compare means across the same 1,000 supplied cases. Hill saved 1.91 fleet-km per case on average, or 4.23%. Explain the single-seed limitation. |
-| 7:15–8:10 | 10 | Use one concrete strength, the committed edge, and one limitation, synthetic service demand. Mention the basemap dependency. |
-| 8:10–8:50 | 11 | Start future work with real pickup and return records. Propose held-out shortage as a testable business outcome. |
-| 8:50–9:45 | 12 | Identify the authors of external components. Each student states their actual contribution and one decision they personally understand. Show the course repository link when confirmed. |
-| 9:45–10:00 | Close | Leave the final slide visible for questions. |
+| 0:00–0:25 | 1 | Show Downtown Manhattan. Ask how an operator can serve six shortage locations with three vans and changing street access. |
+| 0:25–1:05 | 2 | Explain 180 scooters, ten locations and 54 scooters to move. Cedar / Greenwich starts with 28 and needs only 14. Greenwich / Jay needs 14 more. |
+| 1:05–2:30 | 3 and live map | Use the current dispatcher. Start Downtown with three trucks. Pause early and inspect Truck 1, an upcoming stop and its load. Open Roads and search Liberty Street. |
+| 2:30–3:25 | 4 | Greedy construction reserves a feasible transfer. A* finds a directed road path. Hill climbing adjusts transfers and keeps an improving plan under the stated priorities. |
+| 3:25–4:10 | 5 | Trace Van 01's first ten scooters: seven to South Street and three to Peck Slip. Across the run it delivered 40. Van 02 delivered 14 and Van 03 stayed at its start. |
+| 4:10–5:40 | 6 and live map | Close Liberty Street and resume. Show the cargo and changed route. The slide uses exactly minute 0.25. Its independent replay produces 19.53 km and 38.40 minutes, with all targets met. |
+| 5:40–6:25 | 7 | Open Trucks, then Change fleet size. The four measured fleet sizes all served the same demand. Five finished earliest in this experiment. Keep the 12-truck option as a draft during the live benchmark. |
+| 6:25–7:25 | 8 | Distinguish the nine Downtown runs from 3,000 externally evaluated runs. Hill climbing saves kilometres in both comparisons. Its Downtown finish takes longer than greedy. |
+| 7:25–8:10 | 9 | In Locations edit a pickup, preview its road access, then cancel. Explain the separate two-point test that collected and delivered eight scooters. |
+| 8:10–8:55 | 10 | Give one strength judges saw, preservation of a moving van's load, and one limitation, synthetic demand and traffic. |
+| 8:55–9:25 | 11 | Propose measuring actual time at the curb and comparing simulated finish times with driver logs. |
+| 9:25–10:00 | 12 | Credit the authors of the shared course evaluator and data, then state each person's verified contribution. Open the source repository if judges request it. |
 
-## Run the live benchmark
+## Live benchmark and fallback
 
-From the repository root, start the geographic release.
+Start the current checkout on an available port. On the demonstration Mac the Downtown release is available at <http://127.0.0.1:58648/>. A local address works on the machine running the command.
 
-    python3 frontend/map-demo/serve.py --backend . --port 58647
+```sh
+python3 frontend/map-demo/serve.py --backend . --port 58648
+```
 
-1. Open http://127.0.0.1:58647/ in a WebGL2-capable browser. In **Plan settings**, select the two-van Lower Manhattan plan and **Morning**, then **Start new plan**. The first card shows the starting stock imbalance.
-2. Click **Start routes**, then **Pause** while the vans are moving. Under **Trucks**, select the first van to see its onboard stock and upcoming stops. The solid path records travel and the dashed path shows the remaining plan.
-3. Pick an upcoming road on the map or open **Roads**, search a street name, and choose **Individual sections**. Uncheck **Include reverse direction** for a one-way intervention, then **Close section**. Reopen it from the same panel if desired. A late click can leave the chosen section behind the van. In that case select another upcoming section.
-4. Resume at 4×. Open **Overview** on the stock summary and use **Trucks → Route history** for actual service. Check final stock and distance. Switch to slide 5 for a readable per-van ledger and to slide 6 for a matched open/closed comparison. The exact changed road, timing and magnitudes depend on when the presenter clicks.
+1. In **Plan settings**, select **Downtown Manhattan**, **Daytime**, **3 trucks** and choose **Start new plan**. The initial imbalance is 54 scooters. The hill-climbing planner uses the scenario's seed 202 and the normal 60-candidate budget.
+2. At 1× choose **Start routes**. Pause after the first clock update. Under **Trucks**, inspect Truck 1. In **Roads**, search for **Liberty Street**, choose that street and press **Close street** to close all seven directed sections. **Individual sections** is for a narrower intervention.
+3. Resume at 4×. Inspect **Overview** and **Trucks → Route history** for final stock, kilometres and service operations. You can reopen the street through **Roads**. If the van has already passed it, use the exact replay below to demonstrate the matched experiment. Use the waiting time to explain slides 4 and 5.
+4. **Trucks → Change fleet size** previews a new fleet. **Start new plan** clears the current run. **Locations → Cancel** discards location edits. Demonstrate extensions after recording or showing the benchmark outcome.
 
-To show the exact slide 6 experiment in a terminal, run:
+For an offline, deterministic replay of the exact slides 5–7 experiment on the same geographic road graph:
 
-    python3 presentation/dispatch-2026/replay.py
+```sh
+python3 presentation/dispatch-2026/downtown_replay.py
+```
 
-This executes both simulations on the installed planner with seed 11. At minute 0.25 it closes Church Street section 165, checks both vans’ positions and loads and replays all events independently. The final distances round to 4.01 and 4.90 km, makespans to 9.83 and 11.30 minutes. Solve latency varies between machines.
+The command computes both runs and verifies the event prefix, every vehicle's position and load, the first truck's next leg, the absence of new entries into the closed street and the independently replayed totals. The [saved evidence](evidence/downtown-defense.json) contains both before-and-after paths. The illustrated map on slide 6 remains available offline. The classic dispatcher launched by `./start.sh` also provides an interactive offline demonstration on a separate schematic graph. The in-room defense still requires a working demonstration.
 
-To rerun the 27-case geographic table, use:
+## Five-minute Q&A
 
-    python3 -m benchmarks.runner --scenario-dir frontend/map-demo/scenarios --scenario manhattan_easy,manhattan_medium,manhattan_hard --algorithm greedy,hill,anneal --seed 11,23,47 --budget 60 --out artifacts/manhattan
-
-The [complete geographic evidence](evidence/manhattan-route-sheets.zip) contains allocations, every truck's stops and road IDs, traversal and service times, solver traces and independent results.
-
-## If the map tiles do not load
-
-Start the local schematic dispatcher with `./start.sh`, open http://127.0.0.1:8765/, choose **Canal junction** and advance one minute. Close B → D, then continue. It uses the same planner under an offline scenario. Identify the change of scenario to the judges. The [recorded junction replay](../backup/junction.html) and slides 4–7 also open offline. A recording alone does not fulfil the live demonstration requirement.
-
-## Five minutes of questions
-
-| Likely question | Short answer |
+| Question | Answer |
 |---|---|
-| What exactly did hill climbing improve? | On the 1,000 supplied cases, mean fleet distance went from 45.23 to 43.32 km, with zero unmet demand and all runs on time. The 4.23% is the ratio of these two means. Customer revenue and availability were not measured. |
-| Why use both greedy and A*? | Greedy reserves quantities and chooses transfers across vans. A* finds the directed street edges between consecutive stops. A feasible stop order alone does not establish a valid road path. |
-| What if a van is halfway along the blocked street? | It completes the edge at the cost committed on entry. New entries are forbidden. The simulator preserves load, inventory and completed operations. Local path repair runs first when applicable, with global reassignment when needed. |
-| Is shortest travel time the same as shortest distance? | No. Kilometres are fixed edge lengths. Minutes depend on the slot and congestion. The planner considers both path types and ranks fleet candidates by unmet demand, lateness, distance and makespan. |
-| Does A* make the fleet solution optimal? | A consistent lower bound can certify the selected path for a fixed scalar cost and graph revision. The assignment and stop sequence remain a bounded heuristic search. |
-| Can a validator pass an unsuccessful case? | Yes. A legal trace can leave shortages or finish late. The ten stress cases include two with 30 remaining and one complete but late. Validity, completion and deadline compliance are separate fields. |
-| How are batteries and riders modelled? | Week 14 gives a 20–50 km / 40–75 min battery range and 10–12 min average rental. With automatic recharging assumed, the simulator represents aggregate station targets per period. Individual trips, batteries and dwell times are outside this model. |
-| What came from someone else? | The external course suite and evaluator supplied cases and reference scoring. OSM supplies roads and buildings. MapLibre and deck.gl render them and OpenFreeMap supplies background tiles. The dispatch, simulation, point authoring and independent validator are in the project source. |
-| What is the bonus claim? | The editable pickup locations, preview of a reachable roadside stop and independent incident replay are demonstrable extras. The class-wide benchmark was supplied externally. Adoption of our separate benchmark by other teams and any bonus award remain unconfirmed. |
+| Why can two vehicles do all the work when the operator supplied three? | The heuristic ranks completed on-time plans by fleet kilometres before makespan. The trace shows two vans with services and one idle. There is no requirement to force everyone to drive. |
+| Why do twelve vans take longer than five? | Fleet size changes available starts and the bounded search's assignments. One matched scenario cannot establish a universally best fleet size. Fleet km and finish time for all four tested configurations appear on slide 7. |
+| What does the optimizer protect during a closure? | Actual inventory, already executed services, load and motion on the entered edge. The future leg to South Street changes from 14 to 21 directed sections. Subsequent entries into Liberty Street are forbidden. |
+| Can we see every road, operation and time? | Slides 13–14 show all 19 service operations for the main case. The [Downtown ZIP](evidence/downtown-route-sheets.zip) contains per-van allocations, routes, timed edge records and validator outputs for all nine tournament runs. It can be opened locally if GitHub access is unavailable in the room. |
+| What does 4.23% mean? | On the same 1,000 supplied cases, mean fleet kilometres went from 45.22755 to 43.31655. Their relative difference rounds to 4.23%. The comparison used one seed and does not measure revenue or availability in the field. |
+| Is the whole fleet solution optimal? | A* searches a fixed weighted path problem between stops. Bounded hill climbing and annealing search allocation and stop choices. They give no proof of a globally optimal fleet schedule. |
+| What are the course assumptions? | The three original presets use 150, 180 and 200 scooters and 2, 3 and 5 initially empty vans of capacity ten. Four demand windows are available. The model assumes automatic charging and represents rentals through aggregate targets. |
+| What is the bonus claim? | The location editor computes a legal roadside stop and previews a balanced transfer before applying it. Flexible fleet sizing adds a measurable second example. The shared course benchmark and evaluator were supplied externally. |
 
-Before the Moodle upload, the team must complete slide 12 with the confirmed roster and responsibilities, including inactivity where applicable, plus the required GitLab URL. Export the edited file with the registered team name as `TeamName.PDF`. The presentation cutoff is 3 December 2026 at 08:50 Innopolis time. Defenses start at 11:00.
+Before submission, confirm the registered team name, names and actual responsibilities on slide 12. The deck links to the verified private GitHub repository at the owner's request. Week 14 also asks for the course GitLab link inside the PDF. One member submits `TeamName.PDF` to Moodle by 3 December 2026 at 08:50 Innopolis time. Defenses begin at 11:00.

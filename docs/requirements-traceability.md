@@ -1,6 +1,6 @@
 # Defense traceability
 
-The [Lower Manhattan release audit](../presentation/dispatch-2026/rubric.md) maps the current 12-slide defense to every grading criterion and verifies the redesigned geographic application. The mapping below accompanies the earlier schematic release.
+The [Lower Manhattan release audit](../presentation/dispatch-2026/rubric.md) maps the current 12-slide defense and three appendix slides to every grading criterion and verifies the redesigned geographic application. The mapping below accompanies the earlier schematic release.
 The target is 10 base points plus one possible bonus. Judges determine the actual grade. Printed page references are the original page numbers in Week 14.
 
 | Grade item | Evidence location | Live or slide evidence |

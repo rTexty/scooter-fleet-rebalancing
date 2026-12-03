@@ -1,4 +1,4 @@
-"""Re-run the Church Street benchmark shown on slide 6 from any working directory."""
+"""Re-run the earlier two-van Church Street benchmark from any working directory."""
 import json
 import sys
 from pathlib import Path
