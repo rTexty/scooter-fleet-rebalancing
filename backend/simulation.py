@@ -5,6 +5,7 @@ from __future__ import annotations
 import copy
 import math
 import time
+from functools import partial
 from numbers import Real
 from typing import Any
 
@@ -15,7 +16,8 @@ EPSILON = 1e-9
 class Simulation:
     """Execute a scenario against the contract graph and solver interfaces."""
 
-    def __init__(self, case: dict[str, Any], algorithm: str = "hill", seed: int = 0, budget: float = 60):
+    def __init__(self, case: dict[str, Any], algorithm: str = "hill", seed: int = 0, budget: float = 60,
+                 *, balance_workload: bool = False):
         self.case = copy.deepcopy(case)
         self.algorithm = algorithm
         self.seed = seed
@@ -27,7 +29,7 @@ class Simulation:
         from backend.solver import plan
 
         self.graph = Graph(self.case)
-        self._planner = plan
+        self._planner = partial(plan, balance_workload=True) if balance_workload else plan
 
         self.stations = {station["id"]: copy.deepcopy(station) for station in self.case.get("stations", [])}
         self.inventory = {station_id: station.get("available", 0) for station_id, station in self.stations.items()}

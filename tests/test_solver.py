@@ -169,6 +169,29 @@ def without_latency(result):
 
 
 class SolverRegressionTests(unittest.TestCase):
+    def test_dispatch_balances_work_within_economy_distance_limit(self):
+        vehicles = {"one": {"node": "S", "load": 0}, "two": {"node": "B", "load": 0}}
+        for approach, expected_trucks, expected_km in [
+            (4.15, 2, 24.15),  # Exactly 15% above the 21 km solo route.
+            (4.16, 1, 21),
+        ]:
+            with self.subTest(approach=approach):
+                rows = [("sd", "S", "D", 10, 10), ("ds", "D", "S", 1, 1),
+                        ("bs", "B", "S", approach, 1)]
+                case = make_case(rows, [station("s", "S", 20, 0), station("d", "D", 0, 20)],
+                                 vehicle_ids=tuple(vehicles))
+                graph = TinyGraph(rows)
+                economy = plan(case, graph, inventory_of(case), vehicles)
+                routes = plan(case, graph, inventory_of(case), vehicles, balance_workload=True)["routes"]
+                km, times, loads = replay_routes(case, routes, vehicles)
+                base_km, base_times, _ = replay_routes(case, economy["routes"], vehicles)
+                self.assertAlmostEqual(base_km, 21)
+                self.assertAlmostEqual(km, expected_km)
+                self.assertEqual(sum(bool(r["stops"]) for r in routes), expected_trucks)
+                self.assertEqual(max(times) < max(base_times), expected_trucks == 2)
+                self.assertEqual(service_totals(routes), ({"s": 20, "d": 0}, {"s": 0, "d": 20}))
+                self.assertTrue(all(load == 0 for load in loads.values()))
+
     def test_simple_split_pickup_drop_and_explicit_edges(self):
         rows = [("os", "O", "S", 1, 1), ("sd", "S", "D", 2, 2)]
         case = make_case(rows, [station("S", "S", 6, 2), station("D", "D", 0, 4)])

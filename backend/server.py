@@ -18,6 +18,7 @@ import os
 import sys
 import threading
 import traceback
+from functools import partial
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, Callable, Mapping
@@ -107,7 +108,7 @@ def load_integrations() -> tuple[Callable[..., Any], Callable[..., dict]]:
             f"or failed to import ({type(exc).__name__}: {exc}). Integrate or repair "
             "the benchmark worker output before serving the frozen benchmark API."
         ) from exc
-    return Simulation, run_case
+    return partial(Simulation, balance_workload=True), run_case
 
 
 class SwitchyardService:

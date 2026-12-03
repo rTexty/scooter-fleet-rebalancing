@@ -277,7 +277,7 @@ def _greedy_solution(
     return _freeze({vehicle_id: states[vehicle_id]["route"] for vehicle_id in ctx.vehicle_ids})
 
 
-def _initial_best(ctx: _Context) -> _Evaluation:
+def _initial_candidates(ctx: _Context) -> List[_Evaluation]:
     candidates: List[Dict[str, Tuple[_Op, ...]]] = []
     seen = set()
 
@@ -304,14 +304,7 @@ def _initial_best(ctx: _Context) -> _Evaluation:
             if math.isfinite(ctx.deadline):
                 add_candidate(_greedy_solution(ctx, serial_order=order, prefer_time=True, top_up=top_up))
 
-    best: Optional[_Evaluation] = None
-    for solution in candidates:
-        evaluation = _evaluate(ctx, solution)
-        if best is None or _better(evaluation, best):
-            best = evaluation
-    if best is None:
-        best = _evaluate(ctx, {vehicle_id: () for vehicle_id in ctx.vehicle_ids})
-    return best
+    return [_evaluate(ctx, solution) for solution in candidates]
 
 
 def _positions(solution: Mapping[str, Tuple[_Op, ...]]) -> List[Tuple[str, int, _Op]]:
@@ -683,7 +676,7 @@ def _history_row(iteration: int, evaluation: _Evaluation, accepted: bool) -> dic
     }
 
 
-def _hill_climb(ctx: _Context, initial: _Evaluation, budget: int):
+def _hill_climb(ctx: _Context, initial: _Evaluation, budget: int, better=_better):
     current = initial
     history = [_history_row(0, current, True)]
     evaluations = 0
@@ -694,7 +687,7 @@ def _hill_climb(ctx: _Context, initial: _Evaluation, budget: int):
                 break
             evaluation = _evaluate(ctx, candidate)
             evaluations += 1
-            accepted = _better(evaluation, current)
+            accepted = better(evaluation, current)
             if accepted:
                 current = evaluation
                 improved = True
@@ -741,13 +734,31 @@ def _anneal(ctx: _Context, initial: _Evaluation, budget: int, seed: int):
     return best, history
 
 
-def plan(case, graph, inventory, vehicles, algorithm="hill", seed=0, budget=60):
+def _dispatch_choice(ctx, candidates, economy, budget):
+    distance_limit = economy.distance * 1.15
+
+    def rank(candidate):
+        outside_limit = (
+            candidate.distance > distance_limit + 1e-9
+            or candidate.unassigned > economy.unassigned
+            or candidate.lateness > economy.lateness + 1e-9
+        )
+        return (outside_limit, candidate.unassigned, round(candidate.lateness, 9),
+                round(candidate.makespan, 9), round(candidate.distance, 9))
+
+    initial = min([economy, *candidates], key=rank)
+    best, _ = _hill_climb(ctx, initial, budget, better=lambda a, b: rank(a) < rank(b))
+    return best
+
+
+def plan(case, graph, inventory, vehicles, algorithm="hill", seed=0, budget=60, *, balance_workload=False):
     if algorithm not in {"greedy", "hill", "anneal"}:
         raise ValueError(f"unknown algorithm: {algorithm}")
     started = time.perf_counter()
     ctx = _Context(case, graph, inventory, vehicles)
     neighbor_budget = max(0, int(budget))
-    initial = _initial_best(ctx)
+    candidates = _initial_candidates(ctx)
+    initial = min(candidates, key=lambda candidate: candidate.objective)
 
     if algorithm == "greedy":
         best = initial
@@ -761,6 +772,12 @@ def plan(case, graph, inventory, vehicles, algorithm="hill", seed=0, budget=60):
         time_oriented = _evaluate(ctx, best.solution, prefer_time_paths=True)
         if _better(time_oriented, best):
             best = time_oriented
+            history.append(_history_row(len(history), best, True))
+
+    if balance_workload and len(ctx.vehicle_ids) > 1:
+        dispatch = _dispatch_choice(ctx, candidates, best, neighbor_budget)
+        if dispatch is not best:
+            best = dispatch
             history.append(_history_row(len(history), best, True))
 
     latency_ms = (time.perf_counter() - started) * 1000.0
