@@ -4,6 +4,8 @@ The approved deck.gl + MapLibre + OpenFreeMap map now runs the actual Switchyard
 
 ## Run
 
+[Open the public prototype on Railway](https://acceptable-respect-production.up.railway.app/). For a separate local simulation, start your own server.
+
 From the repository root, run `./start.sh` and open <http://127.0.0.1:8765/>. Python 3.10+ and a WebGL2-capable browser are required. No package install, build, key or billing account is needed. The taxi rendering example can run on a static server. The dispatcher uses the Python service.
 
 `serve.py` imports the existing `backend.server.create_server` and runs it against this frontend and the geographic scenario catalog. The simulation, solver, validator, serialization and same-origin write checks are reused unchanged. Launcher-only authoring and preview endpoints extend the existing API; the integrated repository is unchanged. The launcher binds to loopback and allows only `tiles.openfreemap.org` as an external map host.

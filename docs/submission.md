@@ -12,8 +12,8 @@ Supply the generated original benchmark ZIP and presentation/backup/junction.htm
 ## Presentation, 3 December by 08:50 Innopolis time
 One member uploads [CoachБратаны.PDF](../presentation/dispatch-2026/CoachБратаны.PDF) to Moodle. The [editable slides](../presentation/dispatch-2026/CoachБратаны.pptx) include the five team members, their development roles and the GitHub link on slide 12. Each participant should confirm their own work before submission.
 
-The team uses a private GitHub repository. The brief names GitLab. Confirm whether the course accepts GitHub and whether the judges can open the link. Repository visibility and Moodle submission remain under the team's control.
+Slide 12 links to the team’s [public GitHub repository](https://github.com/rTexty/scooter-fleet-rebalancing). The brief names GitLab.
 
 ## Defense, 3 December from 11:00
-Instructors announce the order and rooms by 10:30. Every member attends in person unless DoE provides proof of a qualifying excuse. One presentation and live prototype must fit ten minutes. Five minutes of questions follow. Use the [timed demo and Q&A](../presentation/dispatch-2026/defense.md) and the [recorded offline replay](../presentation/backup/junction.html).
+Instructors announce the order and rooms by 10:30. Every member attends in person unless DoE provides proof of a qualifying excuse. One presentation and live prototype must fit ten minutes. Five minutes of questions follow. The [hosted prototype](https://acceptable-respect-production.up.railway.app/) is accessible from the QR code on slide 3. Use the [timed demo and Q&A](../presentation/dispatch-2026/defense.md) and the [recorded offline replay](../presentation/backup/junction.html).
 

@@ -1,6 +1,6 @@
 # Switchyard defense
 
-[Open the presentation (PDF)](dispatch-2026/CoachБратаны.PDF) · [Edit the same 15 slides in PowerPoint](dispatch-2026/CoachБратаны.pptx)
+[Open the live prototype](https://acceptable-respect-production.up.railway.app/) · [Open the presentation (PDF)](dispatch-2026/CoachБратаны.PDF) · [Edit the same 15 slides in PowerPoint](dispatch-2026/CoachБратаны.pptx)
 
 Present slides 1–12 in ten minutes. Slides 13–15 hold the route sheets and benchmark results for questions. The PowerPoint includes speaker notes.
 

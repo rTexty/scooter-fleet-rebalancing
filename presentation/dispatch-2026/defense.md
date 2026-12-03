@@ -1,5 +1,7 @@
 # Switchyard Downtown defense
 
+The [hosted prototype](https://acceptable-respect-production.up.railway.app/) is linked on slides 3 and 12. Slide 3 also provides a QR code.
+
 Use the [PDF for projection](CoachБратаны.PDF) and the [editable PowerPoint with speaker notes](CoachБратаны.pptx). Twelve slides make up the ten-minute defense. Slides 13–15 provide the complete Downtown service ledger and supporting results for questions.
 
 ## Timed rehearsal
@@ -8,7 +10,7 @@ Use the [PDF for projection](CoachБратаны.PDF) and the [editable PowerPoi
 |---|---|---|
 | 0:00–0:25 | 1 | Show Downtown Manhattan. Ask how an operator can serve six shortage locations with three vans and changing street access. |
 | 0:25–1:05 | 2 | Explain 180 scooters, ten locations and 54 scooters to move. Cedar / Greenwich starts with 28 and needs only 14. Greenwich / Jay needs 14 more. |
-| 1:05–2:30 | 3 and live map | Use the current dispatcher. Start Downtown with three trucks. Pause around minute 2.25 and inspect Truck 2, its ten scooters and its next stop at South Street. Open Roads and search Liberty Street. |
+| 1:05–2:30 | 3 and live map | Show the QR code. Start Downtown with three trucks. Pause around minute 2.25 and inspect Truck 2, its ten scooters and its next stop at South Street. Open Roads and search Liberty Street. |
 | 2:30–3:25 | 4 | Greedy construction reserves a feasible transfer. A* finds a directed road path. Start with the distance-first plan. The live dispatcher searches for an earlier last delivery within 15% extra fleet distance while protecting unmet demand and lateness. |
 | 3:25–4:10 | 5 | Follow Van 02’s first load from Cedar / Greenwich. Seven go to South Street and three to Peck Slip. Vans 01, 02 and 03 deliver 14, 20 and 20. Compare the matched economy result of 19.11 km and 37.28 min with live dispatch at 20.83 km and 19.13 min. |
 | 4:10–5:40 | 6 and live map | Close Liberty Street and resume. Show the cargo and changed route. The slide uses exactly minute 2.25. With the closure the fleet travels 21.25 km. Van 03 still finishes last at 19.13 minutes. All targets are met. |
@@ -33,7 +35,7 @@ For the handoff, Artem can show the map on slides 3 and 9. Kamil can trace a req
 
 ## Live benchmark and fallback
 
-Start the current checkout on an available port. Open <http://127.0.0.1:58649/> on the machine running the release. A running server uses the algorithm version loaded at startup.
+Use the hosted prototype for audience access. For the timed closure, start the current checkout on an available port and open <http://127.0.0.1:58649/>. This keeps the demo independent of audience changes to the hosted simulation.
 
 ```sh
 python3 frontend/map-demo/serve.py --backend . --port 58649

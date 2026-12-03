@@ -4,13 +4,15 @@ Switchyard plans van routes to move shared scooters from surplus locations to sh
 
 **Hackathon defense** · [Open the 15-slide PDF](presentation/dispatch-2026/CoachБратаны.PDF) · [Edit the same slides in PowerPoint](presentation/dispatch-2026/CoachБратаны.pptx) · [Timed demo and Q&A](presentation/dispatch-2026/defense.md)
 
+**[Open the live prototype](https://acceptable-respect-production.up.railway.app/)**
+
 ## Lower Manhattan fleet dispatcher
 
-The current release uses the geographic map, editable pickup and drop-off locations, live van loads and a service ledger. Run it from the repository root with Python 3.10+ and a WebGL2-capable browser.
+The current release uses the geographic map, editable pickup and drop-off locations, live van loads and a service ledger. To run it locally, use Python 3.10+ and a WebGL2-capable browser and start from the repository root.
 
     ./start.sh
 
-Open **http://127.0.0.1:8765/**. Set `PORT` to choose another port. The default Downtown plan covers 111 named streets, 523 junctions and 898 directed sections. Choose **Trucks → Change fleet size** to start a plan with 2–12 empty capacity-ten vans. The course presets retain their original 2, 3 and 5 vans. Use **Start routes**, select a truck to inspect its stops, or open **Roads** and search a street to close or reopen its sections together. Clicking the map edits an individual section. **Locations → Add on map** lets you click or tap the exact place for a new scooter location. You can preview its roadside stop before applying it. OpenFreeMap supplies the online background tiles. The routing graph, stock, traffic scenarios and Python simulation are local.
+Open **http://127.0.0.1:8765/**. Set `PORT` to choose another port. The default Downtown plan covers 111 named streets, 523 junctions and 898 directed sections. Choose **Trucks → Change fleet size** to start a plan with 2–12 empty capacity-ten vans. The course presets retain their original 2, 3 and 5 vans. Use **Start routes**, select a truck to inspect its stops, or open **Roads** and search a street to close or reopen its sections together. Clicking the map edits an individual section. **Locations → Add on map** lets you click or tap the exact place for a new scooter location. You can preview its roadside stop before applying it. OpenFreeMap supplies the online background tiles. The Python service runs the simulation using the bundled routing graph, stock and traffic scenarios.
 
 The geographic dashboard focuses on dispatch. Compare algorithms with the benchmark runner:
 

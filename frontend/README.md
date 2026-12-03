@@ -1,6 +1,8 @@
 # Switchyard frontend
 
-Run `./start.sh` from the repository root and open <http://127.0.0.1:8765/> for the Manhattan dispatcher.
+[Open the hosted Manhattan dispatcher](https://acceptable-respect-production.up.railway.app/).
+
+To run it locally, use `./start.sh` from the repository root and open <http://127.0.0.1:8765/> for the Manhattan dispatcher.
 
 | Directory | Use |
 |---|---|
