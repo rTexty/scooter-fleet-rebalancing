@@ -90,7 +90,7 @@ export function positionAt(frames, t) {
 export function roadIds(scenario, id, both) {
   const road = scenario.edges.find(edge => edge.id === id);
   if (!road) return [];
-  return [id, ...(both ? scenario.edges.filter(edge => edge.from === road.to && edge.to === road.from && edge.id !== id).map(edge => edge.id) : [])];
+  return [id, ...(both ? scenario.edges.filter(edge => edge.from === road.to && edge.to === road.from && edge.id !== id && (!road.osm_way_id || edge.osm_way_id === road.osm_way_id)).map(edge => edge.id) : [])];
 }
 
 export function incidentRoad(snapshot, random = false, sample = Math.random) {

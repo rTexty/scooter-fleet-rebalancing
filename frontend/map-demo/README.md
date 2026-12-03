@@ -17,22 +17,22 @@ Open <http://127.0.0.1:58647/map-demo/>. Python 3.10+ and a WebGL2-capable brows
 ## Operations
 
 - Start, pause, resume, playback speed and reset. At 1×, playback advances 0.25 simulation minute per second plus server compute time. Hidden tabs pause. Reduced motion uses discrete confirmed positions.
-- Plan settings offers three scenarios with two, three or five vans and four service windows. The geographic UI uses hill climbing. The benchmark runner also supports greedy construction and simulated annealing.
+- The default Downtown area has 523 junctions and 898 directed sections across 111 named streets. Three smaller course presets keep the original 166-junction graph. All support four service windows. Under Trucks → Change fleet size, start a new run with 2–12 empty capacity-ten vans. Six or more is a custom fleet. The geographic UI uses hill climbing. The benchmark runner also supports greedy construction and simulated annealing.
 - Actual inventory markers and van loads, actual traveled distance, projected distance/finish, elapsed and committed makespan, active vans, onboard/system scooter counts, traffic and event solve latency.
-- Click a van or station for details without pausing playback. A selected van highlights its numbered remaining stops, dashed plan and solid executed trail. Overhead cargo-truck icons rotate along the projected road direction, including camera rotation; fixed badges identify each truck. Scooter icons show actual inventory counts with shortage/surplus/balanced colors. Native 44px marker buttons and the Fleet panel provide keyboard access. The road selector provides a keyboard alternative to map picking.
-- Playback and elapsed time live in the lower dock; reset is in Setup. Mobile details can be minimized to their header. Keyboard actions and reduced-motion mode omit panel transitions. Live updates preserve a traffic value while its input is focused.
-- Select a road to close/reopen it or set modeled traffic cost. An entered edge retains its original exit time and load; replanning starts at the next eligible junction.
+- Click a van or station for details without pausing playback. A selected van highlights its numbered remaining stops, dashed plan and solid executed trail. Overhead cargo-truck icons rotate along the projected road direction, including camera rotation; fixed badges identify each truck. Scooter icons show actual inventory counts with shortage/surplus/balanced colors. Native 44px marker buttons and the Trucks panel provide keyboard access. Street search and the direction selector provide a keyboard alternative to map picking.
+- Playback and elapsed time live in the lower dock; restart is in Plan settings. Mobile details can be minimized to their header. Keyboard actions and reduced-motion mode omit panel transitions. Live updates preserve a traffic value while its input is focused.
+- Open Roads to highlight available segments, search a named street and change access or traffic for the entire street. Select a section on the map or under Individual sections for finer control. An entered edge retains its original exit time and load; replanning starts at the next eligible junction.
 - Remaining stops, executed enter/exit/service ledger, actual-route CSV and snapshot export. Unfinished edges are explicitly marked; their full distance is committed, not claimed as completed travel.
 - Use the standalone benchmark runner to compare three strategies on the same geographic scenarios, with independent validation and CSV export. The current live run is unchanged.
 - Failed writes stop playback. Reconnect reads the current server state without resetting it. Missing geography never falls back to invented city coordinates.
 
 ## Place your own scooter points
 
-Open **Points**, then click inside the outlined Lower Manhattan area. **Add at map center** provides a keyboard alternative using the unobstructed map area. Select a scooter and use the native **− / +** buttons or type directly into **Scooters here** and **Leave here**. Starting stock above the target requires pickup; stock below the target requires delivery. Buttons respect the 0–1000 bounds, work from the keyboard, and update the marker count immediately. A station's ordinary inspector also has **Edit scooters**, opening that point directly. Clear/remove affects the draft only. Cancel/Escape leaves the current simulation intact. Access details are collapsed so quantities remain the primary controls.
+Open **Locations**, then click inside the outlined Lower Manhattan area. **Add at map center** provides a keyboard alternative using the unobstructed map area. Select a scooter and use the native **− / +** buttons or type directly into **Scooters here** and **Leave here**. Starting stock above the target requires pickup; stock below the target requires delivery. Buttons respect the 0–1000 bounds, work from the keyboard, and update the marker count immediately. A station's ordinary inspector also has **Edit scooters**, opening that point directly. Clear/remove affects the draft only. Cancel/Escape leaves the current simulation intact. Access details are collapsed so quantities remain the primary controls.
 
 New points highlight their actual access road immediately. Once pickup/delivery totals balance, a debounced preview uses the same real simulator and shows colored dashed truck routes before application. Preview requests never publish a case or modify live state/catalog. Edits invalidate previous routes; late responses cannot resurrect a closed or changed draft. Existing run incidents are hidden during this preview because applying a layout starts a fresh run. The dotted on-site connector remains distinct from the drivable road route.
 
-The draft starts from the scenario's starting quantities, not the current in-flight inventory. **Apply & start new run** explicitly resets time and starts vans at their scenario starting locations. It creates a `custom_layout` catalog entry, compatible with ordinary play/step, incidents, reset, period changes, comparison and trace/CSV exports. Custom targets remain fixed across periods. A page reload retains the layout while this server is running; server restart discards it. Snapshot export includes the authored coordinates and access geometry.
+The draft starts from the scenario's starting quantities, not the current in-flight inventory. **Apply locations** explicitly resets time and starts vans at their scenario starting locations. It creates a `custom_layout` catalog entry, compatible with ordinary play/step, incidents, reset, period changes, comparison and trace/CSV exports. Custom targets remain fixed across periods. A page reload retains the layout while this server is running; server restart discards it. Snapshot export includes the authored coordinates and access geometry.
 
 Up to 50 points, each with integer quantities from 0 to 1000. Starting station stock plus initial van loads must equal wanted stock. The editor displays the exact mismatch and prevents starting until it balances; no inventory or warehouse is invented. A balanced total alone does not guarantee completion before the scenario deadline.
 
@@ -63,7 +63,7 @@ Acceptance: off-road point and road stop stay distinct; footprint access avoids 
 
 `osm-buildings.json` contains 658 building footprints from the **same pinned XML**, with matching SHA-256 and provenance. Multipolygon outer chains are joined and courtyard holes retained. The server reads it locally for point approach calculations; it is not a map rendering layer. Regenerate with `python3 frontend/map-demo/build_footprints.py /path/to/the-pinned-extract.osm` (a different source hash is rejected). The same ODbL attribution applies.
 
-The routable component has **166 nodes and 272 directed edges**. Geometry follows original OSM way vertices. Distances sum geodesic segment lengths. Explicit one-way and access restrictions are preserved; the bounded graph omits exits outside the extract and does not model turn restrictions. It is a simulation graph, not a navigation service.
+The three original presets use a routable component with **166 nodes and 272 directed edges**. Geometry follows original OSM way vertices. Distances sum geodesic segment lengths. Explicit one-way and access restrictions are preserved; the bounded graph omits exits outside the extract and does not model turn restrictions. It is a simulation graph, not a navigation service.
 
 `scenarios/manhattan_{easy,medium,hard}.json` retain inventory, target profiles, capacity, seed and fleet size from the existing Mill District, Canal Bend and Volga Heights scenarios. Their source IDs and hashes are recorded in each scenario. Stations are assigned to actual road junctions, with street names from OSM. Period travel rates are derived from the source scenarios' total travel minutes per kilometer. Station placement, demand and traffic are **modeled inputs**, not measured NYC operations. No production fixture or fabricated snapshot is used. The existing scenarios remain unchanged.
 
@@ -86,11 +86,20 @@ To refresh deliberately, download the source XML and also pass `--xml /path/to/e
 
 Only tiles, sprites and glyphs require internet. All simulation, routes and data processing run locally. The simulator does not load the sample building or taxi datasets. OpenFreeMap's public service has no SLA; this app does not download map regions for offline use. Physical mobile/projector GPU performance is unmeasured.
 
+
+### Downtown coverage
+
+The expanded preset and its building footprints are bundled locally. It includes 111 named streets in the bounding box 74.016° W to 73.997° W, 40.703° N to 40.722° N. One-way direction, excluded access tags and the strongly connected road graph follow the same import rules as the original presets. Access and traffic are simulation controls. Live city restrictions and turn restrictions are outside this model.
+
+All nine Downtown benchmark runs finished within the deadline with zero remaining imbalance. [Results by strategy and seed](../../benchmarks/results/manhattan-downtown.csv).
+
+The scenario records the five OpenStreetMap API source URLs and the SHA-256 of each input in `geography.sources`. To regenerate the data, supply the four XML tiles in the order listed by `build_downtown.py`, followed by the full footprint relation XML. The three original benchmark files are separate. © OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright).
+
 ## Verification
 
 ```sh
 node --test frontend/tests/*.test.mjs
-BACKEND_ROOT=/path/to/ITAI_hack python3 -m unittest discover -s frontend/tests -p 'test_geographic_backend.py'
+BACKEND_ROOT=/path/to/ITAI_hack python3 -m unittest discover -s frontend/tests
 BACKEND_ROOT=/path/to/ITAI_hack \
 PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs \
 CHROMIUM_PATH=/absolute/path/to/chromium \
@@ -99,7 +108,6 @@ BACKEND_ROOT=/path/to/ITAI_hack \
 PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs \
 CHROMIUM_PATH=/absolute/path/to/chromium \
 node frontend/tests/map-motion-browser.mjs
-BACKEND_ROOT=/path/to/ITAI_hack python3 -m unittest discover -s frontend/tests -p 'test_point_layout.py'
 BACKEND_ROOT=/path/to/ITAI_hack \
 PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs \
 CHROMIUM_PATH=/absolute/path/to/chromium \

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <base href="/map-demo/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>Switchyard · Fleet planning</title>
@@ -17,18 +18,27 @@
     <header><h1>Switchyard</h1><button id="configuration" class="quiet icon-button" aria-label="Plan settings" title="Plan settings" aria-expanded="false" aria-controls="configuration-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h8m4 0h4M4 17h3m4 0h9"/><circle cx="14" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></header>
     <p id="scenario-title">Lower Manhattan</p>
     <p class="muted model-note">Simulated fleet <span id="run-status">Connecting</span></p>
-    <dl id="metrics" class="metrics"><div><dt>Locations balanced</dt><dd id="balanced">Not loaded</dd></div><div><dt>To redistribute</dt><dd id="remaining">Not loaded</dd></div></dl>
+    <button id="timing" class="summary-link" aria-label="Open run overview" aria-pressed="false"><span><strong id="remaining">Loading</strong> to move</span><span aria-hidden="true">Overview ›</span></button>
   </section>
   <section id="configuration-panel" class="surface" aria-label="Plan settings" hidden>
       <header><h2>Plan settings</h2><button id="close-configuration" class="quiet" aria-label="Close settings">Close</button></header>
       <form id="plan-form">
-        <label>Starting plan<select id="scenario" disabled></select></label>
-        <label>Service window<select id="period" disabled><option value="morning">Morning</option><option value="daytime">Daytime</option><option value="evening">Evening</option><option value="night">Night</option></select></label>
-        <p class="muted">Applies the selected stock, destinations and trucks. Starts a new run.</p>
-        <button id="apply-plan" class="primary" disabled>Apply plan</button>
+        <label>Service area and demand<select id="scenario" disabled></select></label>
+        <div class="plan-row"><label>Service window<select id="period" disabled><option value="morning">Morning</option><option value="daytime">Daytime</option><option value="evening">Evening</option><option value="night">Night</option></select></label>
+        <label>Trucks<input id="fleet-size" type="number" min="2" max="12" step="1" value="3" required disabled aria-describedby="fleet-hint"></label></div>
+        <p id="fleet-hint" class="muted">2–5 for course benchmarks. Use up to 12 in a custom run.</p>
+        <button id="apply-plan" class="primary" disabled>Start new plan</button>
       </form>
-      <details class="secondary-section"><summary>Road conditions</summary><label>Inspect a street<select id="road-select"><option value="">Choose a street</option></select></label><p class="muted">Or select a road on the map to change traffic and closures.</p></details>
+
+      <details class="secondary-section"><summary>Map key</summary><div id="map-legend"><span><i class="shortage"></i>Shortage</span><span><i class="surplus"></i>Surplus</span><span><i class="balanced"></i>Balanced</span><span class="route-key"><i class="route-solid"></i>Traveled</span><span class="route-key"><i class="route-dashed"></i>Planned</span></div></details>
       <details class="secondary-section"><summary>Restart current plan</summary><p class="muted">Returns trucks and scooter stock to the beginning. Clears road changes.</p><button id="reset" disabled>Restart plan</button></details>
+  </section>
+  <section id="roads-panel" class="surface" aria-labelledby="roads-title" hidden>
+    <header><h2 id="roads-title">Roads</h2><button id="close-roads" class="quiet" aria-label="Close roads">Close</button></header>
+    <label for="road-search">Find a street</label>
+    <input id="road-search" type="search" autocomplete="off" placeholder="Street name">
+    <p id="street-count" class="muted" role="status"></p>
+    <div id="street-list" class="street-list"></div>
   </section>
   <aside id="details-panel" class="surface" aria-label="Selection details" hidden>
     <header><h2 id="details-title">Fleet</h2><div class="panel-actions"><button id="collapse-details" class="quiet" aria-expanded="true" aria-controls="details-content">Minimize</button><button id="close-details" class="quiet" aria-label="Close details">Close</button></div></header>
@@ -37,18 +47,18 @@
   <section id="points-panel" class="surface" aria-label="Point editor" hidden>
     <header><h2>Locations</h2><button id="cancel-points" class="quiet">Cancel</button></header>
     <div class="points-body">
-    <p class="muted point-hint">Click the map to add. Select a scooter to edit.</p>
+
     <label>Location<select id="point-select"><option value="">Choose a point</option></select></label>
     <p id="point-status" class="muted" role="status" aria-live="polite">Choose a point or add one.</p>
     <form id="point-form" hidden>
-      <div class="quantity-row"><label for="point-available">Scooters here<small>Starting stock</small></label><div class="quantity-stepper"><button type="button" data-adjust="available" data-delta="-1" aria-label="Remove one scooter"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10"/></svg></button><input id="point-available" type="number" min="0" max="1000" step="1" inputmode="numeric" required><button type="button" data-adjust="available" data-delta="1" aria-label="Add one scooter"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10M10 5v10"/></svg></button></div></div>
-      <div class="quantity-row"><label for="point-target">Leave here<small>After delivery / pickup</small></label><div class="quantity-stepper"><button type="button" data-adjust="target" data-delta="-1" aria-label="Decrease wanted quantity"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10"/></svg></button><input id="point-target" type="number" min="0" max="1000" step="1" inputmode="numeric" required><button type="button" data-adjust="target" data-delta="1" aria-label="Increase wanted quantity"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10M10 5v10"/></svg></button></div></div>
+      <div class="quantity-row"><label for="point-available">Scooters here</label><div class="quantity-stepper"><button type="button" data-adjust="available" data-delta="-1" aria-label="Remove one scooter"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10"/></svg></button><input id="point-available" type="number" min="0" max="1000" step="1" inputmode="numeric" required><button type="button" data-adjust="available" data-delta="1" aria-label="Add one scooter"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10M10 5v10"/></svg></button></div></div>
+      <div class="quantity-row"><label for="point-target">Leave here</label><div class="quantity-stepper"><button type="button" data-adjust="target" data-delta="-1" aria-label="Decrease wanted quantity"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10"/></svg></button><input id="point-target" type="number" min="0" max="1000" step="1" inputmode="numeric" required><button type="button" data-adjust="target" data-delta="1" aria-label="Increase wanted quantity"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10M10 5v10"/></svg></button></div></div>
       <p id="point-action"></p>
       <div class="point-extra"><details class="point-access-details"><summary>Road-side access</summary><p id="point-access" class="muted"></p></details><button id="remove-point" type="button" class="quiet">Remove point</button></div>
     </form>
     <details class="secondary-section point-tools"><summary>Add or clear locations</summary><div class="actions"><button id="center-point">Add at map center</button><button id="clear-points">Clear points</button></div></details>
     </div>
-    <footer class="layout-summary"><p id="layout-balance" role="status" aria-live="polite"></p><p id="route-preview-status" class="muted" role="status" aria-live="polite"></p><button id="apply-points" class="primary">Apply locations</button><p class="muted model-note">Starts a new run from the original truck locations.</p></footer>
+    <footer class="layout-summary"><p id="layout-balance" role="status" aria-live="polite"></p><p id="route-preview-status" class="muted" role="status" aria-live="polite"></p><button id="apply-points" class="primary">Apply locations</button><p class="muted model-note">Applying starts a new run.</p></footer>
   </section>
   <section id="playback-dock" class="surface" aria-label="Simulation controls">
     <div class="playback">
@@ -59,11 +69,11 @@
     <nav class="actions" aria-label="Workspace">
       <button id="edit-points" aria-expanded="false" aria-controls="points-panel" disabled>Locations</button>
       <button id="fleet" aria-pressed="false">Trucks</button>
-      <button id="timing" aria-pressed="false">Overview</button>
+      <button id="roads" aria-controls="roads-panel" aria-expanded="false">Roads</button>
     </nav>
   </section>
   <div id="map-tools" class="surface" aria-label="Map tools"><button id="fit" aria-label="Fit fleet to view" title="Fit fleet to view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg></button><button id="tilt" aria-pressed="true" aria-label="Switch to flat map">2D</button></div>
-  <div id="map-legend" class="surface" aria-label="Map legend"><span><i class="shortage"></i>Shortage</span><span><i class="surplus"></i>Surplus</span><span><i class="balanced"></i>Balanced</span><span class="route-key"><i class="route-solid"></i>Traveled</span><span class="route-key"><i class="route-dashed"></i>Planned</span></div>
+
   <div id="notice" class="surface" role="status" aria-live="polite" hidden><p id="notice-text"></p><button id="reconnect">Reconnect</button><button id="reload">Reload map</button></div>
   <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
   <noscript>Enable JavaScript to use the simulator.</noscript>

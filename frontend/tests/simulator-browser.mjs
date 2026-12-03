@@ -14,7 +14,7 @@ server.stderr.on('data', data => { stderr = (stderr + data).slice(-6000); });
 const lines = createInterface({ input: server.stdout }), checks = [];
 try {
   const [port] = await Promise.race([once(lines, 'line'), once(server, 'exit').then(() => { throw new Error(stderr); }), new Promise((_, reject) => setTimeout(() => reject(new Error('Server startup timeout')), 15000).unref())]);
-  const origin = `http://127.0.0.1:${port}`, url = `${origin}/map-demo/`;
+  const origin = `http://127.0.0.1:${port}`, url = `${origin}/`;
   const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
   browser = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_PATH, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
@@ -37,9 +37,10 @@ try {
   const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
   assert.match(response.headers()['content-security-policy'], /connect-src 'self' https:\/\/tiles.openfreemap.org/);
   await ready();
-  assert.deepEqual(await page.locator('nav[aria-label="Workspace"] button').allTextContents(), ['Locations', 'Trucks', 'Overview']);
+  assert.deepEqual(await page.locator('nav[aria-label="Workspace"] button').allTextContents(), ['Locations', 'Trucks', 'Roads']);
   assert.equal(await page.locator('#algorithm, #compare, #step, #close-planned').count(), 0, 'the product has no algorithm lab controls');
   let initial = await state();
+  assert.equal(initial.scenario.id, 'manhattan_downtown');
   assert.equal(await page.locator('.truck-marker').count(), initial.vehicles.length);
   assert.equal(await page.locator('.station-marker').count(), initial.scenario.stations.length);
   assert.match(await page.locator('#dispatch .model-note').innerText(), /Simulated fleet/);
@@ -62,7 +63,7 @@ try {
   });
   assert.ok(streetPoint);
   await page.mouse.click(streetPoint.x, streetPoint.y);
-  await page.locator('#traffic-form').waitFor();
+  await page.locator('#both-directions').waitFor();
   await page.locator('#close-details').click();
 
   await page.evaluate(() => advanceForTest()); await idle();
@@ -72,7 +73,21 @@ try {
   await capture('desktop');
   const occupied = before.vehicles.find(v => v.edge_id && v.load > 0);
   assert.ok(occupied);
-  await setup(); await page.getByText('Road conditions', { exact: true }).click(); await page.locator('#road-select').selectOption(occupied.edge_id);
+  const streetName = before.scenario.edges.find(e => e.id === occupied.edge_id).name;
+  await page.locator('#roads').click();
+  await page.locator('#road-search').fill('no matching road 123');
+  assert.equal(await page.locator('#street-list button').count(), 0);
+  await page.locator('#road-search').fill(streetName);
+  await capture('roads');
+  await page.locator('#street-list').getByRole('button', {name: streetName, exact: true}).click();
+  const streetEdges = before.scenario.edges.filter(e => e.name === streetName).map(e => e.id);
+  await page.getByRole('button', {name:'Close street', exact:true}).click(); await idle();
+  assert.deepEqual((await state()).closed.slice().sort(), streetEdges.sort());
+  await page.getByRole('button', {name:'Reopen street', exact:true}).click(); await idle();
+  assert.deepEqual((await state()).closed, []);
+  await page.getByText('Individual sections', {exact:true}).click();
+  await page.locator('#road-select').selectOption(occupied.edge_id);
+  checks.push('Street search, whole-street closure and reopening reach the real graph');
   await page.locator('#both-directions').uncheck();
   await page.locator('[data-action="close-road"]').click(); await idle();
   let after = await state();
@@ -80,6 +95,7 @@ try {
   assert.deepEqual(after.vehicles.map(v => [v.id, v.load, v.edge_id, v.progress, v.eta]), before.vehicles.map(v => [v.id, v.load, v.edge_id, v.progress, v.eta]));
   assert.ok(after.closed.includes(occupied.edge_id));
   assert.equal(await page.locator('#both-directions').isChecked(), false, 'road direction preference survives a mutation');
+  await page.locator('#traffic-options > summary').click();
   await page.locator('#traffic-factor').fill('2');
   await page.getByRole('button', { name: 'Apply traffic' }).click(); await idle();
   assert.equal(await page.locator('#both-directions').isChecked(), false);
@@ -131,26 +147,34 @@ try {
   await capture('metrics');
   checks.push('Business overview shows actual inventory, work remaining and clearly labeled distance');
 
-  await page.locator('#close-details').click(); await setup();
+  await page.locator('#close-details').click();
+  await page.locator('#fleet').click();
+  await page.getByRole('button', {name:'Change fleet size'}).click();
+  assert.equal(await page.locator('#fleet-size').evaluate(el => el === document.activeElement), true);
   const beforeSettings = await state();
   await page.locator('#period').selectOption('night');
   assert.deepEqual(await state(), beforeSettings, 'selecting settings does not reset or mutate the run');
   await page.locator('#close-configuration').click(); await setup();
   assert.equal(await page.locator('#period').inputValue(), beforeSettings.scenario.period, 'closing discards uncommitted settings');
   await page.locator('#period').selectOption('night');
+  await page.locator('#fleet-size').fill('12');
   await capture('settings');
   await page.locator('#apply-plan').click(); await idle();
   let changed = await state(); assert.equal(changed.minute, 0); assert.equal(changed.scenario.period, 'night');
+  assert.equal(changed.vehicles.length, 12);
+  assert.equal(await page.locator('.truck-marker').count(), 12);
+  assert.match(await page.locator('#scenario-title').innerText(), /12 trucks/);
   assert.deepEqual(Object.fromEntries(changed.scenario.stations.map(s => [s.id, s.target])), changed.scenario.target_profiles.night);
   const catalog = await page.evaluate(() => fetch('/api/scenarios').then(r => r.json()));
   assert.equal(changed.algorithm, catalog.default_algorithm);
+  assert.equal(catalog.scenarios.find(c=>c.id === changed.scenario.id).fleet_size, 3, 'preset keeps its original fleet');
   assert.equal(await page.locator('#configuration-panel').isHidden(), true);
   await setup(); await page.locator('#scenario').selectOption('manhattan_hard');
   assert.deepEqual(await state(), changed);
   await page.locator('#apply-plan').click(); await idle();
   assert.equal(await page.locator('.truck-marker').count(), 5);
   assert.equal(calls.some(c => c.path === '/api/benchmark'), false);
-  checks.push('Three workspace sections, explicit plan application and no algorithm comparison workflow');
+  checks.push('Draft fleet size, real 12-truck dispatch and unchanged 5-truck course preset');
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator('#fit').click();

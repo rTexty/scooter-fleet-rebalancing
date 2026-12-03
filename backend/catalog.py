@@ -267,6 +267,28 @@ def _deadline_from_profile(case: Mapping[str, Any], period: str) -> float | int 
     return None
 
 
+def resize_geographic_fleet(case: Mapping[str, Any], count: int) -> dict[str, Any]:
+    """Size a fresh geographic plan. Benchmark inputs and executed stock stay separate."""
+    if type(count) is not int or not 2 <= count <= 12:
+        raise ValueError("Fleet size must be a whole number from 2 to 12")
+    if not case.get("geography") or any(t["initial_load"] for t in case["trucks"]):
+        raise ValueError("Fleet sizing requires a geographic plan with initially empty trucks")
+    trucks = list(case["trucks"][:count])
+    occupied = {t["start_node_id"] for t in trucks}
+    # Put additional vehicles at different service points, prioritising surplus stock.
+    stations = sorted(case["stations"], key=lambda s: s["target"] - s["available"])
+    candidates = [s["node_id"] for s in stations] + [n["id"] for n in case["nodes"]]
+    for node in candidates:
+        if len(trucks) == count:
+            break
+        if node not in occupied:
+            trucks.append({"id": f"van_{len(trucks) + 1:02d}", "start_node_id": node, "capacity": 10, "initial_load": 0})
+            occupied.add(node)
+    if len(trucks) != count:
+        raise ValueError("There are too few distinct starting junctions for this fleet")
+    return {**case, "trucks": trucks}
+
+
 def prepare_case(case: Mapping[str, Any], period: str | None = None) -> dict[str, Any]:
     """Deep-copy a scenario and apply the optional period override."""
     prepared = copy.deepcopy(dict(case))

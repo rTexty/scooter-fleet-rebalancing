@@ -13,7 +13,9 @@ def create_server(backend_root, port=58647):
     sys.path.insert(0, str(Path(__file__).parent))
     from backend import server
     from point_layout import approach, build_layout
-    buildings = json.loads((Path(__file__).parent / "osm-buildings.json").read_text())["buildings"]
+    data_dir = Path(__file__).parent
+    original_buildings = json.loads((data_dir / "osm-buildings.json").read_text())["buildings"]
+    downtown_buildings = json.loads((data_dir / "downtown-buildings.json").read_text())["buildings"]
 
     class MapHandler(server.SwitchyardHandler):
         def _handle_write(self, path):
@@ -22,18 +24,21 @@ def create_server(backend_root, port=58647):
             self._require_same_origin_write()
             body = self._read_json_body()
             required = {"scenario_id", "coordinate"} if path == "/api/point" else {"scenario_id", "algorithm", "period", "points"}
-            server._validate_keys(body, required, set())
+            server._validate_keys(body, required, {"fleet_size"} if path != "/api/point" else set())
             scenario_id = server._validate_identifier(body["scenario_id"], "scenario_id")
             with self.service._benchmark_lock, self.service._lock:
                 base = self.service.scenarios.get(scenario_id)
                 if base is None or base.get("layout_base"):
                     raise server.ApiError(400, "Choose an original geographic scenario as the layout base")
+                buildings = downtown_buildings if scenario_id == "manhattan_downtown" else original_buildings
                 try:
                     if path == "/api/point":
                         payload = approach(base, body["coordinate"], buildings)
                     else:
-                        server.validate_reset_body({k: body[k] for k in ("scenario_id", "algorithm", "period")})
+                        server.validate_reset_body({k: v for k, v in body.items() if k != "points"})
                         prepared = server.prepare_case(base, body["period"])
+                        if "fleet_size" in body:
+                            prepared = server.resize_geographic_fleet(prepared, body["fleet_size"])
                         case = build_layout(prepared, body["points"], buildings, body["period"])
                         simulation = self.service.simulation_factory(case, algorithm=body["algorithm"], seed=case["seed"])
                         payload = self.service._copy_payload(simulation.snapshot())

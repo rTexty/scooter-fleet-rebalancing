@@ -100,10 +100,10 @@ def road_graph(extract):
     return nodes, [edge for edge in edges if edge["from"] in retained and edge["to"] in retained]
 
 
-def geographic_case(source, nodes, edges):
+def geographic_case(source, nodes, edges, bounds=BOUNDS):
     originals = {node["id"]: node for node in source["nodes"]}
     xs, ys = [n["x_km"] for n in originals.values()], [n["y_km"] for n in originals.values()]
-    west, south, east, north = BOUNDS
+    west, south, east, north = bounds
     needed = sorted({s["node_id"] for s in source["stations"]} | {t["start_node_id"] for t in source["trucks"]})
     mapping, used = {}, set()
     for node in needed:
@@ -123,7 +123,7 @@ def geographic_case(source, nodes, edges):
     return {**source, "id": f"manhattan_{source['difficulty']}", "title": f"Lower Manhattan · {len(source['trucks'])} vans",
             "nodes": nodes, "edges": [{**e, "travel_minutes": {p: e["distance_km"] * rates[p] for p in PERIODS}} for e in edges],
             "stations": stations, "trucks": [{**t, "start_node_id": mapping[t["start_node_id"]]} for t in source["trucks"]], "events": [],
-            "geography": {"crs": "EPSG:4326", "source": "OpenStreetMap", "bounds": list(BOUNDS)},
+            "geography": {"crs": "EPSG:4326", "source": "OpenStreetMap", "bounds": list(bounds)},
             "origin": {"type": "geographic_simulation", "source_scenario": source["id"], "source_sha256": hashlib.sha256(json.dumps(source, sort_keys=True).encode()).hexdigest(),
                        "note": "Actual OSM roads; authored fleet demand preserved from Switchyard. Stations are placed at road junctions; travel rates are modeled, not measured NYC traffic.",
                        "period_minutes_per_km": rates}, "distance_model": "OSM_geometry", "synthetic": True}

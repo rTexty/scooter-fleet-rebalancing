@@ -29,7 +29,7 @@ if str(ROOT) not in sys.path:
 
 from backend.catalog import (
     MAX_ID_LENGTH, PERIODS, StartupError, _integral_value, _is_finite_number,
-    _loads_strict_json, _nonempty_string, choose_default_scenario, load_scenarios, prepare_case,
+    _loads_strict_json, _nonempty_string, choose_default_scenario, load_scenarios, prepare_case, resize_geographic_fleet,
 )
 
 ALGORITHMS = ["greedy", "hill", "anneal"]
@@ -150,6 +150,7 @@ class SwitchyardService:
                     "id": scenario_id,
                     "title": case.get("title") if isinstance(case.get("title"), str) else scenario_id,
                     "difficulty": case["difficulty"],
+                    "fleet_size": len(case["trucks"]),
                     "period": case["period"],
                 }
             )
@@ -180,11 +181,17 @@ class SwitchyardService:
         algorithm: str,
         seed: int | None = None,
         period: str | None = None,
+        fleet_size: int | None = None,
     ) -> dict[str, Any]:
         source = self.scenarios.get(scenario_id)
         if source is None:
             raise ApiError(404, f"unknown scenario id {scenario_id!r}")
         prepared = prepare_case(source, period)
+        if fleet_size is not None:
+            try:
+                prepared = resize_geographic_fleet(prepared, fleet_size)
+            except ValueError as exc:
+                raise ApiError(400, str(exc)) from exc
         if seed is None:
             seed = _integral_value(prepared.get("seed", 0))
             if seed is None or seed < 0:
@@ -279,8 +286,8 @@ def _validate_seed(value: Any, field: str = "seed") -> int:
     return seed
 
 
-def validate_reset_body(body: Mapping[str, Any]) -> tuple[str, str, int | None, str | None]:
-    _validate_keys(body, {"scenario_id", "algorithm"}, {"seed", "period"})
+def validate_reset_body(body: Mapping[str, Any]) -> tuple[str, str, int | None, str | None, int | None]:
+    _validate_keys(body, {"scenario_id", "algorithm"}, {"seed", "period", "fleet_size"})
     scenario_id = _validate_identifier(body["scenario_id"], "scenario_id")
     algorithm = _validate_identifier(body["algorithm"], "algorithm")
     if algorithm not in ALGORITHMS:
@@ -291,7 +298,10 @@ def validate_reset_body(body: Mapping[str, Any]) -> tuple[str, str, int | None, 
         period = _validate_identifier(body["period"], "period")
         if period not in PERIODS:
             raise ApiError(400, "period must be one of: " + ", ".join(PERIODS))
-    return scenario_id, algorithm, seed, period
+    fleet_size = body.get("fleet_size")
+    if "fleet_size" in body and (type(fleet_size) is not int or not 2 <= fleet_size <= 12):
+        raise ApiError(400, "Fleet size must be a whole number from 2 to 12")
+    return scenario_id, algorithm, seed, period, fleet_size
 
 
 def validate_step_body(body: Mapping[str, Any]) -> float:
@@ -524,8 +534,8 @@ class SwitchyardHandler(BaseHTTPRequestHandler):
         self._require_same_origin_write()
         body = self._read_json_body()
         if path == "/api/reset":
-            scenario_id, algorithm, seed, period = validate_reset_body(body)
-            payload = self.service.reset(scenario_id, algorithm, seed=seed, period=period)
+            scenario_id, algorithm, seed, period, fleet_size = validate_reset_body(body)
+            payload = self.service.reset(scenario_id, algorithm, seed=seed, period=period, fleet_size=fleet_size)
         elif path == "/api/step":
             payload = self.service.step(validate_step_body(body))
         elif path == "/api/event":

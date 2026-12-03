@@ -1,3 +1,4 @@
+import { roadIds } from '../geometry.js';
 import { escapeHTML as esc, number as n, signed, colorFor, icon, operationSummary, inventoryStates, remainingRows, executionRows, stationName } from '../format.js';
 
 const facts = rows => `<dl class="facts">${rows.map(([key, value]) => `<div><dt>${esc(key)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>`;
@@ -5,15 +6,15 @@ const button = (action, text) => `<button data-action="${action}">${text}</butto
 const table = (headers, rows) => `<div class="sheet-scroll"><table><thead><tr>${headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr>${row.map(cell => `<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 
 export function metrics(snapshot) {
-  document.querySelector('#scenario-title').textContent = snapshot.scenario.title;
+  const title = snapshot.scenario.title.replace(/ · \d+ vans$/, '');
+  document.querySelector('#scenario-title').textContent = `${title} · ${snapshot.vehicles.length} trucks`;
   document.querySelector('#minute').textContent = `${n(snapshot.minute, 2)} min`;
   document.querySelector('#distance').textContent = Number.isFinite(snapshot.metrics.traveled_km) ? `${n(snapshot.metrics.traveled_km, 2)} km` : 'Unavailable';
-  document.querySelector('#balanced').textContent = `${n(snapshot.metrics.balanced)} / ${snapshot.scenario.stations.length}`;
   document.querySelector('#remaining').textContent = `${n(snapshot.metrics.remaining)} scooters`;
 }
 
 function fleet(s) {
-  return s.vehicles.map((v, i) => `<button class="fleet-row" data-vehicle="${esc(v.id)}" style="--color:${colorFor(s, v.id)}">${icon('truck')}<span>Truck ${i + 1}<small>${v.edge_id ? 'Driving' : 'Stopped'} · ${n(v.load)} onboard</small></span><strong>${v.destination_eta != null ? `${n(Math.max(0, v.destination_eta - s.minute), 1)} min` : 'No stop'}</strong></button>`).join('') + '<p class="muted">Select a truck to see its next stops on the map.</p>';
+  return s.vehicles.map((v, i) => `<button class="fleet-row" data-vehicle="${esc(v.id)}" style="--color:${colorFor(s, v.id)}">${icon('truck')}<span>Truck ${i + 1}<small>${v.edge_id ? 'Driving' : 'Stopped'} · ${n(v.load)} onboard</small></span><strong>${v.destination_eta != null ? `${n(Math.max(0, v.destination_eta - s.minute), 1)} min` : 'No stop'}</strong></button>`).join('') + button('fleet-size', 'Change fleet size');
 }
 
 function timing(s) {
@@ -45,17 +46,29 @@ function station(s, id) {
     `${button('edit-scooters', 'Edit scooters')}<p class="muted">${st.access ? 'The truck stops at the road. The dotted line shows access to the scooters. ' : ''}Stock updates after pickup or delivery.</p>`;
 }
 
-function road(s, id, bothDirections) {
-  const edge = s.scenario.edges.find(item => item.id === id);
-  if (!edge) return '<p>Road unavailable.</p>';
-  const occupied = s.vehicles.filter(v => v.edge_id === id);
-  return facts([['State', s.closed.includes(id) ? 'Closed to new entries' : 'Open'], ['Distance', `${n(edge.distance_km, 3)} km`],
-    ['Typical travel time', `${n(edge.travel_minutes[s.scenario.period], 2)} min`], ['Traffic delay', `${n(s.traffic[id] ?? 1, 2)}×`],
-    ['Trucks on this section', n(occupied.length)]]) +
-    `<label class="checkbox"><input id="both-directions" type="checkbox" ${bothDirections ? 'checked' : ''}>Include reverse direction, where present</label>` +
-    `<div class="actions"><button data-write data-action="close-road">Close road</button><button data-write data-action="open-road">Reopen road</button></div>` +
-    `<h3>Traffic</h3><form id="traffic-form"><label>Travel-time multiplier<input id="traffic-factor" type="number" min="0.1" max="10" step="0.1" value="${s.traffic[id] ?? 1}" required></label><button data-write type="submit">Apply traffic</button></form>` +
-    '<p class="muted">A truck already on this road continues to the next junction, then follows its updated route.</p>';
+function sectionLabel(edge, index) {
+  const [x, y] = edge.geometry[0], [endX, endY] = edge.geometry.at(-1);
+  const bearing = Math.atan2((endX - x) * Math.cos(y * Math.PI / 180), endY - y);
+  const direction = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][(Math.round(bearing * 4 / Math.PI) + 8) % 8];
+  return `Section ${index + 1} · ${direction} · ${n(edge.distance_km * 1000)} m`;
+}
+
+function road(s, selection, bothDirections) {
+  const whole = selection.type === 'street';
+  const ids = new Set(whole ? selection.edgeIds : roadIds(s.scenario, selection.id, bothDirections));
+  const edges = s.scenario.edges.filter(e => ids.has(e.id));
+  const edge = whole ? edges[0] : s.scenario.edges.find(e => e.id === selection.id);
+  const closed = edges.filter(e => s.closed.includes(e.id)).length;
+  const state = !closed ? 'Open' : closed === edges.length ? 'Closed' : 'Partly closed';
+  const controls = [
+    closed < edges.length ? button('close-road', whole ? 'Close street' : 'Close section') : '',
+    closed ? button('open-road', whole ? 'Reopen street' : 'Reopen section') : '',
+  ].join('');
+  const sections = whole ? `<details class="secondary-section"><summary>Individual sections</summary><label>Inspect a direction<select id="road-select"><option value="">Choose a section</option>${edges.map((e, i) => `<option value="${esc(e.id)}">${sectionLabel(e, i)}</option>`).join('')}</select></label></details>` : '';
+  return facts([['Access', state], ...(whole ? [['Directed sections', edges.length]] : [['Section length', `${n(edge.distance_km * 1000)} m`]])]) +
+    (whole ? '' : `<label class="checkbox"><input id="both-directions" type="checkbox" ${bothDirections ? 'checked' : ''}>Include reverse direction, where present</label>`) +
+    `<div class="actions road-actions">${controls}</div>` +
+    `<details class="secondary-section" id="traffic-options"><summary>Traffic delay</summary><form id="traffic-form"><label>Travel-time multiplier<input id="traffic-factor" type="number" min="0.1" max="10" step="0.1" value="${whole ? '' : n(s.traffic[edge.id] ?? 1, 1)}" required></label><button data-write type="submit">Apply traffic</button></form></details>` + sections;
 }
 
 function execution(s, id) {
@@ -76,9 +89,15 @@ export function panel(snapshot, selection, bothDirections = true) {
   let title = titles[selection?.type];
   if (selection?.type === 'vehicle') title = selection.id.replace('van_', 'Truck ');
   if (selection?.type === 'station') title = stationName(snapshot, selection.id);
+  if (selection?.type === 'street') title = selection.name;
   if (selection?.type === 'road') title = snapshot.scenario.edges.find(e => e.id === selection.id)?.name;
   const content = { fleet: () => fleet(snapshot), timing: () => timing(snapshot),
-    vehicle: () => vehicle(snapshot, selection.id), station: () => station(snapshot, selection.id), road: () => road(snapshot, selection.id, bothDirections), executed: () => execution(snapshot, selection.id) };
+    vehicle: () => vehicle(snapshot, selection.id), station: () => station(snapshot, selection.id), road: () => road(snapshot, selection, bothDirections), street: () => road(snapshot, selection, bothDirections), executed: () => execution(snapshot, selection.id) };
   document.querySelector('#details-title').textContent = title ?? 'Details';
-  document.querySelector('#details-content').innerHTML = content[selection?.type]?.() ?? '';
+  const body = document.querySelector('#details-content');
+  const same = body.dataset.selection === `${selection?.type}/${selection?.id}`;
+  const trafficOpen = same && body.querySelector('#traffic-options')?.open;
+  body.innerHTML = content[selection?.type]?.() ?? '';
+  body.dataset.selection = `${selection?.type}/${selection?.id}`;
+  if (trafficOpen && body.querySelector('#traffic-options')) body.querySelector('#traffic-options').open = true;
 }

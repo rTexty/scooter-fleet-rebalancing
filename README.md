@@ -8,7 +8,7 @@ The current release uses the geographic map, editable pickup and drop-off locati
 
     python3 frontend/map-demo/serve.py --backend . --port 58647
 
-Open **http://127.0.0.1:58647/**. Under Plan settings choose a fleet and service window. Use **Start routes**, select a truck to inspect its stops, or select a street to change its condition. **Locations** lets you preview a change before applying it. OpenFreeMap supplies the online background tiles. The routing graph, stock, traffic scenarios and Python simulation are local.
+Open **http://127.0.0.1:58647/**. The default Downtown plan covers 111 named streets, 523 junctions and 898 directed sections. Choose **Trucks → Change fleet size** to start a plan with 2–12 empty capacity-ten vans. The course presets retain their original 2, 3 and 5 vans. Use **Start routes**, select a truck to inspect its stops, or open **Roads** and search a street to close or reopen its sections together. Clicking the map edits an individual section. **Locations** lets you preview a change before applying it. OpenFreeMap supplies the online background tiles. The routing graph, stock, traffic scenarios and Python simulation are local.
 
 The geographic dashboard focuses on dispatch. Compare algorithms with the benchmark runner:
 

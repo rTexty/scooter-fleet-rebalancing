@@ -11,14 +11,15 @@ let snapshot, catalog, map, selection = null;
 let bothDirections = true;
 let busy = false, connected = false, playing = false, mapReady = false, timer;
 let editor;
+let streets = new Map();
 const terminal = () => snapshot && ['complete', 'incomplete', 'late'].includes(snapshot.status);
 const announce = message => { $('#announcement').textContent = message; };
 
 function controls() {
-  for (const id of ['reset', 'apply-plan', 'scenario', 'period']) $(`#${id}`).disabled = busy || !connected || Boolean(editor?.active);
+  for (const id of ['reset', 'apply-plan', 'scenario', 'period', 'fleet-size']) $(`#${id}`).disabled = busy || !connected || Boolean(editor?.active);
   $('#play').disabled = !connected || !mapReady || Boolean(terminal()) || busy && !playing || Boolean(editor?.active);
   $('#edit-points').disabled = busy || !connected || !mapReady || Boolean(editor?.active);
-  for (const id of ['configuration', 'fleet', 'timing']) $(`#${id}`).disabled = Boolean(editor?.active);
+  for (const id of ['configuration', 'fleet', 'timing', 'roads']) $(`#${id}`).disabled = Boolean(editor?.active);
   $('#play').textContent = playing ? 'Pause' : snapshot?.minute > 0 ? 'Resume' : 'Start routes';
   $('#reconnect').disabled = busy;
   for (const button of document.querySelectorAll('[data-write]')) button.disabled = busy || !connected;
@@ -47,12 +48,13 @@ function syncConfiguration() {
   if (!snapshot) return;
   $('#scenario').value = snapshot.scenario.id;
   $('#period').value = snapshot.scenario.period;
+  $('#fleet-size').value = snapshot.vehicles.length;
 }
 
 function render(displayMinute) {
   metrics(snapshot);
   // Keep a road edit intact while confirmed simulation snapshots arrive.
-  if (!$('#details-panel').hidden && !(playing && selection?.type === 'road' && document.activeElement?.closest('#traffic-form'))) panel(snapshot, selection, bothDirections);
+  if (!$('#details-panel').hidden && !(playing && document.activeElement?.closest('#traffic-form'))) panel(snapshot, selection, bothDirections);
   if (mapReady) {
     if (map.snapshot === snapshot) map.focus(selection);
     else map.set(snapshot, selection, displayMinute);
@@ -70,7 +72,14 @@ function accept(value, reset = false, displayMinute) {
   }
   if (changed) {
     selection = null; $('#details-panel').hidden = true;
-    $('#road-select').innerHTML = '<option value="">Choose a street</option>' + next.scenario.edges.map((e, i) => `<option value="${esc(e.id)}">${esc(e.name)} · section ${i + 1}</option>`).join('');
+    streets = new Map();
+    for (const edge of next.scenario.edges) {
+      const named = edge.name && edge.name !== 'Unnamed street';
+      const name = named ? edge.name : `Unnamed road ${edge.osm_way_id ?? edge.id}`;
+      if (!streets.has(name)) streets.set(name, { type: 'street', id: name, name, edgeIds: [] });
+      streets.get(name).edgeIds.push(edge.id);
+    }
+    closeRoads();
   }
   if (terminal()) playing = false;
   syncConfiguration(); render(displayMinute);
@@ -98,7 +107,35 @@ async function tick() {
   else pause();
 }
 
+function closeRoads() {
+  $('#roads-panel').hidden = true;
+  $('#roads').setAttribute('aria-expanded', 'false');
+}
+
+function listStreets() {
+  const query = $('#road-search').value.trim().toLowerCase();
+  const matches = [...streets.keys()].filter(name => name.toLowerCase().includes(query)).sort((a, b) => a.localeCompare(b));
+  $('#street-count').textContent = matches.length ? `${matches.length} of ${streets.size} streets · select a street or click a map section` : 'No streets match this name.';
+  $('#street-list').innerHTML = matches.map(name => `<button data-street="${esc(name)}">${esc(name)}</button>`).join('');
+}
+
+function browseRoads() {
+  pause();
+  const open = $('#roads-panel').hidden;
+  $('#configuration-panel').hidden = true;
+  $('#configuration').setAttribute('aria-expanded', 'false');
+  $('#details-panel').hidden = true;
+  $('#roads-panel').hidden = !open;
+  $('#roads').setAttribute('aria-expanded', String(open));
+  selection = open ? { type: 'roads' } : null;
+  if (open) { $('#road-search').value = ''; listStreets(); $('#road-search').focus(); }
+  else $('#roads').focus();
+  render();
+}
+
 function select(next) {
+  if (next.type === 'road' || next.type === 'street') pause();
+  closeRoads();
   selection = next;
   $('#configuration-panel').hidden = true;
   $('#configuration').setAttribute('aria-expanded', 'false');
@@ -117,7 +154,7 @@ function expandDetails(expanded) {
 
 async function reset(restart = false) {
   pause();
-  const body = restart ? { scenario_id: snapshot.scenario.id, period: snapshot.scenario.period } : { scenario_id: $('#scenario').value, period: $('#period').value };
+  const body = restart ? { scenario_id: snapshot.scenario.id, period: snapshot.scenario.period, fleet_size: snapshot.vehicles.length } : { scenario_id: $('#scenario').value, period: $('#period').value, fleet_size: Number($('#fleet-size').value) };
   if (await mutate('/api/reset', { ...body, algorithm: catalog.default_algorithm })) {
     $('#configuration-panel').hidden = true;
     $('#configuration').setAttribute('aria-expanded', 'false');
@@ -127,8 +164,8 @@ async function reset(restart = false) {
 }
 
 async function roadEvent(kind) {
-  if (selection?.type !== 'road') return;
-  const body = { kind, edge_ids: roadIds(snapshot.scenario, selection.id, bothDirections) };
+  if (!['street', 'road'].includes(selection?.type)) return;
+  const body = { kind, edge_ids: selection.type === 'street' ? selection.edgeIds : roadIds(snapshot.scenario, selection.id, bothDirections) };
   if (kind === 'traffic') {
     const input = $('#traffic-factor');
     if (!input.reportValidity()) return;
@@ -163,13 +200,13 @@ async function connect() {
 
 $('#play').addEventListener('click', () => { if (playing) pause(); else { playing = true; controls(); tick(); } });
 editor = new PointEditor({ map: () => map, algorithm: () => catalog.default_algorithm, pause, changed: controls, closePanels: () => {
-  $('#details-panel').hidden = true; $('#configuration-panel').hidden = true;
+  closeRoads(); $('#details-panel').hidden = true; $('#configuration-panel').hidden = true;
   $('#configuration').setAttribute('aria-expanded', 'false'); selection = null; map.focus(null);
 }, apply: async body => {
   try {
     const value = await request('/api/layout', body);
     accept(value, true);
-    catalog = { ...catalog, scenarios: [...catalog.scenarios.filter(s => s.id !== value.scenario.id), { id: value.scenario.id, title: value.scenario.title, period: value.scenario.period }] };
+    catalog = { ...catalog, scenarios: [...catalog.scenarios.filter(s => s.id !== value.scenario.id), { id: value.scenario.id, title: value.scenario.title, period: value.scenario.period, fleet_size: value.vehicles.length }] };
     announce('Locations applied. Start routes to dispatch the trucks.');
   } catch (error) {
     if (!error.status || error.status >= 500) fail(error);
@@ -179,21 +216,52 @@ editor = new PointEditor({ map: () => map, algorithm: () => catalog.default_algo
 $('#edit-points').addEventListener('click', () => { editor.open(snapshot); controls(); });
 $('#reset').addEventListener('click', () => reset(true));
 $('#plan-form').addEventListener('submit', event => { event.preventDefault(); reset(); });
-$('#scenario').addEventListener('change', () => { $('#period').value = catalog.scenarios.find(s => s.id === $('#scenario').value)?.period ?? snapshot.scenario.period; });
-$('#configuration').addEventListener('click', () => { pause(); const open = $('#configuration-panel').hidden; syncConfiguration(); $('#configuration-panel').hidden = !open; $('#configuration').setAttribute('aria-expanded', String(open)); $('#details-panel').hidden = true; selection = null; if (snapshot) render(); if (open) $('#scenario').focus(); });
+$('#scenario').addEventListener('change', () => {
+  const preset = catalog.scenarios.find(s => s.id === $('#scenario').value);
+  if (preset) { $('#period').value = preset.period; $('#fleet-size').value = preset.fleet_size; }
+});
+$('#configuration').addEventListener('click', () => { closeRoads(); pause(); const open = $('#configuration-panel').hidden; syncConfiguration(); $('#configuration-panel').hidden = !open; $('#configuration').setAttribute('aria-expanded', String(open)); $('#details-panel').hidden = true; selection = null; if (snapshot) render(); if (open) $('#scenario').focus(); });
 $('#close-configuration').addEventListener('click', () => { $('#configuration-panel').hidden = true; $('#configuration').setAttribute('aria-expanded', 'false'); $('#configuration').focus(); });
 $('#fleet').addEventListener('click', () => snapshot && select({ type: 'fleet' }));
 $('#timing').addEventListener('click', () => snapshot && select({ type: 'timing' }));
-$('#close-details').addEventListener('click', () => { $('#details-panel').hidden = true; selection = null; if (snapshot) render(); $('#fleet').focus(); });
+$('#close-details').addEventListener('click', () => {
+  const trigger = ['road', 'street'].includes(selection?.type) ? '#roads' : selection?.type === 'timing' ? '#timing' : '#fleet';
+  $('#details-panel').hidden = true;
+  selection = null;
+  if (snapshot) render();
+  $(trigger).focus();
+});
 $('#collapse-details').addEventListener('click', () => expandDetails($('#details-content').hidden));
 matchMedia('(min-width: 701px)').addEventListener('change', event => { if (event.matches) expandDetails(true); });
-$('#road-select').addEventListener('change', e => { if (e.target.value) select({ type: 'road', id: e.target.value }); });
+$('#roads').addEventListener('click', () => { if (snapshot) browseRoads(); });
+$('#close-roads').addEventListener('click', browseRoads);
+$('#road-search').addEventListener('input', listStreets);
+$('#street-list').addEventListener('click', e => {
+  const target = e.target.closest('[data-street]');
+  if (!target) return;
+  const street = streets.get(target.dataset.street);
+  select(street);
+  map?.fitStreet(street.edgeIds);
+  $('#close-details').focus();
+});
 $('#details-content').addEventListener('submit', event => { event.preventDefault(); if (event.target.id === 'traffic-form') roadEvent('traffic'); });
-$('#details-content').addEventListener('change', event => { if (event.target.id === 'both-directions') bothDirections = event.target.checked; });
+$('#details-content').addEventListener('change', event => {
+  if (event.target.id === 'both-directions') {
+    bothDirections = event.target.checked;
+    panel(snapshot, selection, bothDirections);
+    $('#both-directions').focus();
+  }
+  if (event.target.id === 'road-select' && event.target.value) select({ type: 'road', id: event.target.value });
+});
 $('#details-content').addEventListener('click', event => {
   const vehicle = event.target.closest('[data-vehicle]');
   if (vehicle) { select({ type: 'vehicle', id: vehicle.dataset.vehicle }); return; }
   const action = event.target.closest('[data-action]')?.dataset.action;
+  if (action === 'fleet-size') {
+    $('#configuration').click();
+    $('#fleet-size').focus();
+    return;
+  }
   if (action === 'edit-scooters') { editor.open(snapshot, selection.id); return; }
   if (action === 'close-road') roadEvent('close');
   if (action === 'open-road') roadEvent('open');
@@ -207,7 +275,7 @@ $('#tilt').addEventListener('click', event => { if (!map) return; const tilted =
 document.addEventListener('pointerdown', () => { document.documentElement.dataset.input = 'pointer'; }, true);
 document.addEventListener('keydown', () => { document.documentElement.dataset.input = 'keyboard'; }, true);
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
-document.addEventListener('keydown', event => { if (event.key === 'Escape') { if (editor.active) { if (!editor.saving) editor.close(); controls(); return; } pause(); selection = null; $('#details-panel').hidden = true; $('#configuration-panel').hidden = true; $('#configuration').setAttribute('aria-expanded', 'false'); if (snapshot) render(); } });
+document.addEventListener('keydown', event => { if (event.key === 'Escape') { if (editor.active) { if (!editor.saving) editor.close(); controls(); return; } pause(); if (!$('#roads-panel').hidden) { closeRoads(); $('#roads').focus(); } selection = null; $('#details-panel').hidden = true; $('#configuration-panel').hidden = true; $('#configuration').setAttribute('aria-expanded', 'false'); if (snapshot) render(); } });
 window.addEventListener('pagehide', event => { pause(); if (!event.persisted) map?.destroy(); });
 
 async function initializeMap() {

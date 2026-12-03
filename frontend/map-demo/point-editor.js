@@ -130,7 +130,7 @@ export class PointEditor {
 
   payload() {
     return { scenario_id: this.source.layout_base ?? this.source.id, algorithm: this.algorithm(), period: this.source.period,
-      points: this.points.map(({ id, longitude, latitude, available, target }) => ({ id, longitude, latitude, available, target })) };
+      fleet_size: this.source.trucks.length, points: this.points.map(({ id, longitude, latitude, available, target }) => ({ id, longitude, latitude, available, target })) };
   }
 
   queuePreview() {

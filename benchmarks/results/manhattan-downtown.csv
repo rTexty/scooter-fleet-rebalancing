@@ -1,0 +1,10 @@
+scenario_id,title,difficulty,period,algorithm,seed,valid,complete,deadline_ok,remaining,distance_km,makespan_minutes,runtime_ms,replan_ms,convergence_iterations,trace_records,route_stops
+manhattan_downtown,Downtown Manhattan,medium,daytime,greedy,11,True,True,True,0,20.00254738721114,20.32737718647675,104.396,0.0,1,767,19
+manhattan_downtown,Downtown Manhattan,medium,daytime,greedy,23,True,True,True,0,20.00254738721114,20.32737718647675,57.323542,0.0,1,767,19
+manhattan_downtown,Downtown Manhattan,medium,daytime,greedy,47,True,True,True,0,20.00254738721114,20.32737718647675,55.579167,0.0,1,767,19
+manhattan_downtown,Downtown Manhattan,medium,daytime,hill,11,True,True,True,0,19.113356505260164,37.28049065449957,58.97375,0.0,61,717,19
+manhattan_downtown,Downtown Manhattan,medium,daytime,hill,23,True,True,True,0,19.113356505260164,37.28049065449957,59.082792,0.0,61,717,19
+manhattan_downtown,Downtown Manhattan,medium,daytime,hill,47,True,True,True,0,19.113356505260164,37.28049065449957,58.575625,0.0,61,717,19
+manhattan_downtown,Downtown Manhattan,medium,daytime,anneal,11,True,True,True,0,19.751241169379686,29.81274450115479,53.1275,0.0,61,755,19
+manhattan_downtown,Downtown Manhattan,medium,daytime,anneal,23,True,True,True,0,20.00254738721114,20.32737718647675,54.139125,0.0,61,767,19
+manhattan_downtown,Downtown Manhattan,medium,daytime,anneal,47,True,True,True,0,20.00254738721114,20.32737718647675,54.070834,0.0,61,767,19

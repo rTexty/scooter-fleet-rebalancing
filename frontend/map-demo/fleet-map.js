@@ -51,7 +51,10 @@ export class FleetMap {
     const changed = this.snapshot?.scenario.id !== snapshot.scenario.id || this.snapshot?.scenario.layout_revision !== snapshot.scenario.layout_revision;
     this.snapshot = snapshot;
     this.selection = selection;
-    this.network = geographicNetwork(snapshot.scenario);
+    if (changed || !this.network) {
+      this.network = geographicNetwork(snapshot.scenario);
+      this.roads = [...this.network.edges.values()];
+    }
     this.paths = executedPaths(snapshot, this.network);
     this.planned = plannedPaths(snapshot, this.network);
     if (changed || !this.map.getSource('simulation-roads')) {
@@ -73,8 +76,10 @@ export class FleetMap {
     const { PathLayer, TripsLayer, ScatterplotLayer } = globalThis.deck;
     const s = this.snapshot, closed = new Set(s.closed), selection = this.selection;
     const selectedVan = ['vehicle', 'executed'].includes(selection?.type) ? selection.id : null;
+    const browsingRoads = selection?.type === 'roads';
+    const selectedEdges = new Set(selection?.type === 'street' ? selection.edgeIds : selection?.type === 'road' ? [selection.id] : []);
     const color = (d, alpha) => [...rgb(colorFor(s, d.truck_id)), selectedVan && selectedVan !== d.truck_id ? 35 : alpha];
-    const roads = [...this.network.edges.values()];
+    const roads = this.roads;
     const planned = this.draft ? this.draftPreview?.planned ?? [] : this.planned;
     const accessEdges = new Set((this.draft ?? []).map(p => p.access?.edge_id).filter(Boolean));
     const access = (this.draft ?? s.scenario.stations).filter(p => p.access).map(p => ({
@@ -83,8 +88,8 @@ export class FleetMap {
     }));
     const [west, south, east, north] = s.scenario.geography.bounds;
     this.overlay.setProps({ layers: [
-      new PathLayer({ id: 'roads', data: roads, getPath: d => d.path, getWidth: 9, widthUnits: 'pixels',
-        getColor: [180, 193, 205, 28], parameters: { depthCompare: 'always' } }),
+      new PathLayer({ id: 'roads', data: roads, getPath: d => d.path, getWidth: browsingRoads ? 3 : 2, widthUnits: 'pixels',
+        getColor: browsingRoads ? [150, 203, 222, 175] : [180, 193, 205, 58], parameters: { depthCompare: 'always' } }),
       new PathLayer({ id: 'draft-access-roads', data: this.draft ? roads.filter(e => accessEdges.has(e.id) || accessEdges.has(e.source_edge_id)) : [],
         getPath: d => d.path, getColor: [177, 201, 222, 150], getWidth: 3, widthUnits: 'pixels', capRounded: true, parameters: { depthCompare: 'always' } }),
       new PathLayer({ id: 'planned', data: planned, getPath: d => d.path, getColor: d => color(d, this.draft ? 230 : selectedVan ? 190 : 180),
@@ -96,7 +101,7 @@ export class FleetMap {
       new TripsLayer({ id: 'executed', data: this.draft ? [] : this.paths, getPath: d => d.path, getTimestamps: d => d.timestamps,
         getColor: d => color(d, 245), widthMinPixels: 4, opacity: .95, trailLength: 2, currentTime: minute, capRounded: true,
         updateTriggers: { getColor: selectedVan }, jointRounded: true, shadowEnabled: false, parameters: { depthCompare: 'always' } }),
-      new PathLayer({ id: 'selected', data: selection?.type === 'road' ? roads.filter(d => d.id === selection.id) : [],
+      new PathLayer({ id: 'selected', data: roads.filter(d => selectedEdges.has(d.id)),
         getPath: d => d.path, getColor: [255, 255, 255], widthMinPixels: 2, getWidth: 1, parameters: { depthCompare: 'always' } }),
       new PathLayer({ id: 'access-connections', data: access, getPath: d => d.path, getWidth: 1.5, widthUnits: 'pixels',
         getColor: [224, 232, 240, 180], getDashArray: [1, 3], extensions: [this.dashes], parameters: { depthCompare: 'always' } }),
@@ -228,6 +233,19 @@ export class FleetMap {
     this.frame = null;
     this.resolveAnimation?.(); this.resolveAnimation = null;
     if (this.snapshot) this.draw(this.snapshot.minute);
+  }
+
+  fitStreet(ids) {
+    if (!this.network) return;
+    const points = ids.flatMap(id => this.network.edges.get(id)?.path ?? []);
+    if (!points.length) return;
+    const xs = points.map(p => p[0]), ys = points.map(p => p[1]);
+    const mobile = innerWidth <= 700;
+    this.map.fitBounds([[Math.min(...xs), Math.min(...ys)], [Math.max(...xs), Math.max(...ys)]], {
+      padding: mobile ? { left: 36, right: 50, top: 100, bottom: Math.min(350, innerHeight * .42) }
+        : { left: 90, right: Math.min(470, innerWidth * .4), top: 70, bottom: 110 },
+      maxZoom: 17.5, duration: 0,
+    });
   }
 
   fit() {

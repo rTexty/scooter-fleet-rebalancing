@@ -64,6 +64,7 @@ try {
   const replayRewinds = replayTimes.flatMap((time, i) => i && time < replayTimes[i - 1] - 1e-8 ? [[replayTimes[i - 1], time]] : []);
   assert.deepEqual(replayRewinds, [], 'selection does not finish or rewind the current animation');
   await page.evaluate(() => { const fleet = inspectFleet(); fleet.select({ type: 'road', id: fleet.snapshot.vehicles.find(v => v.edge_id).edge_id }); });
+  await page.getByText('Traffic delay', { exact: true }).click();
   await page.locator('#play').click();
   await page.locator('#traffic-factor').fill('2.7');
   const editingAt = await page.evaluate(() => inspectFleet().snapshot.minute);

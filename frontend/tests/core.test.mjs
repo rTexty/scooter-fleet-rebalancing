@@ -40,6 +40,11 @@ test('closing an entered edge never changes the rendered current position', () =
   assert.equal(position.y, geometry.nodes.get('A').y);
   assert.deepEqual(roadIds(scenario, 'AB', true), ['AB', 'BA']);
   assert.deepEqual(roadIds(scenario, 'AB', false), ['AB']);
+  const streets = {edges: [
+    {id:'up', from:'a', to:'b', osm_way_id:'42'}, {id:'down', from:'b', to:'a', osm_way_id:'42'},
+    {id:'parallel', from:'b', to:'a', osm_way_id:'88'}
+  ]};
+  assert.deepEqual(roadIds(streets, 'up', true), ['up','down']);
 });
 
 test('motion crosses junctions instead of cutting a corner between snapshots', () => {

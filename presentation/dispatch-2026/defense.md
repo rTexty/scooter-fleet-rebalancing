@@ -24,10 +24,10 @@ From the repository root, start the geographic release.
 
     python3 frontend/map-demo/serve.py --backend . --port 58647
 
-1. Open http://127.0.0.1:58647/ in a WebGL2-capable browser. In **Plan settings**, select the two-van Lower Manhattan plan and **Morning**, then **Apply plan**. The first card shows the starting stock imbalance.
+1. Open http://127.0.0.1:58647/ in a WebGL2-capable browser. In **Plan settings**, select the two-van Lower Manhattan plan and **Morning**, then **Start new plan**. The first card shows the starting stock imbalance.
 2. Click **Start routes**, then **Pause** while the vans are moving. Under **Trucks**, select the first van to see its onboard stock and upcoming stops. The solid path records travel and the dashed path shows the remaining plan.
-3. Pick an upcoming road on the map or open **Plan settings → Road conditions** and select a section. Uncheck **Include reverse direction** for a one-way intervention, then **Close road**. Reopen it from the same panel if desired. A late click can leave the chosen section behind the van. In that case select another upcoming section.
-4. Resume at 4×. Open **Overview** and the actual route history. Check final stock and distance. Switch to slide 5 for a readable per-van ledger and to slide 6 for a matched open/closed comparison. The exact changed road, timing and magnitudes depend on when the presenter clicks.
+3. Pick an upcoming road on the map or open **Roads**, search a street name, and choose **Individual sections**. Uncheck **Include reverse direction** for a one-way intervention, then **Close section**. Reopen it from the same panel if desired. A late click can leave the chosen section behind the van. In that case select another upcoming section.
+4. Resume at 4×. Open **Overview** on the stock summary and use **Trucks → Route history** for actual service. Check final stock and distance. Switch to slide 5 for a readable per-van ledger and to slide 6 for a matched open/closed comparison. The exact changed road, timing and magnitudes depend on when the presenter clicks.
 
 To show the exact slide 6 experiment in a terminal, run:
 
