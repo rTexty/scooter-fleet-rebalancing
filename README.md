@@ -36,7 +36,10 @@ The release default pairs A* road search with hill climbing over a feasible tran
 
 | Material | Location |
 |---|---|
-| English slides and speaker notes | [Switchyard.PDF](presentation/Switchyard.PDF) · [timed demonstration and Q&A](presentation/defense.md) |
+| Current Lower Manhattan defense | [PDF](presentation/dispatch-2026/Switchyard.PDF) · [editable PowerPoint with notes](presentation/dispatch-2026/Switchyard.pptx) · [timed demo and Q&A](presentation/dispatch-2026/defense.md) |
+| Grading readiness | [Current audit against the Week 14 rubric](presentation/dispatch-2026/rubric.md) |
+| Geographic release evidence | [27 runs](presentation/dispatch-2026/evidence/manhattan-runs.csv) · [complete route sheets](presentation/dispatch-2026/evidence/manhattan-route-sheets.zip) · [rerun the Church Street incident](presentation/dispatch-2026/replay.py) |
+| Earlier schematic defense | [original slide deck](presentation/Switchyard.PDF) · [classic demonstration](presentation/defense.md) |
 | Offline fallback | [recorded junction replay](presentation/backup/junction.html) · [integrated captures](presentation/backup/) |
 | Original shareable benchmark | [standalone ZIP](benchmarks/switchyard-benchmarks.zip) · [schemas and instructions](benchmarks/README.md) |
 | Local benchmark outputs | [27 matched city runs](benchmarks/results/base/summary.csv) · [10 stress cases](benchmarks/results/stress/summary.csv) |
