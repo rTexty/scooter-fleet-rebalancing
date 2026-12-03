@@ -29,6 +29,17 @@
         ],
         "createdAt": "2026-12-02T16:01:12.460Z",
         "reason": "Release lead retained the locally rendered Helvetica stack used to verify table fit on all 14 projected slides."
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "frontend/index.html",
+          "frontend/map-demo/index.html",
+          "frontend/map-demo/sample.html"
+        ],
+        "createdAt": "2026-12-03T01:49:43.594Z",
+        "reason": "Release review: the detector matches the bundled MapLibre geolocation selector. None of these three pages enables GeolocateControl. Chromium found zero matching markers or pulse animations after each map loaded."
       }
     ]
   }
