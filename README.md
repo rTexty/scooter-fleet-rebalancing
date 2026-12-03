@@ -38,7 +38,7 @@ The release default pairs A* road search with hill climbing over a feasible tran
 |---|---|
 | Current Downtown Manhattan defense | [PDF](presentation/dispatch-2026/Switchyard.PDF) · [editable PowerPoint with notes](presentation/dispatch-2026/Switchyard.pptx) · [timed demo and Q&A](presentation/dispatch-2026/defense.md) |
 | Grading readiness | [Current audit against the Week 14 rubric](presentation/dispatch-2026/rubric.md) |
-| Downtown release evidence | [9 runs](benchmarks/results/manhattan-downtown.csv) · [complete route sheets](presentation/dispatch-2026/evidence/downtown-route-sheets.zip) · [rerun the Liberty Street closure and fleet-size experiment](presentation/dispatch-2026/downtown_replay.py) |
+| Downtown release evidence | [Live dispatch trace and economy control](presentation/dispatch-2026/evidence/downtown-defense.json) · [9 economy-mode runs](benchmarks/results/manhattan-downtown.csv) · [economy route sheets](presentation/dispatch-2026/evidence/downtown-route-sheets.zip) · [rerun the Liberty Street closure and fleet-size experiment](presentation/dispatch-2026/downtown_replay.py) |
 | Original geographic benchmarks | [27 runs](presentation/dispatch-2026/evidence/manhattan-runs.csv) · [complete route sheets](presentation/dispatch-2026/evidence/manhattan-route-sheets.zip) · [rerun the Church Street incident](presentation/dispatch-2026/replay.py) |
 | Earlier schematic defense | [original slide deck](presentation/Switchyard.PDF) · [classic demonstration](presentation/defense.md) |
 | Offline fallback | [recorded junction replay](presentation/backup/junction.html) · [integrated captures](presentation/backup/) |
@@ -69,7 +69,7 @@ Browser QA and PDF regeneration use Node and Playwright with Chromium. Install P
     python3 scripts/defense_replay.py
     python3 presentation/build.py --browser /path/to/chromium
 
-The checked-in PDF and backup replay open directly. For submission, copy presentation/team.example.json to presentation/team.json, enter the team's verified name, contributions and GitLab URL, rebuild, and name the submitted PDF after the team. Keep individual email addresses out of the public repository.
+The commands above regenerate the earlier schematic defense. For the current Downtown defense, enter the verified team name, contributions and course GitLab URL on slide 12 of the [editable deck](presentation/dispatch-2026/Switchyard.pptx), then export it as `TeamName.PDF`. The checked-in PDF and backup replay open directly.
 
 ## Limits
 

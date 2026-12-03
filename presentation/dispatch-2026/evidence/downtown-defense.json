@@ -7,36 +7,4897 @@
   "required": 54,
   "fleet": {
     "2": {
-      "distance_km": 19.915430545280795,
-      "makespan_minutes": 27.59114562182869,
+      "distance_km": 19.219343737620424,
+      "makespan_minutes": 26.108886476186523,
       "remaining": 0,
       "delivered": 54,
       "serving_vans": 2
     },
     "3": {
-      "distance_km": 19.113356505260164,
-      "makespan_minutes": 37.28049065449957,
+      "distance_km": 20.832628049583732,
+      "makespan_minutes": 19.134709428465058,
       "remaining": 0,
       "delivered": 54,
-      "serving_vans": 2
+      "serving_vans": 3
     },
     "5": {
-      "distance_km": 16.504818685118288,
-      "makespan_minutes": 15.894750778841365,
+      "distance_km": 17.778473496499323,
+      "makespan_minutes": 11.735492821726941,
       "remaining": 0,
       "delivered": 54,
-      "serving_vans": 4
+      "serving_vans": 5
     },
     "12": {
-      "distance_km": 17.77859783552627,
-      "makespan_minutes": 25.1385547713015,
+      "distance_km": 16.68411915902101,
+      "makespan_minutes": 9.875605321536774,
       "remaining": 0,
       "delivered": 54,
-      "serving_vans": 4
+      "serving_vans": 6
     }
   },
+  "mode_live": "workload-balanced",
+  "economy_control": {
+    "distance_km": 19.113356505260164,
+    "makespan_minutes": 37.28049065449957,
+    "remaining": 0,
+    "delivered": 54,
+    "serving_vans": 2
+  },
+  "open_road_trace": [
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w129834316_3_0",
+      "minute": 0.0
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w825365735_6_0",
+      "minute": 0.0
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1238431052_3_1",
+      "minute": 0.0
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w129834316_3_0",
+      "minute": 0.09371415759856787
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w5673628_9_0",
+      "minute": 0.09371415759856787
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w825365735_6_0",
+      "minute": 0.1172544659418714
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1091399056_9_0",
+      "minute": 0.1172544659418714
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1091399056_9_0",
+      "minute": 0.1909394577052734
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w195743137_6_0",
+      "minute": 0.1909394577052734
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1238431052_3_1",
+      "minute": 0.23273641620510443
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1329888403_2_1",
+      "minute": 0.23273641620510443
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w195743137_6_0",
+      "minute": 0.3070229731154097
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w256902827_6_0",
+      "minute": 0.3070229731154097
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w5673628_9_0",
+      "minute": 0.321935400604218
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1032502937_3_0",
+      "minute": 0.321935400604218
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1329888403_2_1",
+      "minute": 0.3768128255248492
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1332816547_1_1",
+      "minute": 0.3768128255248492
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1032502937_3_0",
+      "minute": 0.41286421862134803
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w588157329_8_0",
+      "minute": 0.41286421862134803
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1332816547_1_1",
+      "minute": 0.4835638008250408
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w5671717_1_1",
+      "minute": 0.4835638008250408
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w5671717_1_1",
+      "minute": 0.525275091274706
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w420890077_3_1",
+      "minute": 0.525275091274706
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w588157329_8_0",
+      "minute": 0.53704625103936
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1052686445_3_0",
+      "minute": 0.53704625103936
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1052686445_3_0",
+      "minute": 0.6022003688298172
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w460624365_6_0",
+      "minute": 0.6022003688298172
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w420890077_3_1",
+      "minute": 0.6840748468381338
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w420890074_2_1",
+      "minute": 0.6840748468381338
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w256902827_6_0",
+      "minute": 0.7631233332461602
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w5672973_13_0",
+      "minute": 0.7631233332461602
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w460624365_6_0",
+      "minute": 0.7692065838598329
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1532506409_5_0",
+      "minute": 0.7692065838598329
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w420890074_2_1",
+      "minute": 0.8034202073010558
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w496990645_1_0",
+      "minute": 0.8034202073010558
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w496990645_1_0",
+      "minute": 0.8496540244829356
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w414744944_3_0",
+      "minute": 0.8496540244829356
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w414744944_3_0",
+      "minute": 0.9596534959401424
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w630828599_1_0",
+      "minute": 0.9596534959401424
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1532506409_5_0",
+      "minute": 0.9838176688264566
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1532510272_3_0",
+      "minute": 0.9838176688264566
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w630828599_1_0",
+      "minute": 1.004059936017483
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w524361790_3_1",
+      "minute": 1.004059936017483
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w5672973_13_0",
+      "minute": 1.0140076231165174
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1131052144_1_0",
+      "minute": 1.0140076231165174
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1131052144_1_0",
+      "minute": 1.035128642354827
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1335365216_2_0",
+      "minute": 1.035128642354827
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w524361790_3_1",
+      "minute": 1.0455615749641807
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w194923778_3_0",
+      "minute": 1.0455615749641807
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1335365216_2_0",
+      "minute": 1.10292443721595
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1089573084_3_0",
+      "minute": 1.10292443721595
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w194923778_3_0",
+      "minute": 1.149680442948149
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1329547278_1_0",
+      "minute": 1.149680442948149
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1532510272_3_0",
+      "minute": 1.1544076356456974
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w5672377_4_0",
+      "minute": 1.1544076356456974
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1329547278_1_0",
+      "minute": 1.1951280182654194
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1135361330_2_0",
+      "minute": 1.1951280182654194
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1089573084_3_0",
+      "minute": 1.3107852240386104
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1032502934_4_0",
+      "minute": 1.3107852240386104
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1135361330_2_0",
+      "minute": 1.3159618287194874
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1333741754_3_0",
+      "minute": 1.3159618287194874
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w5672377_4_0",
+      "minute": 1.3278239946571349
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w5673530_10_0",
+      "minute": 1.3278239946571349
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1333741754_3_0",
+      "minute": 1.4331711259308004
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w438366913_2_0",
+      "minute": 1.4331711259308004
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1032502934_4_0",
+      "minute": 1.4955594821996288
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1335365693_2_0",
+      "minute": 1.4955594821996288
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w438366913_2_0",
+      "minute": 1.5784606581090495
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1333741753_1_0",
+      "minute": 1.5784606581090495
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1335365693_2_0",
+      "minute": 1.5885501404285176
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1032502935_2_0",
+      "minute": 1.5885501404285176
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1333741753_1_0",
+      "minute": 1.6165207114743554
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1410480703_1_0",
+      "minute": 1.6165207114743554
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1410480703_1_0",
+      "minute": 1.6319096225055205
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1410480704_1_0",
+      "minute": 1.6319096225055205
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1410480704_1_0",
+      "minute": 1.6520630523195785
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w525038147_2_0",
+      "minute": 1.6520630523195785
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w5673530_10_0",
+      "minute": 1.7144698505349845
+    },
+    {
+      "type": "service",
+      "truck_id": "van_01",
+      "station_id": "old_town",
+      "pickup": 10,
+      "drop": 0,
+      "minute": 1.7144698505349845,
+      "id": "svc-1"
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1416936035_2_0",
+      "minute": 1.7144698505349845
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1032502935_2_0",
+      "minute": 1.7306781221394716
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1032502937_3_0",
+      "minute": 1.7306781221394716
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1416936035_2_0",
+      "minute": 1.7493989854597038
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w46116326_7_0",
+      "minute": 1.7493989854597038
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1032502937_3_0",
+      "minute": 1.8216069401566017
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1032502936_8_0",
+      "minute": 1.8216069401566017
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w46116326_7_0",
+      "minute": 1.8260560794663114
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1158491835_1_0",
+      "minute": 1.8260560794663114
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w525038147_2_0",
+      "minute": 1.835229612426279
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1410480705_1_0",
+      "minute": 1.835229612426279
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1410480705_1_0",
+      "minute": 1.8634114434797455
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w496978219_2_0",
+      "minute": 1.8634114434797455
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1158491835_1_0",
+      "minute": 1.889169990735421
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w455501322_2_0",
+      "minute": 1.889169990735421
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w496978219_2_0",
+      "minute": 2.0099327045695476
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1335332353_2_0",
+      "minute": 2.0099327045695476
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1032502936_8_0",
+      "minute": 2.056586619126799
+    },
+    {
+      "type": "service",
+      "truck_id": "van_02",
+      "station_id": "river_terminal",
+      "pickup": 10,
+      "drop": 0,
+      "minute": 2.056586619126799,
+      "id": "svc-2"
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w129834316_3_0",
+      "minute": 2.056586619126799
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w455501322_2_0",
+      "minute": 2.120815473053423
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w5671587_6_0",
+      "minute": 2.120815473053423
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1335332353_2_0",
+      "minute": 2.138695276177917
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w525658419_2_0",
+      "minute": 2.138695276177917
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w129834316_3_0",
+      "minute": 2.150300776725367
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w5673628_9_0",
+      "minute": 2.150300776725367
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w5671587_6_0",
+      "minute": 2.3374952453213416
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1334212776_2_0",
+      "minute": 2.3374952453213416
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w525658419_2_0",
+      "minute": 2.345888077526165
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w525656852_2_0",
+      "minute": 2.345888077526165
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w5673628_9_0",
+      "minute": 2.378522019731017
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1032502937_3_0",
+      "minute": 2.378522019731017
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1334212776_2_0",
+      "minute": 2.388322540943205
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1334212775_4_0",
+      "minute": 2.388322540943205
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w525656852_2_0",
+      "minute": 2.446675206490467
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w525656847_4_0",
+      "minute": 2.446675206490467
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1334212775_4_0",
+      "minute": 2.4573428010876803
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w520532096_13_0",
+      "minute": 2.4573428010876803
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1032502937_3_0",
+      "minute": 2.469450837748147
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w588157329_8_0",
+      "minute": 2.469450837748147
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w588157329_8_0",
+      "minute": 2.593632870166159
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1126410242_2_1",
+      "minute": 2.593632870166159
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1126410242_2_1",
+      "minute": 2.6119864224889904
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w460624363_2_0",
+      "minute": 2.6119864224889904
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w520532096_13_0",
+      "minute": 2.655165624530882
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w5671593_3_0",
+      "minute": 2.655165624530882
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w525656847_4_0",
+      "minute": 2.6717847661666734
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w46154338_4_0",
+      "minute": 2.6717847661666734
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w5671593_3_0",
+      "minute": 2.7433439984726298
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1413160368_3_0",
+      "minute": 2.7433439984726298
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1413160368_3_0",
+      "minute": 2.8663875415649156
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w526503346_3_0",
+      "minute": 2.8663875415649156
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w46154338_4_0",
+      "minute": 2.8748093404263733
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1151034558_9_0",
+      "minute": 2.8748093404263733
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w460624363_2_0",
+      "minute": 2.879259507550173
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1127576633_5_0",
+      "minute": 2.879259507550173
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w526503346_3_0",
+      "minute": 3.003938642827125
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w524363437_2_0",
+      "minute": 3.003938642827125
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1151034558_9_0",
+      "minute": 3.064017003216351
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w812939218_3_0",
+      "minute": 3.064017003216351
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w524363437_2_0",
+      "minute": 3.0687482844054546
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w524363437_3_0",
+      "minute": 3.0687482844054546
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w812939218_3_0",
+      "minute": 3.100865889176297
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w812939218_10_0",
+      "minute": 3.100865889176297
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1127576633_5_0",
+      "minute": 3.1932977276585617
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1335028181_4_0",
+      "minute": 3.1932977276585617
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w524363437_3_0",
+      "minute": 3.1983057863856224
+    },
+    {
+      "type": "service",
+      "truck_id": "van_01",
+      "station_id": "east_business",
+      "pickup": 0,
+      "drop": 2,
+      "minute": 3.1983057863856224,
+      "id": "svc-3"
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w414743582_3_0",
+      "minute": 3.1983057863856224
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w812939218_10_0",
+      "minute": 3.3694657647736954
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1151036495_3_0",
+      "minute": 3.3694657647736954
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w414743582_3_0",
+      "minute": 3.449942904406694
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1329395987_1_0",
+      "minute": 3.449942904406694
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1329395987_1_0",
+      "minute": 3.514147999086011
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1329395988_2_0",
+      "minute": 3.514147999086011
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1151036495_3_0",
+      "minute": 3.522440985167816
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1151036496_4_0",
+      "minute": 3.522440985167816
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1335028181_4_0",
+      "minute": 3.5577488080543556
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w46160330_6_0",
+      "minute": 3.5577488080543556
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1329395988_2_0",
+      "minute": 3.6228017495990503
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1333735828_3_0",
+      "minute": 3.6228017495990503
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1151036496_4_0",
+      "minute": 3.6891559660448467
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w847944398_5_0",
+      "minute": 3.6891559660448467
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w46160330_6_0",
+      "minute": 3.7931505161389616
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w525656841_3_1",
+      "minute": 3.7931505161389616
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w847944398_5_0",
+      "minute": 3.8822383714477375
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1333503214_4_0",
+      "minute": 3.8822383714477375
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1333735828_3_0",
+      "minute": 3.9040062206136694
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w5670703_4_0",
+      "minute": 3.9040062206136694
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1333503214_4_0",
+      "minute": 3.9940698404308494
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w536919687_5_0",
+      "minute": 3.9940698404308494
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w525656841_3_1",
+      "minute": 4.006654818211356
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w525656842_3_1",
+      "minute": 4.006654818211356
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w5670703_4_0",
+      "minute": 4.048175576699953
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1226764973_3_0",
+      "minute": 4.048175576699953
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1226764973_3_0",
+      "minute": 4.0617241736878595
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1333737679_2_0",
+      "minute": 4.0617241736878595
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1333737679_2_0",
+      "minute": 4.080721991775282
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w46154332_3_0",
+      "minute": 4.080721991775282
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w536919687_5_0",
+      "minute": 4.111199321875276
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1184516019_2_0",
+      "minute": 4.111199321875276
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1184516019_2_0",
+      "minute": 4.1427566861477505
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w388316170_4_0",
+      "minute": 4.1427566861477505
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w525656842_3_1",
+      "minute": 4.250921736198703
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1334979453_4_1",
+      "minute": 4.250921736198703
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w388316170_4_0",
+      "minute": 4.275084842216188
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w277201110_2_0",
+      "minute": 4.275084842216188
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w46154332_3_0",
+      "minute": 4.315120563247783
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w5670168_8_0",
+      "minute": 4.315120563247783
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w277201110_2_0",
+      "minute": 4.340609524690574
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w37890350_4_0",
+      "minute": 4.340609524690574
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1334979453_4_1",
+      "minute": 4.4052008874739315
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w5672550_3_1",
+      "minute": 4.4052008874739315
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w5670168_8_0",
+      "minute": 4.470358058195915
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w39956205_3_0",
+      "minute": 4.470358058195915
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w37890350_4_0",
+      "minute": 4.562825951826736
+    },
+    {
+      "type": "service",
+      "truck_id": "van_03",
+      "station_id": "south_homes",
+      "pickup": 10,
+      "drop": 0,
+      "minute": 4.562825951826736,
+      "id": "svc-4"
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w388281632_10_0",
+      "minute": 4.562825951826736
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w5672550_3_1",
+      "minute": 4.574631634022819
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1334979452_2_1",
+      "minute": 4.574631634022819
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1334979452_2_1",
+      "minute": 4.64759112137994
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w226193929_6_0",
+      "minute": 4.64759112137994
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w39956205_3_0",
+      "minute": 4.663800174670888
+    },
+    {
+      "type": "service",
+      "truck_id": "van_01",
+      "station_id": "stadium_gate",
+      "pickup": 0,
+      "drop": 5,
+      "minute": 4.663800174670888,
+      "id": "svc-5"
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1226764931_1_0",
+      "minute": 4.663800174670888
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1226764931_1_0",
+      "minute": 4.687979010786543
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1135361330_2_1",
+      "minute": 4.687979010786543
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1135361330_2_1",
+      "minute": 4.808812821240611
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1329547278_1_1",
+      "minute": 4.808812821240611
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1329547278_1_1",
+      "minute": 4.854260396557882
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w194923778_3_1",
+      "minute": 4.854260396557882
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w226193929_6_0",
+      "minute": 4.904676702914812
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w226193929_10_0",
+      "minute": 4.904676702914812
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w388281632_10_0",
+      "minute": 4.919133270729067
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w388281631_8_0",
+      "minute": 4.919133270729067
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w194923778_3_1",
+      "minute": 4.95837926454185
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w524361790_3_0",
+      "minute": 4.95837926454185
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w524361790_3_0",
+      "minute": 4.999880903488547
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w630828599_1_1",
+      "minute": 4.999880903488547
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w630828599_1_1",
+      "minute": 5.0442873435658875
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w414744944_3_1",
+      "minute": 5.0442873435658875
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w388281631_8_0",
+      "minute": 5.109918635743377
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1127572732_6_0",
+      "minute": 5.109918635743377
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w226193929_10_0",
+      "minute": 5.124552166912017
+    },
+    {
+      "type": "service",
+      "truck_id": "van_02",
+      "station_id": "hospital_hill",
+      "pickup": 0,
+      "drop": 7,
+      "minute": 5.124552166912017,
+      "id": "svc-6"
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1133806010_3_0",
+      "minute": 5.124552166912017
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w414744944_3_1",
+      "minute": 5.154286815023094
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w496990645_1_1",
+      "minute": 5.154286815023094
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w496990645_1_1",
+      "minute": 5.200520632204974
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w420890074_2_0",
+      "minute": 5.200520632204974
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1127572732_6_0",
+      "minute": 5.300264694105688
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1127572723_5_0",
+      "minute": 5.300264694105688
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w420890074_2_0",
+      "minute": 5.3198659926678955
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w420890077_3_0",
+      "minute": 5.3198659926678955
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1133806010_3_0",
+      "minute": 5.348925276778081
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w5673035_3_0",
+      "minute": 5.348925276778081
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w420890077_3_0",
+      "minute": 5.4786657482313235
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w5671717_1_0",
+      "minute": 5.4786657482313235
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1127572723_5_0",
+      "minute": 5.50571712260847
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w526839039_5_0",
+      "minute": 5.50571712260847
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w5671717_1_0",
+      "minute": 5.520377038680989
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1332816547_1_0",
+      "minute": 5.520377038680989
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w5673035_3_0",
+      "minute": 5.52740750319473
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w388284037_3_0",
+      "minute": 5.52740750319473
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1332816547_1_0",
+      "minute": 5.627128013981181
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1329888403_2_0",
+      "minute": 5.627128013981181
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w526839039_5_0",
+      "minute": 5.657484049915928
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w526839039_8_0",
+      "minute": 5.657484049915928
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w388284037_3_0",
+      "minute": 5.684406612314906
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w46154300_4_0",
+      "minute": 5.684406612314906
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1329888403_2_0",
+      "minute": 5.771204423300925
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1333438296_3_0",
+      "minute": 5.771204423300925
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w526839039_8_0",
+      "minute": 5.787630725214166
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1127573674_5_0",
+      "minute": 5.787630725214166
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1333438296_3_0",
+      "minute": 5.86069727598764
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1333438295_1_0",
+      "minute": 5.86069727598764
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1127573674_5_0",
+      "minute": 5.886907841526398
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1334175266_2_0",
+      "minute": 5.886907841526398
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1333438295_1_0",
+      "minute": 5.925311548696874
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1333438297_2_0",
+      "minute": 5.925311548696874
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w46154300_4_0",
+      "minute": 5.966633345223104
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w46154300_6_0",
+      "minute": 5.966633345223104
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w46154300_6_0",
+      "minute": 6.0107887130776785
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w39956205_3_0",
+      "minute": 6.0107887130776785
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1334175266_2_0",
+      "minute": 6.016785714640188
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1127573855_4_0",
+      "minute": 6.016785714640188
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1333438297_2_0",
+      "minute": 6.058428209366049
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1537653343_2_0",
+      "minute": 6.058428209366049
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1537653343_2_0",
+      "minute": 6.11197293051157
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w42786502_4_0",
+      "minute": 6.11197293051157
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1127573855_4_0",
+      "minute": 6.155301054821803
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w526839040_3_0",
+      "minute": 6.155301054821803
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w39956205_3_0",
+      "minute": 6.204230829552651
+    },
+    {
+      "type": "service",
+      "truck_id": "van_02",
+      "station_id": "stadium_gate",
+      "pickup": 0,
+      "drop": 3,
+      "minute": 6.204230829552651,
+      "id": "svc-7"
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1226764931_1_0",
+      "minute": 6.204230829552651
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1226764931_1_0",
+      "minute": 6.228409665668306
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1333741754_3_0",
+      "minute": 6.228409665668306
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w42786502_4_0",
+      "minute": 6.322243067385365
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w414751458_4_0",
+      "minute": 6.322243067385365
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1333741754_3_0",
+      "minute": 6.34561896287962
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w438366913_2_0",
+      "minute": 6.34561896287962
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w414751458_4_0",
+      "minute": 6.406905775407877
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w438901945_1_0",
+      "minute": 6.406905775407877
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w438901945_1_0",
+      "minute": 6.446343265145104
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1135342273_3_0",
+      "minute": 6.446343265145104
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w526839040_3_0",
+      "minute": 6.474266437658683
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1151033361_3_0",
+      "minute": 6.474266437658683
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w438366913_2_0",
+      "minute": 6.490908495057869
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1333741753_1_0",
+      "minute": 6.490908495057869
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1333741753_1_0",
+      "minute": 6.528968548423174
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1410480703_1_0",
+      "minute": 6.528968548423174
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1410480703_1_0",
+      "minute": 6.544357459454339
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1410480704_1_0",
+      "minute": 6.544357459454339
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1135342273_3_0",
+      "minute": 6.561156197371225
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1329887723_1_0",
+      "minute": 6.561156197371225
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1410480704_1_0",
+      "minute": 6.564510889268397
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w525038147_2_0",
+      "minute": 6.564510889268397
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1151033361_3_0",
+      "minute": 6.602466631469454
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w388167519_5_0",
+      "minute": 6.602466631469454
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1329887723_1_0",
+      "minute": 6.656135750092519
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1329583056_1_0",
+      "minute": 6.656135750092519
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1329583056_1_0",
+      "minute": 6.689264427544386
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1534922300_2_0",
+      "minute": 6.689264427544386
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w525038147_2_0",
+      "minute": 6.7476774493750975
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1410480705_1_0",
+      "minute": 6.7476774493750975
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1534922300_2_0",
+      "minute": 6.766776329032461
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1534922299_1_0",
+      "minute": 6.766776329032461
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1410480705_1_0",
+      "minute": 6.7758592804285644
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w496978219_2_0",
+      "minute": 6.7758592804285644
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1534922299_1_0",
+      "minute": 6.8593555176244045
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1135342275_2_0",
+      "minute": 6.8593555176244045
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w388167519_5_0",
+      "minute": 6.864940557765561
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w480682392_8_1",
+      "minute": 6.864940557765561
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w496978219_2_0",
+      "minute": 6.922380541518367
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1335332353_2_0",
+      "minute": 6.922380541518367
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1135342275_2_0",
+      "minute": 6.939062680399857
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w414751576_6_0",
+      "minute": 6.939062680399857
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w480682392_8_1",
+      "minute": 6.964677132575307
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w480682392_5_1",
+      "minute": 6.964677132575307
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1335332353_2_0",
+      "minute": 7.051143113126736
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w525658419_2_0",
+      "minute": 7.051143113126736
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w480682392_5_1",
+      "minute": 7.1654845604019535
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w480682391_3_1",
+      "minute": 7.1654845604019535
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w525658419_2_0",
+      "minute": 7.2583359144749835
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w525656852_2_0",
+      "minute": 7.2583359144749835
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w480682391_3_1",
+      "minute": 7.312072545707856
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1410428192_1_1",
+      "minute": 7.312072545707856
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1410428192_1_1",
+      "minute": 7.323294452684842
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w5673591_6_0",
+      "minute": 7.323294452684842
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w525656852_2_0",
+      "minute": 7.359123043439285
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w525656847_4_0",
+      "minute": 7.359123043439285
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w414751576_6_0",
+      "minute": 7.364650046083099
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w194923798_3_1",
+      "minute": 7.364650046083099
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w5673591_6_0",
+      "minute": 7.4341839171243125
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w524363437_3_0",
+      "minute": 7.4341839171243125
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w194923798_3_1",
+      "minute": 7.490712053860978
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1135342276_3_0",
+      "minute": 7.490712053860978
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w524363437_3_0",
+      "minute": 7.56374141910448
+    },
+    {
+      "type": "service",
+      "truck_id": "van_03",
+      "station_id": "east_business",
+      "pickup": 0,
+      "drop": 10,
+      "minute": 7.56374141910448,
+      "id": "svc-8"
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w414743429_9_0",
+      "minute": 7.56374141910448
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w525656847_4_0",
+      "minute": 7.584232603115492
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w46154338_4_0",
+      "minute": 7.584232603115492
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1135342276_3_0",
+      "minute": 7.6112213822665025
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w194923776_9_0",
+      "minute": 7.6112213822665025
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w414743429_9_0",
+      "minute": 7.770247883988999
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w46160244_6_0",
+      "minute": 7.770247883988999
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w46154338_4_0",
+      "minute": 7.787257177375192
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1151034558_9_0",
+      "minute": 7.787257177375192
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w194923776_9_0",
+      "minute": 7.868730799921765
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1135342278_1_0",
+      "minute": 7.868730799921765
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w46160244_6_0",
+      "minute": 7.8868031660023705
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1410428192_1_0",
+      "minute": 7.8868031660023705
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1410428192_1_0",
+      "minute": 7.898025072979356
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w480682391_3_0",
+      "minute": 7.898025072979356
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1151034558_9_0",
+      "minute": 7.976464840165169
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w812939218_3_0",
+      "minute": 7.976464840165169
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1135342278_1_0",
+      "minute": 7.9769749539366925
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1030282418_3_0",
+      "minute": 7.9769749539366925
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w812939218_3_0",
+      "minute": 8.013313726125116
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w812939218_10_0",
+      "minute": 8.013313726125116
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w480682391_3_0",
+      "minute": 8.04461305828526
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w480682392_5_0",
+      "minute": 8.04461305828526
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1030282418_3_0",
+      "minute": 8.052749473369964
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w46332307_3_0",
+      "minute": 8.052749473369964
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w46332307_3_0",
+      "minute": 8.151229295107381
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w5671172_14_0",
+      "minute": 8.151229295107381
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w480682392_5_0",
+      "minute": 8.245420486111906
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1330616921_2_0",
+      "minute": 8.245420486111906
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w812939218_10_0",
+      "minute": 8.281913601722515
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1151036495_3_0",
+      "minute": 8.281913601722515
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w5671172_14_0",
+      "minute": 8.369004833364945
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1330579541_2_0",
+      "minute": 8.369004833364945
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1151036495_3_0",
+      "minute": 8.434888822116635
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1151036496_4_0",
+      "minute": 8.434888822116635
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1330579541_2_0",
+      "minute": 8.452088530288187
+    },
+    {
+      "type": "service",
+      "truck_id": "van_01",
+      "station_id": "north_market",
+      "pickup": 0,
+      "drop": 3,
+      "minute": 8.452088530288187,
+      "id": "svc-9"
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w421825694_3_0",
+      "minute": 8.452088530288187
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1330616921_2_0",
+      "minute": 8.462702294939076
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w40879221_3_0",
+      "minute": 8.462702294939076
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w40879221_3_0",
+      "minute": 8.531479157707285
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w5673038_3_0",
+      "minute": 8.531479157707285
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w421825694_3_0",
+      "minute": 8.57392953124054
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w194923798_3_1",
+      "minute": 8.57392953124054
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1151036496_4_0",
+      "minute": 8.601603802993667
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w847944398_5_0",
+      "minute": 8.601603802993667
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w5673038_3_0",
+      "minute": 8.691335578788404
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1330616920_3_0",
+      "minute": 8.691335578788404
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w194923798_3_1",
+      "minute": 8.699991539018418
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1135342276_3_0",
+      "minute": 8.699991539018418
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w847944398_5_0",
+      "minute": 8.794686208396557
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1333503214_4_0",
+      "minute": 8.794686208396557
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1135342276_3_0",
+      "minute": 8.820500867423943
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1135342277_3_1",
+      "minute": 8.820500867423943
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1330616920_3_0",
+      "minute": 8.842011248334465
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w46160153_4_0",
+      "minute": 8.842011248334465
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1333503214_4_0",
+      "minute": 8.90651767737967
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w536919687_5_0",
+      "minute": 8.90651767737967
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1135342277_3_1",
+      "minute": 8.933183028226534
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w256902831_7_1",
+      "minute": 8.933183028226534
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w46160153_4_0",
+      "minute": 9.019695124898172
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w455501315_1_0",
+      "minute": 9.019695124898172
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w536919687_5_0",
+      "minute": 9.023647158824096
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1184516019_2_0",
+      "minute": 9.023647158824096
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1184516019_2_0",
+      "minute": 9.05520452309657
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w388316170_4_0",
+      "minute": 9.05520452309657
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w455501315_1_0",
+      "minute": 9.05577622104744
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w413056164_3_0",
+      "minute": 9.05577622104744
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w413056164_3_0",
+      "minute": 9.170482033974066
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w672746385_5_0",
+      "minute": 9.170482033974066
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w388316170_4_0",
+      "minute": 9.187532679165008
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w277201110_2_0",
+      "minute": 9.187532679165008
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w256902831_7_1",
+      "minute": 9.215729563309225
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w256902830_6_0",
+      "minute": 9.215729563309225
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w672746385_5_0",
+      "minute": 9.24115351075383
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w194923759_3_0",
+      "minute": 9.24115351075383
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w277201110_2_0",
+      "minute": 9.253057361639394
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w37890350_4_0",
+      "minute": 9.253057361639394
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w194923759_3_0",
+      "minute": 9.310807574380231
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1190239185_2_0",
+      "minute": 9.310807574380231
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1190239185_2_0",
+      "minute": 9.34187927820271
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w388318981_3_0",
+      "minute": 9.34187927820271
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w256902830_6_0",
+      "minute": 9.404694952435522
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w256902830_10_0",
+      "minute": 9.404694952435522
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w37890350_4_0",
+      "minute": 9.475273788775556
+    },
+    {
+      "type": "service",
+      "truck_id": "van_02",
+      "station_id": "south_homes",
+      "pickup": 2,
+      "drop": 0,
+      "minute": 9.475273788775556,
+      "id": "svc-10"
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w388281632_10_0",
+      "minute": 9.475273788775556
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w388318981_3_0",
+      "minute": 9.482493572296567
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w974294810_2_0",
+      "minute": 9.482493572296567
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w974294810_2_0",
+      "minute": 9.553682226342005
+    },
+    {
+      "type": "service",
+      "truck_id": "van_03",
+      "station_id": "old_town",
+      "pickup": 4,
+      "drop": 0,
+      "minute": 9.553682226342005,
+      "id": "svc-11"
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w222299275_9_0",
+      "minute": 9.553682226342005
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w256902830_10_0",
+      "minute": 9.58917954284296
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w496982627_4_0",
+      "minute": 9.58917954284296
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w222299275_9_0",
+      "minute": 9.730745584853903
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w835694479_4_0",
+      "minute": 9.730745584853903
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w496982627_4_0",
+      "minute": 9.784697704431423
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1330593111_2_0",
+      "minute": 9.784697704431423
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w388281632_10_0",
+      "minute": 9.831581107677888
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w388281631_8_0",
+      "minute": 9.831581107677888
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1330593111_2_0",
+      "minute": 9.834604199262639
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w420810619_2_0",
+      "minute": 9.834604199262639
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w835694479_4_0",
+      "minute": 9.898845604394221
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1158491836_3_0",
+      "minute": 9.898845604394221
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1158491836_3_0",
+      "minute": 9.932463606537368
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w837943499_5_0",
+      "minute": 9.932463606537368
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w420810619_2_0",
+      "minute": 9.96248050830676
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w196116979_7_0",
+      "minute": 9.96248050830676
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w388281631_8_0",
+      "minute": 10.022366472692196
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1127572732_6_0",
+      "minute": 10.022366472692196
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w837943499_5_0",
+      "minute": 10.114746640644114
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1158491837_2_0",
+      "minute": 10.114746640644114
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1158491837_2_0",
+      "minute": 10.135921015648233
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1158491838_1_0",
+      "minute": 10.135921015648233
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w196116979_7_0",
+      "minute": 10.15598764570876
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w196116978_3_0",
+      "minute": 10.15598764570876
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1127572732_6_0",
+      "minute": 10.212712531054507
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1127572723_5_0",
+      "minute": 10.212712531054507
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1158491838_1_0",
+      "minute": 10.270680773894213
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1126410086_2_0",
+      "minute": 10.270680773894213
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1126410086_2_0",
+      "minute": 10.345413542094972
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1149014898_3_0",
+      "minute": 10.345413542094972
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w196116978_3_0",
+      "minute": 10.356830176112277
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1061993519_5_0",
+      "minute": 10.356830176112277
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1127572723_5_0",
+      "minute": 10.418164959557288
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1127576696_5_0",
+      "minute": 10.418164959557288
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1149014898_3_0",
+      "minute": 10.468826056676507
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w5670267_6_0",
+      "minute": 10.468826056676507
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1061993519_5_0",
+      "minute": 10.535998758809615
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w587038049_6_0",
+      "minute": 10.535998758809615
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w587038049_6_0",
+      "minute": 10.731644811021491
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w388318981_3_0",
+      "minute": 10.731644811021491
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w5670267_6_0",
+      "minute": 10.751697733637137
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1032502936_8_0",
+      "minute": 10.751697733637137
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1127576696_5_0",
+      "minute": 10.767962253867276
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1135576504_4_0",
+      "minute": 10.767962253867276
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w388318981_3_0",
+      "minute": 10.872259105115349
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w974294810_2_0",
+      "minute": 10.872259105115349
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1135576504_4_0",
+      "minute": 10.913095245386634
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1148931681_7_0",
+      "minute": 10.913095245386634
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w974294810_2_0",
+      "minute": 10.943447759160787
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w222299275_9_0",
+      "minute": 10.943447759160787
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1032502936_8_0",
+      "minute": 10.986677412607333
+    },
+    {
+      "type": "service",
+      "truck_id": "van_03",
+      "station_id": "river_terminal",
+      "pickup": 4,
+      "drop": 0,
+      "minute": 10.986677412607333,
+      "id": "svc-12"
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w129834316_3_0",
+      "minute": 10.986677412607333
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w129834316_3_0",
+      "minute": 11.0803915702059
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w129834316_5_0",
+      "minute": 11.0803915702059
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w222299275_9_0",
+      "minute": 11.120511117672685
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w835694479_4_0",
+      "minute": 11.120511117672685
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w129834316_5_0",
+      "minute": 11.157781060614163
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1015379882_2_0",
+      "minute": 11.157781060614163
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1148931681_7_0",
+      "minute": 11.22808029586686
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w5670267_6_0",
+      "minute": 11.22808029586686
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1015379882_2_0",
+      "minute": 11.270138917389081
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w5672027_5_0",
+      "minute": 11.270138917389081
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w835694479_4_0",
+      "minute": 11.288611137213003
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1158491836_3_0",
+      "minute": 11.288611137213003
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1158491836_3_0",
+      "minute": 11.32222913935615
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w837943499_5_0",
+      "minute": 11.32222913935615
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w5672027_5_0",
+      "minute": 11.424891373931079
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1329384425_3_0",
+      "minute": 11.424891373931079
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1329384425_3_0",
+      "minute": 11.476832805111036
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w46171889_4_0",
+      "minute": 11.476832805111036
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w837943499_5_0",
+      "minute": 11.504512173462896
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1158491837_2_0",
+      "minute": 11.504512173462896
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w5670267_6_0",
+      "minute": 11.51095197282749
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1032502936_8_0",
+      "minute": 11.51095197282749
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1158491837_2_0",
+      "minute": 11.525686548467014
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1158491838_1_0",
+      "minute": 11.525686548467014
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1158491838_1_0",
+      "minute": 11.660446306712995
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1126410086_2_0",
+      "minute": 11.660446306712995
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1126410086_2_0",
+      "minute": 11.735179074913754
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1149014898_3_0",
+      "minute": 11.735179074913754
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w46171889_4_0",
+      "minute": 11.74020484992112
+    },
+    {
+      "type": "service",
+      "truck_id": "van_03",
+      "station_id": "west_homes",
+      "pickup": 2,
+      "drop": 0,
+      "minute": 11.74020484992112,
+      "id": "svc-13"
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w5671436_3_0",
+      "minute": 11.74020484992112
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1032502936_8_0",
+      "minute": 11.745931651797687
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w129834316_3_0",
+      "minute": 11.745931651797687
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w129834316_3_0",
+      "minute": 11.839645809396254
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w129834316_5_0",
+      "minute": 11.839645809396254
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1149014898_3_0",
+      "minute": 11.858591589495289
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w5670267_6_0",
+      "minute": 11.858591589495289
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w129834316_5_0",
+      "minute": 11.917035299804516
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1015379882_2_0",
+      "minute": 11.917035299804516
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w5671436_3_0",
+      "minute": 11.9303853999984
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w5671436_6_0",
+      "minute": 11.9303853999984
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1015379882_2_0",
+      "minute": 12.029393156579435
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w5672027_5_0",
+      "minute": 12.029393156579435
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w5671436_6_0",
+      "minute": 12.087398337954223
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1032502934_4_0",
+      "minute": 12.087398337954223
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w5670267_6_0",
+      "minute": 12.141463266455919
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1032502936_8_0",
+      "minute": 12.141463266455919
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w5672027_5_0",
+      "minute": 12.184145613121432
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1329384425_3_0",
+      "minute": 12.184145613121432
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1329384425_3_0",
+      "minute": 12.236087044301389
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w46171889_4_0",
+      "minute": 12.236087044301389
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1032502934_4_0",
+      "minute": 12.272172596115242
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1335365693_2_0",
+      "minute": 12.272172596115242
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1335365693_2_0",
+      "minute": 12.36516325434413
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1032502935_2_0",
+      "minute": 12.36516325434413
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1032502936_8_0",
+      "minute": 12.376442945426115
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w129834316_3_0",
+      "minute": 12.376442945426115
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w129834316_3_0",
+      "minute": 12.470157103024682
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w129834316_5_0",
+      "minute": 12.470157103024682
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w46171889_4_0",
+      "minute": 12.499459089111474
+    },
+    {
+      "type": "service",
+      "truck_id": "van_02",
+      "station_id": "west_homes",
+      "pickup": 8,
+      "drop": 0,
+      "minute": 12.499459089111474,
+      "id": "svc-14"
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w5671436_3_0",
+      "minute": 12.499459089111474
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1032502935_2_0",
+      "minute": 12.507291236055085
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1032502937_3_0",
+      "minute": 12.507291236055085
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w129834316_5_0",
+      "minute": 12.547546593432944
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1015379882_2_0",
+      "minute": 12.547546593432944
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1032502937_3_0",
+      "minute": 12.598220054072215
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w588157329_8_0",
+      "minute": 12.598220054072215
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1015379882_2_0",
+      "minute": 12.659904450207863
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w5672027_5_0",
+      "minute": 12.659904450207863
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w5671436_3_0",
+      "minute": 12.689639639188753
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w5671436_6_0",
+      "minute": 12.689639639188753
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w588157329_8_0",
+      "minute": 12.722402086490227
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1052686445_3_0",
+      "minute": 12.722402086490227
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1052686445_3_0",
+      "minute": 12.787556204280685
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w460624365_6_0",
+      "minute": 12.787556204280685
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w5672027_5_0",
+      "minute": 12.81465690674986
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1329384425_3_0",
+      "minute": 12.81465690674986
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w5671436_6_0",
+      "minute": 12.846652577144576
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1032502934_4_0",
+      "minute": 12.846652577144576
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1329384425_3_0",
+      "minute": 12.866598337929817
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w46171889_4_0",
+      "minute": 12.866598337929817
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w460624365_6_0",
+      "minute": 12.954562419310701
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1532506409_5_0",
+      "minute": 12.954562419310701
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1032502934_4_0",
+      "minute": 13.031426835305595
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1335365693_2_0",
+      "minute": 13.031426835305595
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1335365693_2_0",
+      "minute": 13.124417493534484
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1032502935_2_0",
+      "minute": 13.124417493534484
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w46171889_4_0",
+      "minute": 13.129970382739902
+    },
+    {
+      "type": "service",
+      "truck_id": "van_01",
+      "station_id": "west_homes",
+      "pickup": 4,
+      "drop": 0,
+      "minute": 13.129970382739902,
+      "id": "svc-15"
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w5671436_3_0",
+      "minute": 13.129970382739902
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1532506409_5_0",
+      "minute": 13.169173504277325
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1532510272_3_0",
+      "minute": 13.169173504277325
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1032502935_2_0",
+      "minute": 13.266545475245438
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1032502937_3_0",
+      "minute": 13.266545475245438
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w5671436_3_0",
+      "minute": 13.320150932817182
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w5671436_6_0",
+      "minute": 13.320150932817182
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1532510272_3_0",
+      "minute": 13.339763471096566
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w5672377_4_0",
+      "minute": 13.339763471096566
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1032502937_3_0",
+      "minute": 13.357474293262568
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w588157329_8_0",
+      "minute": 13.357474293262568
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w5671436_6_0",
+      "minute": 13.477163870773005
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1032502934_4_0",
+      "minute": 13.477163870773005
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w588157329_8_0",
+      "minute": 13.48165632568058
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1052686445_3_0",
+      "minute": 13.48165632568058
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w5672377_4_0",
+      "minute": 13.513179830108003
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w5672377_9_0",
+      "minute": 13.513179830108003
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1052686445_3_0",
+      "minute": 13.546810443471038
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w460624365_6_0",
+      "minute": 13.546810443471038
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1032502934_4_0",
+      "minute": 13.661938128934024
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1335365693_2_0",
+      "minute": 13.661938128934024
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w460624365_6_0",
+      "minute": 13.713816658501054
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1532506409_5_0",
+      "minute": 13.713816658501054
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w5672377_9_0",
+      "minute": 13.736546793462159
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w222299277_5_0",
+      "minute": 13.736546793462159
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1335365693_2_0",
+      "minute": 13.754928787162912
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1032502935_2_0",
+      "minute": 13.754928787162912
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w222299277_5_0",
+      "minute": 13.873929958837945
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1149017059_2_0",
+      "minute": 13.873929958837945
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1032502935_2_0",
+      "minute": 13.897056768873867
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1032502937_3_0",
+      "minute": 13.897056768873867
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1149017059_2_0",
+      "minute": 13.91853602761624
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w587038051_2_0",
+      "minute": 13.91853602761624
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1532506409_5_0",
+      "minute": 13.928427743467678
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1532510272_3_0",
+      "minute": 13.928427743467678
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w587038051_2_0",
+      "minute": 13.958299924941382
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1149017144_1_0",
+      "minute": 13.958299924941382
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1032502937_3_0",
+      "minute": 13.987985586890996
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w588157329_8_0",
+      "minute": 13.987985586890996
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1149017144_1_0",
+      "minute": 13.993535027982922
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1149017145_1_0",
+      "minute": 13.993535027982922
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1149017145_1_0",
+      "minute": 14.051266912482367
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1149017114_2_0",
+      "minute": 14.051266912482367
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1532510272_3_0",
+      "minute": 14.099017710286919
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w5672377_4_0",
+      "minute": 14.099017710286919
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1149017114_2_0",
+      "minute": 14.106324647919642
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w222299254_4_0",
+      "minute": 14.106324647919642
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w588157329_8_0",
+      "minute": 14.112167619309009
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1052686445_3_0",
+      "minute": 14.112167619309009
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1052686445_3_0",
+      "minute": 14.177321737099467
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w460624365_6_0",
+      "minute": 14.177321737099467
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w5672377_4_0",
+      "minute": 14.272434069298356
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w5672377_9_0",
+      "minute": 14.272434069298356
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w222299254_4_0",
+      "minute": 14.301625216704462
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w483707770_3_0",
+      "minute": 14.301625216704462
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w460624365_6_0",
+      "minute": 14.344327952129483
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1532506409_5_0",
+      "minute": 14.344327952129483
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w5672377_9_0",
+      "minute": 14.495801032652512
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w222299277_5_0",
+      "minute": 14.495801032652512
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w483707770_3_0",
+      "minute": 14.49856074400606
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1333725593_2_1",
+      "minute": 14.49856074400606
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1532506409_5_0",
+      "minute": 14.558939037096106
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1532510272_3_0",
+      "minute": 14.558939037096106
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w222299277_5_0",
+      "minute": 14.633184198028298
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1149017059_2_0",
+      "minute": 14.633184198028298
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1333725593_2_1",
+      "minute": 14.655123140229604
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1333725594_2_1",
+      "minute": 14.655123140229604
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1149017059_2_0",
+      "minute": 14.677790266806593
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w587038051_2_0",
+      "minute": 14.677790266806593
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w587038051_2_0",
+      "minute": 14.717554164131736
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1149017144_1_0",
+      "minute": 14.717554164131736
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1532510272_3_0",
+      "minute": 14.729529003915347
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w5672377_4_0",
+      "minute": 14.729529003915347
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1149017144_1_0",
+      "minute": 14.752789267173275
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1149017145_1_0",
+      "minute": 14.752789267173275
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1149017145_1_0",
+      "minute": 14.81052115167272
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w1149017114_2_0",
+      "minute": 14.81052115167272
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1333725594_2_1",
+      "minute": 14.81349874277415
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w837450654_2_1",
+      "minute": 14.81349874277415
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w1149017114_2_0",
+      "minute": 14.865578887109995
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w222299254_4_0",
+      "minute": 14.865578887109995
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w5672377_4_0",
+      "minute": 14.902945362926785
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w5672377_9_0",
+      "minute": 14.902945362926785
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w837450654_2_1",
+      "minute": 14.928286758333734
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1010159653_2_1",
+      "minute": 14.928286758333734
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1010159653_2_1",
+      "minute": 15.035641540157362
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w837450655_2_1",
+      "minute": 15.035641540157362
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w222299254_4_0",
+      "minute": 15.060879455894813
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w483707770_3_0",
+      "minute": 15.060879455894813
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w5672377_9_0",
+      "minute": 15.12631232628094
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w222299277_5_0",
+      "minute": 15.12631232628094
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w483707770_3_0",
+      "minute": 15.257814983196411
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w413054286_2_0",
+      "minute": 15.257814983196411
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w222299277_5_0",
+      "minute": 15.263695491656726
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1149017059_2_0",
+      "minute": 15.263695491656726
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1149017059_2_0",
+      "minute": 15.308301560435021
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w587038051_2_0",
+      "minute": 15.308301560435021
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w837450655_2_1",
+      "minute": 15.321117690922343
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1330612923_1_0",
+      "minute": 15.321117690922343
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w413054286_2_0",
+      "minute": 15.339492146238367
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w955237974_3_0",
+      "minute": 15.339492146238367
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w587038051_2_0",
+      "minute": 15.348065457760164
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1149017144_1_0",
+      "minute": 15.348065457760164
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1149017144_1_0",
+      "minute": 15.383300560801704
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1149017145_1_0",
+      "minute": 15.383300560801704
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1330612923_1_0",
+      "minute": 15.41752316045383
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w986808853_2_0",
+      "minute": 15.41752316045383
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w955237974_3_0",
+      "minute": 15.432663977556656
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w413045201_4_0",
+      "minute": 15.432663977556656
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1149017145_1_0",
+      "minute": 15.441032445301149
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w1149017114_2_0",
+      "minute": 15.441032445301149
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w1149017114_2_0",
+      "minute": 15.496090180738424
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w222299254_4_0",
+      "minute": 15.496090180738424
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w986808853_2_0",
+      "minute": 15.507905350668864
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w275016228_2_1",
+      "minute": 15.507905350668864
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w275016228_2_1",
+      "minute": 15.536695451061572
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w986807784_2_0",
+      "minute": 15.536695451061572
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w986807784_2_0",
+      "minute": 15.640262304101233
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1329585283_2_0",
+      "minute": 15.640262304101233
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w222299254_4_0",
+      "minute": 15.691390749523244
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w483707770_3_0",
+      "minute": 15.691390749523244
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1329585283_2_0",
+      "minute": 15.713933967779765
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w40956098_9_0",
+      "minute": 15.713933967779765
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w413045201_4_0",
+      "minute": 15.776700431647834
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w413045201_7_0",
+      "minute": 15.776700431647834
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w40956098_9_0",
+      "minute": 15.866531503594363
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w5671172_14_0",
+      "minute": 15.866531503594363
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w413045201_7_0",
+      "minute": 15.867939887023496
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w124814435_3_0",
+      "minute": 15.867939887023496
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w483707770_3_0",
+      "minute": 15.888326276824841
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w413054286_2_0",
+      "minute": 15.888326276824841
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w413054286_2_0",
+      "minute": 15.970003439866797
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w955237974_3_0",
+      "minute": 15.970003439866797
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w955237974_3_0",
+      "minute": 16.063175271185088
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w413045201_4_0",
+      "minute": 16.063175271185088
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w5671172_14_0",
+      "minute": 16.08430704185193
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1330579541_2_0",
+      "minute": 16.08430704185193
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w124814435_3_0",
+      "minute": 16.08855213169913
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w124814435_6_0",
+      "minute": 16.08855213169913
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1330579541_2_0",
+      "minute": 16.167390738775172
+    },
+    {
+      "type": "service",
+      "truck_id": "van_03",
+      "station_id": "north_market",
+      "pickup": 0,
+      "drop": 2,
+      "minute": 16.167390738775172,
+      "id": "svc-16"
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w421825694_3_0",
+      "minute": 16.167390738775172
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w124814435_6_0",
+      "minute": 16.192389544591713
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w124814435_8_0",
+      "minute": 16.192389544591713
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w124814435_8_0",
+      "minute": 16.289130320408596
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w124814435_10_0",
+      "minute": 16.289130320408596
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w421825694_3_0",
+      "minute": 16.289231739727526
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w194923798_3_1",
+      "minute": 16.289231739727526
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w124814435_10_0",
+      "minute": 16.39009778749953
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w124814435_12_0",
+      "minute": 16.39009778749953
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w413045201_4_0",
+      "minute": 16.407211725276266
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w413045201_7_0",
+      "minute": 16.407211725276266
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w194923798_3_1",
+      "minute": 16.415293747505405
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1135342276_3_0",
+      "minute": 16.415293747505405
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w124814435_12_0",
+      "minute": 16.49176519168229
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w68668553_2_0",
+      "minute": 16.49176519168229
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w413045201_7_0",
+      "minute": 16.49845118065193
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w124814435_3_0",
+      "minute": 16.49845118065193
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1135342276_3_0",
+      "minute": 16.53580307591093
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1135342277_3_1",
+      "minute": 16.53580307591093
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w68668553_2_0",
+      "minute": 16.60200653089105
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w195743179_1_0",
+      "minute": 16.60200653089105
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1135342277_3_1",
+      "minute": 16.648485236713523
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w256902831_7_1",
+      "minute": 16.648485236713523
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w195743179_1_0",
+      "minute": 16.718133350870623
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w195743179_3_0",
+      "minute": 16.718133350870623
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w124814435_3_0",
+      "minute": 16.719063425327565
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w124814435_6_0",
+      "minute": 16.719063425327565
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w195743179_3_0",
+      "minute": 16.79820007181756
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w195743179_6_0",
+      "minute": 16.79820007181756
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w124814435_6_0",
+      "minute": 16.822900838220146
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w124814435_8_0",
+      "minute": 16.822900838220146
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w124814435_8_0",
+      "minute": 16.91964161403703
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w124814435_10_0",
+      "minute": 16.91964161403703
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w256902831_7_1",
+      "minute": 16.931031771796214
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w524817694_6_1",
+      "minute": 16.931031771796214
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w195743179_6_0",
+      "minute": 16.999145750032906
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w941943233_3_0",
+      "minute": 16.999145750032906
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w124814435_10_0",
+      "minute": 17.020609081127965
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w124814435_12_0",
+      "minute": 17.020609081127965
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w124814435_12_0",
+      "minute": 17.122276485310724
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w68668553_2_0",
+      "minute": 17.122276485310724
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w68668553_2_0",
+      "minute": 17.232517824519483
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w195743179_1_0",
+      "minute": 17.232517824519483
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w941943233_3_0",
+      "minute": 17.348642955576295
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w556311124_4_0",
+      "minute": 17.348642955576295
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w195743179_1_0",
+      "minute": 17.348644644499057
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w195743179_3_0",
+      "minute": 17.348644644499057
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w524817694_6_1",
+      "minute": 17.381678422954113
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w5672110_3_1",
+      "minute": 17.381678422954113
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w195743179_3_0",
+      "minute": 17.428711365445995
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w195743179_6_0",
+      "minute": 17.428711365445995
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w556311124_4_0",
+      "minute": 17.552473805387038
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w556311124_7_0",
+      "minute": 17.552473805387038
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w195743179_6_0",
+      "minute": 17.62965704366134
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w941943233_3_0",
+      "minute": 17.62965704366134
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w5672110_3_1",
+      "minute": 17.726757063392604
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w403405990_3_0",
+      "minute": 17.726757063392604
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w556311124_7_0",
+      "minute": 17.743888245611863
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_02",
+      "edge_id": "w556311124_10_0",
+      "minute": 17.743888245611863
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_02",
+      "edge_id": "w556311124_10_0",
+      "minute": 17.951337397968167
+    },
+    {
+      "type": "service",
+      "truck_id": "van_02",
+      "station_id": "campus_gate",
+      "pickup": 0,
+      "drop": 10,
+      "minute": 17.951337397968167,
+      "id": "svc-17"
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w941943233_3_0",
+      "minute": 17.97915424920473
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w556311124_4_0",
+      "minute": 17.97915424920473
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w403405990_3_0",
+      "minute": 18.074931953334183
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w68668553_2_0",
+      "minute": 18.074931953334183
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w556311124_4_0",
+      "minute": 18.18298509901547
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w556311124_7_0",
+      "minute": 18.18298509901547
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w68668553_2_0",
+      "minute": 18.18517329254294
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w195743179_1_0",
+      "minute": 18.18517329254294
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w195743179_1_0",
+      "minute": 18.301300112522515
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w195743179_3_0",
+      "minute": 18.301300112522515
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w556311124_7_0",
+      "minute": 18.374399539240297
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_01",
+      "edge_id": "w556311124_10_0",
+      "minute": 18.374399539240297
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w195743179_3_0",
+      "minute": 18.381366833469453
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w195743179_6_0",
+      "minute": 18.381366833469453
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_01",
+      "edge_id": "w556311124_10_0",
+      "minute": 18.5818486915966
+    },
+    {
+      "type": "service",
+      "truck_id": "van_01",
+      "station_id": "campus_gate",
+      "pickup": 0,
+      "drop": 4,
+      "minute": 18.5818486915966,
+      "id": "svc-18"
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w195743179_6_0",
+      "minute": 18.582312511684798
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1527425667_3_0",
+      "minute": 18.582312511684798
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1527425667_3_0",
+      "minute": 18.7765595871835
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w1237364397_2_0",
+      "minute": 18.7765595871835
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w1237364397_2_0",
+      "minute": 18.86611299095347
+    },
+    {
+      "type": "enter",
+      "truck_id": "van_03",
+      "edge_id": "w480972178_3_0",
+      "minute": 18.86611299095347
+    },
+    {
+      "type": "exit",
+      "truck_id": "van_03",
+      "edge_id": "w480972178_3_0",
+      "minute": 19.134709428465058
+    },
+    {
+      "type": "service",
+      "truck_id": "van_03",
+      "station_id": "science_park",
+      "pickup": 0,
+      "drop": 8,
+      "minute": 19.134709428465058,
+      "id": "svc-19"
+    }
+  ],
   "road": "Liberty Street",
-  "at_minute": 0.25,
+  "at_minute": 2.25,
   "closed": [
     "w46160330_6_0",
     "w460624363_2_0",
@@ -46,6 +4907,7 @@
     "w1127576633_5_0",
     "w1335028181_4_0"
   ],
+  "truck_id": "van_02",
   "current_edge": "w5673628_9_0",
   "onboard": 10,
   "previous_leg": [
@@ -89,111 +4951,30 @@
   ],
   "mode": "local",
   "incident": {
-    "distance_km": 19.53338341904388,
-    "makespan_minutes": 38.402865339806745,
+    "distance_km": 21.252654963367455,
+    "makespan_minutes": 19.134709428465058,
     "remaining": 0,
     "delivered": 54,
-    "serving_vans": 2
+    "serving_vans": 3
   },
   "services": [
-    {
-      "type": "service",
-      "truck_id": "van_01",
-      "station_id": "river_terminal",
-      "pickup": 10,
-      "drop": 0,
-      "minute": 0.0,
-      "id": "svc-1"
-    },
-    {
-      "type": "service",
-      "truck_id": "van_02",
-      "station_id": "south_homes",
-      "pickup": 10,
-      "drop": 0,
-      "minute": 1.4472108748395747,
-      "id": "svc-2"
-    },
-    {
-      "type": "service",
-      "truck_id": "van_01",
-      "station_id": "hospital_hill",
-      "pickup": 0,
-      "drop": 7,
-      "minute": 3.0679655477852186,
-      "id": "svc-3"
-    },
-    {
-      "type": "service",
-      "truck_id": "van_01",
-      "station_id": "stadium_gate",
-      "pickup": 0,
-      "drop": 3,
-      "minute": 4.147644210425852,
-      "id": "svc-4"
-    },
-    {
-      "type": "service",
-      "truck_id": "van_02",
-      "station_id": "east_business",
-      "pickup": 0,
-      "drop": 10,
-      "minute": 4.448126342117318,
-      "id": "svc-5"
-    },
-    {
-      "type": "service",
-      "truck_id": "van_01",
-      "station_id": "south_homes",
-      "pickup": 2,
-      "drop": 0,
-      "minute": 7.418687169648755,
-      "id": "svc-6"
-    },
-    {
-      "type": "service",
-      "truck_id": "van_02",
-      "station_id": "west_homes",
-      "pickup": 4,
-      "drop": 0,
-      "minute": 8.34137604861488,
-      "id": "svc-7"
-    },
-    {
-      "type": "service",
-      "truck_id": "van_01",
-      "station_id": "west_homes",
-      "pickup": 8,
-      "drop": 0,
-      "minute": 10.442872469984673,
-      "id": "svc-8"
-    },
-    {
-      "type": "service",
-      "truck_id": "van_02",
-      "station_id": "campus_gate",
-      "pickup": 0,
-      "drop": 4,
-      "minute": 13.793254357471573,
-      "id": "svc-9"
-    },
-    {
-      "type": "service",
-      "truck_id": "van_01",
-      "station_id": "campus_gate",
-      "pickup": 0,
-      "drop": 10,
-      "minute": 15.894750778841365,
-      "id": "svc-10"
-    },
     {
       "type": "service",
       "truck_id": "van_01",
       "station_id": "old_town",
       "pickup": 10,
       "drop": 0,
-      "minute": 18.470485543750726,
-      "id": "svc-11"
+      "minute": 1.7144698505349845,
+      "id": "svc-1"
+    },
+    {
+      "type": "service",
+      "truck_id": "van_02",
+      "station_id": "river_terminal",
+      "pickup": 10,
+      "drop": 0,
+      "minute": 2.056586619126799,
+      "id": "svc-2"
     },
     {
       "type": "service",
@@ -201,8 +4982,17 @@
       "station_id": "east_business",
       "pickup": 0,
       "drop": 2,
-      "minute": 19.954321479601365,
-      "id": "svc-12"
+      "minute": 3.1983057863856224,
+      "id": "svc-3"
+    },
+    {
+      "type": "service",
+      "truck_id": "van_03",
+      "station_id": "south_homes",
+      "pickup": 10,
+      "drop": 0,
+      "minute": 4.562825951826736,
+      "id": "svc-4"
     },
     {
       "type": "service",
@@ -210,8 +5000,35 @@
       "station_id": "stadium_gate",
       "pickup": 0,
       "drop": 5,
-      "minute": 21.41981586788663,
-      "id": "svc-13"
+      "minute": 4.663800174670888,
+      "id": "svc-5"
+    },
+    {
+      "type": "service",
+      "truck_id": "van_02",
+      "station_id": "hospital_hill",
+      "pickup": 0,
+      "drop": 7,
+      "minute": 5.124552166912017,
+      "id": "svc-6"
+    },
+    {
+      "type": "service",
+      "truck_id": "van_02",
+      "station_id": "stadium_gate",
+      "pickup": 0,
+      "drop": 3,
+      "minute": 6.204230829552651,
+      "id": "svc-7"
+    },
+    {
+      "type": "service",
+      "truck_id": "van_03",
+      "station_id": "east_business",
+      "pickup": 0,
+      "drop": 10,
+      "minute": 7.56374141910448,
+      "id": "svc-8"
     },
     {
       "type": "service",
@@ -219,52 +5036,97 @@
       "station_id": "north_market",
       "pickup": 0,
       "drop": 3,
-      "minute": 25.20810422350393,
+      "minute": 8.452088530288187,
+      "id": "svc-9"
+    },
+    {
+      "type": "service",
+      "truck_id": "van_02",
+      "station_id": "south_homes",
+      "pickup": 2,
+      "drop": 0,
+      "minute": 9.475273788775556,
+      "id": "svc-10"
+    },
+    {
+      "type": "service",
+      "truck_id": "van_03",
+      "station_id": "old_town",
+      "pickup": 4,
+      "drop": 0,
+      "minute": 9.553682226342005,
+      "id": "svc-11"
+    },
+    {
+      "type": "service",
+      "truck_id": "van_03",
+      "station_id": "river_terminal",
+      "pickup": 4,
+      "drop": 0,
+      "minute": 10.986677412607333,
+      "id": "svc-12"
+    },
+    {
+      "type": "service",
+      "truck_id": "van_03",
+      "station_id": "west_homes",
+      "pickup": 2,
+      "drop": 0,
+      "minute": 11.74020484992112,
+      "id": "svc-13"
+    },
+    {
+      "type": "service",
+      "truck_id": "van_02",
+      "station_id": "west_homes",
+      "pickup": 8,
+      "drop": 0,
+      "minute": 12.499459089111474,
       "id": "svc-14"
     },
     {
       "type": "service",
       "truck_id": "van_01",
-      "station_id": "old_town",
+      "station_id": "west_homes",
       "pickup": 4,
       "drop": 0,
-      "minute": 27.699463452376538,
+      "minute": 13.129970382739902,
       "id": "svc-15"
     },
     {
       "type": "service",
-      "truck_id": "van_01",
-      "station_id": "river_terminal",
-      "pickup": 4,
-      "drop": 0,
-      "minute": 29.132458638641864,
+      "truck_id": "van_03",
+      "station_id": "north_market",
+      "pickup": 0,
+      "drop": 2,
+      "minute": 16.167390738775172,
       "id": "svc-16"
     },
     {
       "type": "service",
-      "truck_id": "van_01",
-      "station_id": "west_homes",
-      "pickup": 2,
-      "drop": 0,
-      "minute": 29.885986075955653,
+      "truck_id": "van_02",
+      "station_id": "campus_gate",
+      "pickup": 0,
+      "drop": 10,
+      "minute": 17.951337397968167,
       "id": "svc-17"
     },
     {
       "type": "service",
       "truck_id": "van_01",
-      "station_id": "north_market",
+      "station_id": "campus_gate",
       "pickup": 0,
-      "drop": 2,
-      "minute": 34.31317196480968,
+      "drop": 4,
+      "minute": 18.5818486915966,
       "id": "svc-18"
     },
     {
       "type": "service",
-      "truck_id": "van_01",
+      "truck_id": "van_03",
       "station_id": "science_park",
       "pickup": 0,
       "drop": 8,
-      "minute": 37.28049065449957,
+      "minute": 19.134709428465058,
       "id": "svc-19"
     }
   ]
