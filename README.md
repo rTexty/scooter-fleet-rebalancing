@@ -1,6 +1,8 @@
 # Switchyard
 
-A local dispatch simulator for redistributing 150–200 shared scooters across an urban road network. Run three search strategies on the same fleet, block roads while vans are moving, and replay every pickup, delivery and road traversal independently.
+Switchyard plans van routes to move shared scooters from surplus locations to shortages. In the Downtown Manhattan daytime simulation, three vans deliver 54 scooters in 19.13 minutes. The economy plan finishes in 37.28 minutes and uses 1.72 fewer fleet kilometres.
+
+**Hackathon defense** · [Open the 15-slide PDF](presentation/dispatch-2026/Switchyard.PDF) · [Edit the same slides in PowerPoint](presentation/dispatch-2026/Switchyard.pptx) · [Timed demo and Q&A](presentation/dispatch-2026/defense.md)
 
 ## Lower Manhattan fleet dispatcher
 
@@ -22,7 +24,7 @@ Python 3.10 or later and a current browser are sufficient. From this checkout ru
 
 Open **http://127.0.0.1:8765**. Set PORT to choose another port. The app serves its own street graph, scripts and map assets. The three cities are original schematic networks. No account, external map, database, build or API key is required. Each local server controls one shared simulation.
 
-## Reproduce the classic junction demonstration
+### Reproduce the classic junction demonstration
 
 1. Open Operations and select **Canal junction**. The two capacity-ten vans start empty.
 2. Click **Step** once. Van v0 holds six scooters and is halfway along AB. Select directed road B → D, leave both directions enabled, and click **Close road**.
@@ -36,11 +38,9 @@ The release default pairs A* road search with hill climbing over a feasible tran
 
 | Material | Location |
 |---|---|
-| Current Downtown Manhattan defense | [PDF](presentation/dispatch-2026/Switchyard.PDF) · [editable PowerPoint with notes](presentation/dispatch-2026/Switchyard.pptx) · [timed demo and Q&A](presentation/dispatch-2026/defense.md) |
 | Grading readiness | [Current audit against the Week 14 rubric](presentation/dispatch-2026/rubric.md) |
 | Downtown release evidence | [Live dispatch trace and economy control](presentation/dispatch-2026/evidence/downtown-defense.json) · [9 economy-mode runs](benchmarks/results/manhattan-downtown.csv) · [economy route sheets](presentation/dispatch-2026/evidence/downtown-route-sheets.zip) · [rerun the Liberty Street closure and fleet-size experiment](presentation/dispatch-2026/downtown_replay.py) |
 | Original geographic benchmarks | [27 runs](presentation/dispatch-2026/evidence/manhattan-runs.csv) · [complete route sheets](presentation/dispatch-2026/evidence/manhattan-route-sheets.zip) · [rerun the Church Street incident](presentation/dispatch-2026/replay.py) |
-| Earlier schematic defense | [original slide deck](presentation/Switchyard.PDF) · [classic demonstration](presentation/defense.md) |
 | Offline fallback | [recorded junction replay](presentation/backup/junction.html) · [integrated captures](presentation/backup/) |
 | Original shareable benchmark | [standalone ZIP](benchmarks/switchyard-benchmarks.zip) · [schemas and instructions](benchmarks/README.md) |
 | Local benchmark outputs | [27 matched city runs](benchmarks/results/base/summary.csv) · [10 stress cases](benchmarks/results/stress/summary.csv) |
@@ -63,13 +63,16 @@ The optional common-suite run requires the course-provided archive. Supply its l
 
     python3 scripts/common_benchmark.py --zip /path/to/benchmarks_v2.zip --all --seeds 0 --budget 60 --out artifacts/common
 
-Browser QA and PDF regeneration use Node and Playwright with Chromium. Install Playwright for those tools, then install its Chromium with npx playwright install chromium, or specify an installed Chromium executable. Start a fresh dispatcher before running the browser check.
+For the geographic defense, reproduce the open-road run and the Liberty Street closure locally.
+
+    python3 presentation/dispatch-2026/downtown_replay.py
+
+For the classic offline fallback, run the browser check with Playwright and an installed Chromium, then regenerate the recorded junction replay.
 
     CHROMIUM=/path/to/chromium node tests/defense-browser.cjs
     python3 scripts/defense_replay.py
-    python3 presentation/build.py --browser /path/to/chromium
 
-The commands above regenerate the earlier schematic defense. For the current Downtown defense, enter the verified team name, contributions and course GitLab URL on slide 12 of the [editable deck](presentation/dispatch-2026/Switchyard.pptx), then export it as `TeamName.PDF`. The checked-in PDF and backup replay open directly.
+Before the Moodle export, confirm the registered team name, individual contributions and course GitLab link on slide 12. One team member submits the PDF under the registered team name. [Submission details](docs/submission.md)
 
 ## Limits
 
