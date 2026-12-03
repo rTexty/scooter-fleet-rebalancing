@@ -7,39 +7,46 @@
         "rule": "overused-font",
         "value": "inter",
         "files": [
-          "frontend/styles.css"
+          "frontend/classic/styles.css"
         ],
         "createdAt": "2026-12-02T16:01:12.420Z",
         "reason": "Frontend owner chose local system sans with tabular figures for the offline dispatcher in frontend/DESIGN.md."
       },
       {
-        "rule": "overused-font",
-        "value": "inter",
+        "rule": "pulsing-dot",
+        "value": "*",
         "files": [
-          "frontend/index.html"
+          "frontend/map-demo/index.html"
         ],
-        "createdAt": "2026-12-02T16:01:12.438Z",
-        "reason": "Frontend owner chose local system sans with tabular figures for the offline dispatcher in frontend/DESIGN.md."
+        "createdAt": "2026-12-03T01:49:43.594Z",
+        "reason": "Release review: the detector matches the bundled MapLibre geolocation selector. None of these three pages enables GeolocateControl. Chromium found zero matching markers or pulse animations after each map loaded."
       },
       {
         "rule": "overused-font",
-        "value": "helvetica",
+        "value": "inter",
         "files": [
-          "presentation/defense.html"
+          "frontend/classic/index.html"
         ],
-        "createdAt": "2026-12-02T16:01:12.460Z",
-        "reason": "Release lead retained the locally rendered Helvetica stack used to verify table fit on all 14 projected slides."
+        "createdAt": "2026-12-03T03:31:59.308Z",
+        "reason": "Previously approved offline dispatcher font stack, recorded in commit 789ee56. Chromium at 1440 and 390 px confirmed the local fallbacks and no font requests."
       },
       {
         "rule": "pulsing-dot",
         "value": "*",
         "files": [
-          "frontend/index.html",
-          "frontend/map-demo/index.html",
-          "frontend/map-demo/sample.html"
+          "frontend/classic/index.html"
         ],
-        "createdAt": "2026-12-03T01:49:43.594Z",
-        "reason": "Release review: the detector matches the bundled MapLibre geolocation selector. None of these three pages enables GeolocateControl. Chromium found zero matching markers or pulse animations after each map loaded."
+        "createdAt": "2026-12-03T03:31:59.335Z",
+        "reason": "Release review exception for the renamed classic page. The finding is the bundled MapLibre geolocation selector. Chromium at 1440 and 390 px found no geolocation elements or pulse animations."
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "frontend/examples/taxi/index.html"
+        ],
+        "createdAt": "2026-12-03T03:35:10.940Z",
+        "reason": "Release review exception 050efb2 follows the taxi example moved from frontend/map-demo/sample.html. The finding is the bundled MapLibre geolocation selector. The example registers NavigationControl and does not create GeolocateControl."
       }
     ]
   }

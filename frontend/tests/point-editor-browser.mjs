@@ -2,11 +2,13 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { createInterface } from 'node:readline';
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 
 const frontend = fileURLToPath(new URL('../', import.meta.url));
+const evidence = process.env.SWITCHYARD_SHOTS || resolve(frontend, 'tests/evidence');
+await mkdir(evidence, { recursive: true });
 const server = spawn('python3', ['-u', '-c', 'import sys; sys.path.insert(0,sys.argv[1]); from serve import create_server; s=create_server(sys.argv[2],0); print(s.server_port,flush=True); s.serve_forever()', resolve(frontend, 'map-demo'), process.env.BACKEND_ROOT], { stdio: ['ignore', 'pipe', 'pipe'] });
 let stderr = '', browser;
 server.stderr.on('data', data => { stderr = (stderr + data).slice(-6000); });
@@ -16,7 +18,7 @@ try {
   const origin = `http://127.0.0.1:${port}`;
   const { chromium } = await import(process.env.PLAYWRIGHT_MODULE);
   browser = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_PATH, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } }), errors = [];
+  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, hasTouch: true }), errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.route('**/map-demo/simulator.js', async route => route.fulfill({ contentType: 'text/javascript', body: `${await readFile(resolve(frontend, 'map-demo/simulator.js'), 'utf8')}\nwindow.inspectFleet = () => map; window.advanceForTest = () => { pause(); return mutate('/api/step', { minutes: 1 }, true); };` }));
   await page.coverage.startJSCoverage({ resetOnNavigation: false });
@@ -25,7 +27,7 @@ try {
   const screenshot = async name => {
     await page.waitForFunction(() => inspectFleet().map.areTilesLoaded(), {}, { timeout: 30000 });
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-    await page.screenshot({ path: resolve(frontend, `tests/evidence/points-${name}.png`) });
+    await page.screenshot({ path: resolve(evidence, `points-${name}.png`) });
   };
   await page.goto(`${origin}/map-demo/`);
   await page.waitForFunction(() => !document.querySelector('#edit-points').disabled, {}, { timeout: 45000 });
@@ -35,8 +37,11 @@ try {
   await pointTools(); await page.locator('#clear-points').click();
   assert.equal(await page.locator('#apply-points').isDisabled(), true);
   await page.evaluate(() => inspectFleet().map.jumpTo({ center: [-73.9, 40.8] }));
-  await pointTools(); await page.locator('#center-point').click();
+  await page.getByRole('button', { name: 'Add on map' }).click();
+  await page.keyboard.press('Enter');
   await page.waitForFunction(() => document.querySelector('#point-status').textContent.includes('supported Lower Manhattan'));
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#points-panel').isVisible(), true);
   await page.keyboard.press('Escape');
   assert.deepEqual(await state(), original);
   checks.push('Cancel discards the draft without touching actual inventory, time or routes');
@@ -46,14 +51,21 @@ try {
   const add = async coordinate => {
     const position = await page.evaluate(coordinate => {
       const map = inspectFleet().map;
-      map.jumpTo({ center: coordinate, zoom: 17, pitch: 0 });
+      map.jumpTo({ center: [coordinate[0] + .0007, coordinate[1] + .00025], zoom: 17, pitch: 0, bearing: 0 });
       const p = map.project(coordinate); return { x: p.x, y: p.y };
     }, coordinate);
+    const camera = await page.evaluate(() => inspectFleet().map.getCenter().toArray());
+    const count = await page.locator('.draft-marker').count();
+    await page.getByRole('button', { name: 'Add on map' }).click();
+    assert.equal(await page.locator('.draft-marker').count(), count, 'arming placement must not add anything');
     const result = page.waitForResponse(r => r.url().endsWith('/api/point'));
     await page.mouse.click(position.x, position.y);
     assert.equal((await result).status(), 200);
     await page.locator('#point-form').waitFor();
-    await page.waitForFunction(() => !document.querySelector('#point-status').textContent.includes('Finding'));
+    await page.waitForFunction(n => document.querySelectorAll('.draft-marker').length === n + 1, count);
+    assert.deepEqual(await page.evaluate(() => inspectFleet().map.getCenter().toArray()), camera, 'placing a location must not move the map');
+    const placed = await page.evaluate(() => { const m = inspectFleet(), p = m.draft.at(-1); const q = m.map.project([p.longitude, p.latitude]); return [q.x, q.y]; });
+    assert.ok(Math.hypot(placed[0] - position.x, placed[1] - position.y) < 2, 'marker stays at the clicked pixel');
   };
   await add([-74.00703651111111, 40.71151104444445]);
   assert.match(await page.locator('#point-access').textContent(), /building side/);
@@ -84,7 +96,7 @@ try {
   assert.ok(draft.every(p => p.access.building_id));
   assert.ok(draft.every(p => Math.hypot(p.longitude - p.access.coordinate[0], p.latitude - p.access.coordinate[1]) > .00001));
   assert.deepEqual(await state(), original);
-  checks.push('Map click previews actual OSM facade/road approach; point and van stop are distinct; quantities balance before applying');
+  checks.push('Desktop placement waits for the click and keeps the selected screen coordinate and camera. OSM resolves a distinct roadside stop.');
 
   await page.route('**/api/layout', route => route.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ error: 'Test rejection: draft retained' }) }), { times: 1 });
   await page.locator('#apply-points').click();
@@ -165,12 +177,28 @@ try {
   await page.locator('.point-access-details > summary').click();
   await page.locator('#remove-point').click();
   assert.equal(await page.locator('.draft-marker').count(), 1);
-  await pointTools(); await page.locator('#center-point').click();
+  await page.getByRole('button', { name: 'Add on map' }).click();
+  const tap = await page.evaluate(station => {
+    const map = inspectFleet().map;
+    map.jumpTo({ center: [station.longitude, station.latitude], zoom: 17, pitch: 0, bearing: 0 });
+    map.panBy([65, 150], { duration: 0 });
+    const pos = map.project([station.longitude, station.latitude]);
+    const pixel = [Math.round(pos.x), Math.round(pos.y)];
+    return { pixel, onCanvas: document.elementFromPoint(...pixel) === map.getCanvas(), camera: map.getCenter().toArray() };
+  }, initial.scenario.stations[0]);
+  assert.ok(tap.onCanvas, 'Off-centre tap must hit the visible map');
+  const lookup = page.waitForResponse(r => r.url().endsWith('/api/point'));
+  await page.touchscreen.tap(...tap.pixel);
+  const mobileResult = await lookup;
+  assert.equal(mobileResult.status(), 200, await mobileResult.text());
   await page.waitForFunction(() => document.querySelectorAll('.draft-marker').length === 2);
+  assert.deepEqual(await page.evaluate(() => inspectFleet().map.getCenter().toArray()), tap.camera);
+  const location = await page.locator('.draft-marker.selected').boundingBox();
+  assert.ok(Math.hypot(location.x + location.width / 2 - tap.pixel[0], location.y + location.height / 2 - tap.pixel[1]) < 2);
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('#points-panel').isHidden(), true);
   assert.deepEqual((await state()).inventory, finished.inventory);
-  checks.push('390px editor has touch-sized inputs, no horizontal overflow, keyboard cancel preserves completed inventory');
+  checks.push('An off-centre touch places the marker at the tapped pixel on a 390px viewport. Quantity controls remain accessible and cancel preserves inventory.');
 
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.locator('#edit-points').click();
@@ -199,7 +227,7 @@ try {
     coverage[path] = Math.round(1000 * bytes.reduce((a, b) => a + b, 0) / bytes.length) / 10;
   }
   const report = { checks, errors, layout, coverage, finalInventory: finished.inventory, services: finished.trace.filter(r => r.type === 'service') };
-  await writeFile(resolve(frontend, 'tests/evidence/point-editor-report.json'), JSON.stringify(report, null, 2) + '\n');
+  await writeFile(resolve(evidence, 'point-editor-report.json'), JSON.stringify(report, null, 2) + '\n');
   console.log(JSON.stringify(report, null, 2));
 } finally {
   await browser?.close();

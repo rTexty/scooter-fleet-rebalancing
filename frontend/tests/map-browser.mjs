@@ -19,11 +19,11 @@ const server = createServer(async (req, res) => {
   } catch { res.writeHead(404).end(); }
 });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
-const origin = `http://127.0.0.1:${server.address().port}`, url = `${origin}/map-demo/sample.html`;
+const origin = `http://127.0.0.1:${server.address().port}`, url = `${origin}/examples/taxi/index.html`;
 let browser;
 const instrument = async page => {
   // Observe real renderer instances; do not mock maps, tiles, layers, data or requests.
-  await page.route('**/map-demo/setup.js', async route => route.fulfill({ contentType: 'text/javascript', body: `${await readFile(resolve(root, 'map-demo/setup.js'), 'utf8')}\nwindow.inspectMap = () => map;` }));
+  await page.route('**/examples/taxi/setup.js', async route => route.fulfill({ contentType: 'text/javascript', body: `${await readFile(resolve(root, 'examples/taxi/setup.js'), 'utf8')}\nwindow.inspectMap = () => map;` }));
 };
 const waitReady = page => page.waitForFunction(() => document.querySelector('#map-host').dataset.ready === 'true', {}, { timeout: 40000 });
 const currentTime = page => page.evaluate(() => inspectMap()._controls.find(control => control instanceof deck.MapLibreOverlay)._deck.props.layers.find(layer => layer.id === 'trips').props.currentTime);
@@ -112,7 +112,7 @@ try {
   await page.unroute('https://tiles.openfreemap.org/styles/dark');
   await page.getByRole('button', { name: 'Reload map' }).click();
   await waitReady(page);
-  await page.route('**/map-demo/buildings.json', route => route.fulfill({ status: 503, body: 'Unavailable' }));
+  await page.route('**/examples/taxi/buildings.json', route => route.fulfill({ status: 503, body: 'Unavailable' }));
   await page.reload();
   await page.getByRole('button', { name: 'Reload map' }).waitFor();
   assert.match(await page.locator('#status').innerText(), /routes or buildings could not load/);
@@ -131,7 +131,7 @@ try {
   assert.deepEqual(errors, []);
   const sourceCoverage = new Map();
   for (const entry of await page.coverage.stopJSCoverage()) {
-    if (!entry.source || !['/map-demo/setup.js', '/map-demo/trips.js'].includes(new URL(entry.url).pathname)) continue;
+    if (!entry.source || !['/examples/taxi/setup.js', '/examples/taxi/trips.js'].includes(new URL(entry.url).pathname)) continue;
     const covered = new Uint8Array(entry.source.length);
     const ranges = entry.functions.flatMap(fn => fn.ranges).sort((a, b) => (b.endOffset - b.startOffset) - (a.endOffset - a.startOffset));
     for (const range of ranges) covered.fill(range.count > 0 ? 1 : 0, range.startOffset, range.endOffset);

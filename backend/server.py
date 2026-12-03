@@ -403,17 +403,17 @@ def _is_loopback_host(hostname: str) -> bool:
         return False
 
 
-def validate_frontend(frontend_dir: str | Path) -> Path:
+def validate_frontend(frontend_dir: str | Path, entry_document: str = "index.html") -> Path:
     root = Path(frontend_dir)
     if not root.is_dir():
         raise StartupError(
             f"Frontend directory '{root}' is missing. Integrate the frontend/ assets; "
             "the server does not expose substitute files or directories outside frontend/."
         )
-    index = root / "index.html"
+    index = root / entry_document
     if not index.is_file():
         raise StartupError(
-            f"Frontend directory '{root}' has no index.html. Integrate the complete "
+            f"Frontend directory '{root}' has no {entry_document}. Integrate the complete "
             "frontend/ assets before starting."
         )
     return root.resolve()
@@ -431,9 +431,11 @@ class SwitchyardHTTPServer(ThreadingHTTPServer):
         handler_class: type[BaseHTTPRequestHandler],
         service: SwitchyardService,
         frontend_root: Path,
+        entry_document: str,
     ):
         self.service = service
         self.frontend_root = frontend_root
+        self.entry_document = entry_document
         super().__init__(server_address, handler_class)
 
 
@@ -658,7 +660,9 @@ class SwitchyardHandler(BaseHTTPRequestHandler):
             if part == "..":
                 raise ApiError(404, "static resource not found")
             parts.append(part)
-        candidate = self.frontend_root.joinpath(*parts) if parts else self.frontend_root / "index.html"
+        if not parts or parts == ["index.html"]:
+            parts = [self.server.entry_document]
+        candidate = self.frontend_root.joinpath(*parts)
         try:
             resolved = candidate.resolve(strict=False)
         except OSError as exc:
@@ -713,6 +717,8 @@ def create_server(
     frontend_dir: str | Path | None = None,
     simulation_factory: Callable[..., Any] | None = None,
     benchmark_runner: Callable[..., dict] | None = None,
+    *,
+    entry_document: str | None = None,
 ) -> SwitchyardHTTPServer:
     """Validate startup inputs, construct the service, and bind loopback."""
     if not _is_loopback_host(host):
@@ -724,7 +730,10 @@ def create_server(
         raise StartupError("Internal port must be an integer between 0 and 65535")
 
     scenario_path = Path(scenario_dir) if scenario_dir is not None else DEFAULT_SCENARIO_DIR
-    frontend_path = validate_frontend(frontend_dir if frontend_dir is not None else DEFAULT_FRONTEND_DIR)
+    assets = Path(frontend_dir) if frontend_dir is not None else DEFAULT_FRONTEND_DIR
+    if entry_document is None:
+        entry_document = "classic/index.html" if (assets / "classic/index.html").is_file() else "index.html"
+    frontend_path = validate_frontend(assets, entry_document)
 
     if simulation_factory is None or benchmark_runner is None:
         integrated_simulation, integrated_runner = load_integrations()
@@ -740,7 +749,7 @@ def create_server(
         autostart=True,
     )
     try:
-        return SwitchyardHTTPServer((host, port), SwitchyardHandler, service, frontend_path)
+        return SwitchyardHTTPServer((host, port), SwitchyardHandler, service, frontend_path, entry_document)
     except OSError as exc:
         if exc.errno == errno.EADDRINUSE:
             raise StartupError(

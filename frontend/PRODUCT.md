@@ -7,7 +7,7 @@ web
 
 ## Stack
 
-The owner selected deck.gl + MapLibre + OpenFreeMap as the next map foundation, replacing the Google-key starter. `map-demo/` runs separately without a build or API key. It runs the actual Python simulator on geographic variants of the existing fleet scenarios, with OpenStreetMap roads. Buildings are fully hidden on the simulator map. Internet is required only for the basemap; fleet demand and travel costs are explicitly modeled. The original taxi example remains a separate sample.
+The owner selected deck.gl + MapLibre + OpenFreeMap as the next map foundation, replacing the Google-key starter. `map-demo/` is the default application served by `./start.sh` and needs no build or API key. It runs the actual Python simulator on geographic variants of the existing fleet scenarios, with OpenStreetMap roads. Buildings are fully hidden on the simulator map. Internet is required only for the basemap; fleet demand and travel costs are explicitly modeled. The original taxi example remains a separate sample.
 
 The retained offline command center uses plain HTML, CSS and native ES modules. Vendored MapLibre GL JS supplies its map engine; no build, external fonts, remote map tiles, or network assets are required for that surface. Python's same-origin loopback service supplies all operational data.
 

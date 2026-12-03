@@ -48,7 +48,7 @@
     <header><h2>Locations</h2><button id="cancel-points" class="quiet">Cancel</button></header>
     <div class="points-body">
 
-    <label>Location<select id="point-select"><option value="">Choose a point</option></select></label>
+    <div class="point-picker"><label>Location<select id="point-select"><option value="">Choose a point</option></select></label><button id="place-point" type="button" aria-pressed="false" aria-describedby="point-status">Add on map</button></div>
     <p id="point-status" class="muted" role="status" aria-live="polite">Choose a point or add one.</p>
     <form id="point-form" hidden>
       <div class="quantity-row"><label for="point-available">Scooters here</label><div class="quantity-stepper"><button type="button" data-adjust="available" data-delta="-1" aria-label="Remove one scooter"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10"/></svg></button><input id="point-available" type="number" min="0" max="1000" step="1" inputmode="numeric" required><button type="button" data-adjust="available" data-delta="1" aria-label="Add one scooter"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10M10 5v10"/></svg></button></div></div>
@@ -56,7 +56,7 @@
       <p id="point-action"></p>
       <div class="point-extra"><details class="point-access-details"><summary>Road-side access</summary><p id="point-access" class="muted"></p></details><button id="remove-point" type="button" class="quiet">Remove point</button></div>
     </form>
-    <details class="secondary-section point-tools"><summary>Add or clear locations</summary><div class="actions"><button id="center-point">Add at map center</button><button id="clear-points">Clear points</button></div></details>
+    <details class="secondary-section point-tools"><summary>Manage locations</summary><div class="actions"><button id="clear-points">Clear points</button></div></details>
     </div>
     <footer class="layout-summary"><p id="layout-balance" role="status" aria-live="polite"></p><p id="route-preview-status" class="muted" role="status" aria-live="polite"></p><button id="apply-points" class="primary">Apply locations</button><p class="muted model-note">Applying starts a new run.</p></footer>
   </section>

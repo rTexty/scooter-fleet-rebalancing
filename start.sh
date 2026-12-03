@@ -17,4 +17,8 @@ fi
 
 PORT=${PORT:-8765}
 export PORT
-exec "$PYTHON_BIN" backend/server.py
+case "${1:-}" in
+  "") exec "$PYTHON_BIN" -u frontend/map-demo/serve.py --backend "$ROOT" --port "$PORT" ;;
+  --classic) exec "$PYTHON_BIN" -u backend/server.py ;;
+  *) echo "Usage: ./start.sh [--classic]" >&2; exit 2 ;;
+esac

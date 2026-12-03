@@ -10,9 +10,9 @@ A 1,000-case package, benchmarks_v2.zip, already exists. Its presence does not i
 Supply the generated original benchmark ZIP and presentation/backup/junction.html. The archive given to the course belongs to its providers. Credit it when showing their inputs or evaluator output.
 
 ## Presentation, 3 December by 08:50 Innopolis time
-One member uploads the team's English PDF to Moodle. Before uploading, enter confirmed names and actual responsibilities, including inactivity where applicable, plus the private GitLab URL on slide 12 of the [editable Downtown presentation](../presentation/dispatch-2026/Switchyard.pptx). Export the PDF and open it to check the link. Use the actual team name as the filename. A local Git commit does not grant judges GitLab access.
+One member uploads [CoachБратаны.PDF](../presentation/dispatch-2026/CoachБратаны.PDF) to Moodle. The [editable slides](../presentation/dispatch-2026/CoachБратаны.pptx) include the five team members, their assigned defense topics and the GitHub link on slide 12. Each participant should confirm their own work before submission.
 
-The repository stays private until the submission deadline. The authorized repository owner can then use GitLab project visibility settings to make it public after the deadline and verify the submitted link opens without sign-in. Publication and Moodle/Telegram submission are separate human actions.
+The team uses a private GitHub repository. The brief names GitLab. Confirm whether the course accepts GitHub and whether the judges can open the link. Repository visibility and Moodle submission remain under the team's control.
 
 ## Defense, 3 December from 11:00
 Instructors announce the order and rooms by 10:30. Every member attends in person unless DoE provides proof of a qualifying excuse. One presentation and live prototype must fit ten minutes. Five minutes of questions follow. Use the [timed demo and Q&A](../presentation/dispatch-2026/defense.md) and the [recorded offline replay](../presentation/backup/junction.html).

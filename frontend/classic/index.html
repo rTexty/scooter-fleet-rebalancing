@@ -1,14 +1,15 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <base href="/classic/">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0e1419">
   <meta name="description" content="Switchyard — an offline command center for fleet rebalancing.">
   <title>Switchyard · Fleet command center</title>
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./vendor/maplibre/maplibre-gl.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./map-workspace.css">
   <script type="module" src="./app.js"></script>
@@ -16,7 +17,7 @@
 <body class="inspector-open">
   <a class="skip-link" href="#workspace">Skip to operations</a>
   <header class="topbar">
-    <a class="brand" href="./" aria-label="Switchyard home"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M8 9h6c5 0 5 14 10 14M8 23h6c5 0 5-14 10-14" fill="none" stroke="white" stroke-width="2.5"/><circle cx="8" cy="9" r="2" fill="white"/><circle cx="8" cy="23" r="2" fill="white"/></svg><span>Switchyard<span class="brand-caption">Fleet command center</span></span></a>
+    <a class="brand" href="/" aria-label="Switchyard home"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M8 9h6c5 0 5 14 10 14M8 23h6c5 0 5-14 10-14" fill="none" stroke="white" stroke-width="2.5"/><circle cx="8" cy="9" r="2" fill="white"/><circle cx="8" cy="23" r="2" fill="white"/></svg><span>Switchyard<span class="brand-caption">Fleet command center</span></span></a>
     <nav class="main-nav" aria-label="Main navigation">
       <button class="nav-button active" data-view="operations" aria-pressed="true"><span data-icon="map"></span>Operations</button>
       <button class="nav-button" data-view="benchmarks" aria-pressed="false"><span data-icon="chart"></span>Benchmarks</button>

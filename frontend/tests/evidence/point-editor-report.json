@@ -1,9 +1,9 @@
 {
   "checks": [
     "Cancel discards the draft without touching actual inventory, time or routes",
-    "Map click previews actual OSM facade/road approach; point and van stop are distinct; quantities balance before applying",
+    "Desktop placement waits for the click and keeps the selected screen coordinate and camera. OSM resolves a distinct roadside stop.",
     "Real backend executes pickup/dropoff, reload retains custom layout, actual route CSV contains both services",
-    "390px editor has touch-sized inputs, no horizontal overflow, keyboard cancel preserves completed inventory",
+    "An off-centre touch places the marker at the tapped pixel on a 390px viewport. Quantity controls remain accessible and cancel preserves inventory.",
     "Replacing an existing custom layout refreshes the clickable road network, even though its catalog ID stays the same"
   ],
   "errors": [],
@@ -21,31 +21,31 @@
     ]
   },
   "coverage": {
-    "/map-demo/simulator.js": 69.9,
-    "/map-demo/fleet-map.js": 91.2,
-    "/map-demo/point-editor.js": 94.5
+    "/map-demo/simulator.js": 57.7,
+    "/map-demo/fleet-map.js": 83.9,
+    "/map-demo/point-editor.js": 87.8
   },
   "finalInventory": {
-    "point_5912e7b300364902b9baea5266bb398b": 0,
-    "point_a0e7a281463d4de2b9c100d4fc8f5018": 8
+    "point_522a3b9b6f6b483a8eb0f71c86accc6b": 0,
+    "point_3f47eb8dc5ce4bffa3fe7d8d58e023d4": 8
   },
   "services": [
     {
       "type": "service",
       "truck_id": "van_01",
-      "station_id": "point_5912e7b300364902b9baea5266bb398b",
+      "station_id": "point_522a3b9b6f6b483a8eb0f71c86accc6b",
       "pickup": 8,
       "drop": 0,
-      "minute": 1.1128160490903904,
+      "minute": 2.096633717916847,
       "id": "svc-1"
     },
     {
       "type": "service",
       "truck_id": "van_01",
-      "station_id": "point_a0e7a281463d4de2b9c100d4fc8f5018",
+      "station_id": "point_3f47eb8dc5ce4bffa3fe7d8d58e023d4",
       "pickup": 0,
       "drop": 8,
-      "minute": 1.579732213276035,
+      "minute": 2.563543429817533,
       "id": "svc-2"
     }
   ]

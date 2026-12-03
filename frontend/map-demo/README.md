@@ -1,16 +1,10 @@
 # Switchyard geographic simulator
 
-The approved deck.gl + MapLibre + OpenFreeMap map now runs the actual Switchyard Python simulator. The default page shows geographic fleet scenarios, not the taxi animation. The original, explicitly labeled NYC taxi sample remains at `sample.html`.
+The approved deck.gl + MapLibre + OpenFreeMap map now runs the actual Switchyard Python simulator. The default page shows geographic fleet scenarios, not the taxi animation. The original, explicitly labeled NYC taxi sample remains at [examples/taxi](../examples/taxi/index.html).
 
 ## Run
 
-From the worktree root, point the launcher at the integrated repository containing `backend/` and `benchmarks/`:
-
-```sh
-python3 frontend/map-demo/serve.py --backend . --port 58647
-```
-
-Open <http://127.0.0.1:58647/map-demo/>. Python 3.10+ and a WebGL2-capable browser are required. No package install, build, key or billing account is needed. A plain static server supports `sample.html` only; the simulator requires this Python launcher.
+From the repository root, run `./start.sh` and open <http://127.0.0.1:8765/>. Python 3.10+ and a WebGL2-capable browser are required. No package install, build, key or billing account is needed. The taxi rendering example can run on a static server. The dispatcher uses the Python service.
 
 `serve.py` imports the existing `backend.server.create_server` and runs it against this frontend and the geographic scenario catalog. The simulation, solver, validator, serialization and same-origin write checks are reused unchanged. Launcher-only authoring and preview endpoints extend the existing API; the integrated repository is unchanged. The launcher binds to loopback and allows only `tiles.openfreemap.org` as an external map host.
 
@@ -28,7 +22,7 @@ Open <http://127.0.0.1:58647/map-demo/>. Python 3.10+ and a WebGL2-capable brows
 
 ## Place your own scooter points
 
-Open **Locations**, then click inside the outlined Lower Manhattan area. **Add at map center** provides a keyboard alternative using the unobstructed map area. Select a scooter and use the native **− / +** buttons or type directly into **Scooters here** and **Leave here**. Starting stock above the target requires pickup; stock below the target requires delivery. Buttons respect the 0–1000 bounds, work from the keyboard, and update the marker count immediately. A station's ordinary inspector also has **Edit scooters**, opening that point directly. Clear/remove affects the draft only. Cancel/Escape leaves the current simulation intact. Access details are collapsed so quantities remain the primary controls.
+Open **Locations → Add on map**, then click or tap a spot inside the outlined Lower Manhattan area. The marker appears at that spot and the camera stays put. To place with the keyboard, activate **Add on map**, pan with the arrow keys and press Enter at the crosshair. Escape cancels placement. Selecting a location from the list brings it into view. Select a scooter and use the native **− / +** buttons or type directly into **Scooters here** and **Leave here**. Starting stock above the target requires pickup; stock below the target requires delivery. Buttons respect the 0–1000 bounds, work from the keyboard, and update the marker count immediately. A station's ordinary inspector also has **Edit scooters**, opening that point directly. Clear/remove affects the draft only. Cancel/Escape leaves the current simulation intact. Access details are collapsed so quantities remain the primary controls.
 
 New points highlight their actual access road immediately. Once pickup/delivery totals balance, a debounced preview uses the same real simulator and shows colored dashed truck routes before application. Preview requests never publish a case or modify live state/catalog. Edits invalidate previous routes; late responses cannot resurrect a closed or changed draft. Existing run incidents are hidden during this preview because applying a layout starts a fresh run. The dotted on-site connector remains distinct from the drivable road route.
 
@@ -77,9 +71,9 @@ To refresh deliberately, download the source XML and also pass `--xml /path/to/e
 
 ## Reused map foundation
 
-- [Official TripsLayer example](https://deck.gl/examples/trips-layer), [pinned source](https://github.com/visgl/deck.gl/blob/0b3c1abee870bd295fd2e4a5f775761ef49376a6/examples/website/trips/app.tsx): ready-made OpenFreeMap Dark style and map integration. At the owner's request, the simulator removes the 3D building layer and hides every basemap layer sourced from buildings; only the separate historical sample retains its original buildings.
+- [Official TripsLayer example](https://deck.gl/examples/trips-layer), [pinned source](https://github.com/visgl/deck.gl/blob/0b3c1abee870bd295fd2e4a5f775761ef49376a6/examples/website/trips/app.tsx): ready-made OpenFreeMap Dark style and map integration. At the owner's request, the simulator removes the 3D building layer and hides every basemap layer sourced from buildings; only the separate taxi sample retains its original buildings.
 - [Official MapLibreOverlay integration](https://deck.gl/docs/developer-guide/base-maps/using-with-maplibre), interleaved shared WebGL2 canvas.
-- Original [deck.gl-data](https://github.com/visgl/deck.gl-data/tree/632cedcf16dcc5e822966ae9d45c27876c93780d/examples/trips) buildings and taxi data, MIT repository license in `LICENSE.data`. Taxi routes are loaded only by `sample.html`.
+- Original [deck.gl-data](https://github.com/visgl/deck.gl-data/tree/632cedcf16dcc5e822966ae9d45c27876c93780d/examples/trips) buildings and taxi data, MIT repository license in `LICENSE.data`. The taxi example loads its own original routes.
 - deck.gl 9.4.2 (MIT) and existing MapLibre GL JS 6.20.0 (BSD-3-Clause), locally vendored with notices.
 - The original sample adapter retains its Google Apache-2.0 notice and `LICENSE.google`. There are no Google requests or credentials.
 - `provenance.json` retains exact source revisions and hashes for upstream sample assets.

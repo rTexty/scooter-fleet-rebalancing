@@ -1,7 +1,7 @@
-import { request, validateSnapshot, validateBenchmark } from './api.js';
+import { request, validateSnapshot, validateBenchmark } from '../api.js';
 import { NetworkMap } from './map.js';
-import { roadIds, incidentRoad } from './geometry.js';
-import { escapeHTML as esc, icon, ALGORITHMS, csv, download, remainingRows, executionRows } from './format.js';
+import { roadIds, incidentRoad } from '../geometry.js';
+import { escapeHTML as esc, icon, ALGORITHMS, csv, download, remainingRows, executionRows } from '../format.js';
 import * as view from './views.js';
 
 const $ = selector => document.querySelector(selector);

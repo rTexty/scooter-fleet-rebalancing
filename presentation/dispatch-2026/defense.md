@@ -1,6 +1,6 @@
 # Switchyard Downtown defense
 
-Use the [PDF for projection](Switchyard.PDF) and the [editable PowerPoint with speaker notes](Switchyard.pptx). Twelve slides make up the ten-minute defense. Slides 13–15 provide the complete Downtown service ledger and supporting results for questions.
+Use the [PDF for projection](CoachБратаны.PDF) and the [editable PowerPoint with speaker notes](CoachБратаны.pptx). Twelve slides make up the ten-minute defense. Slides 13–15 provide the complete Downtown service ledger and supporting results for questions.
 
 ## Timed rehearsal
 
@@ -14,10 +14,22 @@ Use the [PDF for projection](Switchyard.PDF) and the [editable PowerPoint with s
 | 4:10–5:40 | 6 and live map | Close Liberty Street and resume. Show the cargo and changed route. The slide uses exactly minute 2.25. With the closure the fleet travels 21.25 km. Van 03 still finishes last at 19.13 minutes. All targets are met. |
 | 5:40–6:25 | 7 | Open Trucks, then Change fleet size. The four measured fleet sizes all served the same demand. Six of the twelve available vans served in the fastest run, which finished at 9.88 minutes. All five served in the five-van run, finishing at 11.74 minutes. Keep the 12-truck option as a draft during the live benchmark. |
 | 6:25–7:25 | 8 | Compare the recorded distance-first results for nine Downtown runs and 3,000 externally evaluated runs. These tables use economy mode. Hill climbing saves kilometres in both comparisons. Its Downtown finish takes longer than greedy. |
-| 7:25–8:10 | 9 | In Locations edit a pickup, preview its road access, then cancel. Explain the separate two-point test that collected and delivered eight scooters. |
+| 7:25–8:10 | 9 | In Locations choose Add on map, tap the desired spot, inspect the roadside stop and cancel. Explain the separate two-point test that collected and delivered eight scooters. |
 | 8:10–8:55 | 10 | Give one strength judges saw, preservation of a moving van's load, and one limitation, synthetic demand and traffic. |
 | 8:55–9:25 | 11 | Propose measuring actual time at the curb and comparing simulated finish times with driver logs. |
 | 9:25–10:00 | 12 | Credit the authors of the shared course evaluator and data, then state each person's verified contribution. Open the source repository if judges request it. |
+
+## Presenters
+
+| Presenter | Assigned defense topic |
+|---|---|
+| Kamil Akhmadiev | Introduce the dispatch problem and drive the live map on slides 1–3 and 9. |
+| Artem Tiglev | Explain directed roads, weights and A* on slide 4. |
+| Danil Lebedev | Explain allocation and the mileage limit on slides 4–5. |
+| Pavel Romanov | Demonstrate the Liberty Street closure and preserved van state on slide 6. |
+| Daniil Vishnevskii | Compare fleet sizes and benchmark modes on slides 7–8. |
+
+Kamil closes the main presentation and credits the external sources. Each member can use slides 13–15 to answer questions about their topic and describe their own contribution.
 
 ## Live benchmark and fallback
 
@@ -38,7 +50,7 @@ For an offline, deterministic replay of the exact slides 5–7 experiment on the
 python3 presentation/dispatch-2026/downtown_replay.py
 ```
 
-The command runs the live and economy controls, four live fleet sizes and the matched street closure. It verifies the event prefix, every vehicle’s position and load, Van 02’s next leg, the absence of new entries into the closed street and the independently replayed totals. The [saved evidence](evidence/downtown-defense.json) contains the open-road event log, before-and-after paths and fleet totals. The illustrated map on slide 6 remains available offline. The classic dispatcher launched by `./start.sh` also provides an interactive offline demonstration on a separate schematic graph. The in-room defense still requires a working demonstration.
+The command runs the live and economy controls, four live fleet sizes and the matched street closure. It verifies the event prefix, every vehicle’s position and load, Van 02’s next leg, the absence of new entries into the closed street and the independently replayed totals. The [saved evidence](evidence/downtown-defense.json) contains the open-road event log, before-and-after paths and fleet totals. The illustrated map on slide 6 remains available offline. The classic dispatcher launched by `./start.sh --classic` also provides an interactive offline demonstration on a separate schematic graph. The in-room defense still requires a working demonstration.
 
 ## Five-minute Q&A
 
@@ -53,4 +65,4 @@ The command runs the live and economy controls, four live fleet sizes and the ma
 | What are the course assumptions? | The three original presets use 150, 180 and 200 scooters and 2, 3 and 5 initially empty vans of capacity ten. Four demand windows are available. The model assumes automatic charging and represents rentals through aggregate targets. |
 | What is the bonus claim? | The location editor computes a legal roadside stop and previews a balanced transfer before applying it. Flexible fleet sizing adds a measurable second example. The shared course benchmark and evaluator were supplied externally. |
 
-Before submission, confirm the registered team name, names and actual responsibilities on slide 12. The deck links to the verified private GitHub repository at the owner's request. Week 14 also asks for the course GitLab link inside the PDF. One member submits `TeamName.PDF` to Moodle by 3 December 2026 at 08:50 Innopolis time. Defenses begin at 11:00.
+Team CoachБратаны uses GitHub. Slide 12 contains the five team members, their assigned defense topics and the repository link. The Week 14 brief specifies GitLab, so acceptance of GitHub is a course decision. One member submits `CoachБратаны.PDF` to Moodle by 3 December 2026 at 08:50 Innopolis time. Defenses begin at 11:00.

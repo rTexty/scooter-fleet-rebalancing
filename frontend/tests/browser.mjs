@@ -11,7 +11,7 @@ const evidence = resolve(root, 'tests/evidence');
 await mkdir(evidence, { recursive: true });
 const server = createServer(async (req, res) => {
   const pathname = new URL(req.url, 'http://127.0.0.1').pathname;
-  const file = resolve(root, `.${pathname === '/' ? '/index.html' : pathname}`);
+  const file = resolve(root, `.${pathname === '/' ? '/classic/index.html' : pathname}`);
   if (!file.startsWith(`${root.replace(/\/$/, '')}${sep}`)) { res.writeHead(403).end(); return; }
   try { res.setHeader('Content-Type', ({ '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.svg': 'image/svg+xml' })[extname(file)] ?? 'application/octet-stream'); res.end(await readFile(file)); }
   catch { res.writeHead(404).end('Not found'); }

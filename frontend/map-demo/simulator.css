@@ -80,6 +80,15 @@ dd { margin: 4px 0 0; font-size: 18px; font-weight: 500; }
 #points-panel { top: 16px; right: 72px; width: 352px; max-height: calc(100dvh - 120px); display: flex; flex-direction: column; overflow: hidden; }
 #points-panel > header { flex-shrink: 0; padding: 12px 16px 4px; }
 .points-body { overflow: auto; min-height: 0; padding: 0 16px; scrollbar-color: #59636e var(--surface); scrollbar-width: thin; }
+.point-picker { display: flex; align-items: flex-end; gap: 8px; }
+.point-picker label { flex: 1; min-width: 0; }
+#place-point { white-space: nowrap; }
+.placing-point #points-panel :is(.point-picker label, #point-form, .point-tools, .layout-summary) { display: none; }
+.placing-point .draft-marker { pointer-events: none; }
+html[data-input=keyboard] .placing-point #map-host:has(canvas:focus)::after {
+  content: '+'; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  color: white; text-shadow: 0 0 3px black, 0 0 6px black; font: bold 26px monospace; pointer-events: none;
+}
 .point-tools .actions { padding-bottom: 12px; }
 .point-tools button { font-size: 13px; }
 #point-status { margin: 8px 0 16px; font-size: 12px; }

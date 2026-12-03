@@ -1,6 +1,6 @@
-import { Map as GLMap, Marker, NavigationControl } from './vendor/maplibre/maplibre-gl.mjs';
-import { createGeometry, vehiclePosition, movementFrames, positionAt } from './geometry.js';
-import { escapeHTML as esc, colorFor, number, signed, stationName, inventoryStates, icon } from './format.js';
+import { Map as GLMap, Marker, NavigationControl } from '../vendor/maplibre/maplibre-gl.mjs';
+import { createGeometry, vehiclePosition, movementFrames, positionAt } from '../geometry.js';
+import { escapeHTML as esc, colorFor, number, signed, stationName, inventoryStates, icon } from '../format.js';
 
 const collection = features => ({ type: 'FeatureCollection', features });
 const feature = (type, coordinates, properties = {}) => ({ type: 'Feature', properties, geometry: { type, coordinates } });

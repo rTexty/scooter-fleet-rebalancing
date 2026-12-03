@@ -1,6 +1,6 @@
 [
   {
-    "file": "LICENSE.google",
+    "file": "../examples/taxi/LICENSE.google",
     "source": "https://raw.githubusercontent.com/googlemaps-samples/js-api-samples/14102138f1ab432453761d3bd9cc371e58ae64d5/LICENSE",
     "sha256": "bbd549079ce89a645a7b2f200b3565e133a86d5af1d5d603386c5209ad78c095",
     "bytes": 10255
@@ -20,19 +20,19 @@
     "bytes": 1055
   },
   {
-    "file": "trips-v7.json",
+    "file": "../examples/taxi/trips-v7.json",
     "source": "https://raw.githubusercontent.com/visgl/deck.gl-data/632cedcf16dcc5e822966ae9d45c27876c93780d/examples/trips/trips-v7.json",
     "sha256": "e5ec75520944b79731dfa3a316fd3b40f23d84685fef5fa5342816586b9d54f8",
     "bytes": 1892958
   },
   {
-    "file": "buildings.json",
+    "file": "../examples/taxi/buildings.json",
     "source": "https://raw.githubusercontent.com/visgl/deck.gl-data/632cedcf16dcc5e822966ae9d45c27876c93780d/examples/trips/buildings.json",
     "sha256": "446b67495e58d2925eeeca34a80b6814af25a6de15cd71d306216a4327d03222",
     "bytes": 393487
   },
   {
-    "file": "LICENSE.data",
+    "file": "../examples/taxi/LICENSE.data",
     "source": "https://raw.githubusercontent.com/visgl/deck.gl-data/632cedcf16dcc5e822966ae9d45c27876c93780d/LICENSE",
     "sha256": "5394f8c3ffff0d0fde600d2913792516ca586e905a235a5c32bfd563f5b2f0e7",
     "bytes": 1080

@@ -6,7 +6,13 @@ export class PointEditor {
   constructor({ map, algorithm, pause, apply, closePanels, changed }) {
     Object.assign(this, { map, algorithm, pause, apply, closePanels, changed, points: [], sequence: 0, active: false, pending: false });
     $('#cancel-points').onclick = () => this.close();
-    $('#center-point').onclick = () => this.add(this.map().map.unproject(this.visibleCenter()).toArray());
+    $('#place-point').onclick = () => this.setPlacing(!this.placing);
+    $('#map-host').addEventListener('keydown', event => {
+      if (this.placing && event.key === 'Enter' && event.target === this.map().map.getCanvas()) {
+        event.preventDefault();
+        this.add(this.map().map.getCenter().toArray());
+      }
+    });
     $('#clear-points').onclick = () => { this.sequence++; this.pending = false; this.points = []; this.selected = null; this.render(); };
     $('#point-select').onchange = e => this.select(e.target.value);
     $('#remove-point').onclick = () => { this.points = this.points.filter(p => p.id !== this.selected); this.selected = null; this.render(); };
@@ -38,7 +44,7 @@ export class PointEditor {
     $('#points-panel').hidden = false;
     $('#edit-points').setAttribute('aria-expanded', 'true');
     this.map().onPlace = coordinate => this.add(coordinate);
-    this.map().onDraftSelect = id => this.select(id);
+    this.map().onDraftSelect = id => this.select(id, false);
     document.body.classList.add('map-editing');
     this.render();
     this.changed();
@@ -47,7 +53,8 @@ export class PointEditor {
   }
 
   close() {
-    this.sequence++; this.active = false; this.pending = false;
+    this.setPlacing(false);
+    this.active = false;
     clearTimeout(this.previewTimer); this.previewSequence = (this.previewSequence ?? 0) + 1; this.previewKey = null;
     $('#points-panel').hidden = true;
     $('#edit-points').setAttribute('aria-expanded', 'false');
@@ -58,8 +65,25 @@ export class PointEditor {
     $('#edit-points').focus();
   }
 
+  setPlacing(enabled) {
+    this.placing = enabled;
+    document.body.classList.toggle('placing-point', enabled);
+    $('#place-point').setAttribute('aria-pressed', String(enabled));
+    $('#place-point').textContent = enabled ? 'Cancel placement' : 'Add on map';
+    this.sequence++; this.pending = false;
+    if (enabled) {
+      $('#point-status').textContent = document.documentElement.dataset.input === 'keyboard'
+        ? 'Pan with arrow keys. Press Enter to place at the crosshair.'
+        : 'Tap the map where you want the scooters.';
+      this.map().map.getCanvas().focus({ preventScroll: true });
+    } else {
+      $('#point-status').textContent = '';
+      this.summary();
+    }
+  }
+
   async add(coordinate) {
-    if (!this.active || this.saving) return;
+    if (!this.active || this.saving || this.pending) return;
     if (this.points.length >= 50) { $('#point-status').textContent = 'Up to 50 points per layout. Remove a point before adding another.'; return; }
     const sequence = ++this.sequence;
     this.pending = true; this.summary();
@@ -69,7 +93,9 @@ export class PointEditor {
       if (!this.active || sequence !== this.sequence) return;
       const id = `point_${crypto.randomUUID().replaceAll('-', '')}`;
       this.points = [...this.points, { id, longitude: coordinate[0], latitude: coordinate[1], available: 0, target: 0, access }];
-      this.pending = false; this.select(id); $('#point-available').focus();
+      this.setPlacing(false);
+      this.select(id, false);
+      if (document.documentElement.dataset.input === 'keyboard') $('#point-available').focus({ preventScroll: true });
     } catch (error) {
       if (sequence === this.sequence && this.active) $('#point-status').textContent = error.message;
     } finally {
@@ -83,10 +109,10 @@ export class PointEditor {
     return innerWidth <= 700 ? [innerWidth / 2, (overview.bottom + panel.top) / 2] : [(overview.right + panel.left) / 2, innerHeight / 2];
   }
 
-  select(id) {
+  select(id, pan = true) {
     this.selected = id; this.render();
     const point = this.points.find(p => p.id === id);
-    if (point) {
+    if (point && pan) {
       const [x, y] = this.visibleCenter();
       this.map().map.easeTo({ center: [point.longitude, point.latitude], offset: [x - innerWidth / 2, y - innerHeight / 2], duration: 0 });
     }
@@ -103,7 +129,7 @@ export class PointEditor {
       const access = point.access;
       $('#point-access').textContent = access ? `Van stops on ${access.street}. ${access.building_id ? 'Approach via the closest unobstructed building side.' : 'Nearest unobstructed road-side approach.'} ${access.access_m} m from point to stop. The dotted connector is on-site access, not a van route.` : 'Existing road-junction stop.';
     }
-    $('#point-status').textContent = point ? '' : `${this.points.length} points · Click inside the outlined area.`;
+    $('#point-status').textContent = point ? '' : 'Select a location to edit or tap the map to add one.';
     this.summary(); this.updateMap(); this.queuePreview();
   }
 

@@ -2,25 +2,38 @@
 
 Switchyard plans van routes to move shared scooters from surplus locations to shortages. In the Downtown Manhattan daytime simulation, three vans deliver 54 scooters in 19.13 minutes. The economy plan finishes in 37.28 minutes and uses 1.72 fewer fleet kilometres.
 
-**Hackathon defense** · [Open the 15-slide PDF](presentation/dispatch-2026/Switchyard.PDF) · [Edit the same slides in PowerPoint](presentation/dispatch-2026/Switchyard.pptx) · [Timed demo and Q&A](presentation/dispatch-2026/defense.md)
+**Hackathon defense** · [Open the 15-slide PDF](presentation/dispatch-2026/CoachБратаны.PDF) · [Edit the same slides in PowerPoint](presentation/dispatch-2026/CoachБратаны.pptx) · [Timed demo and Q&A](presentation/dispatch-2026/defense.md)
 
 ## Lower Manhattan fleet dispatcher
 
 The current release uses the geographic map, editable pickup and drop-off locations, live van loads and a service ledger. Run it from the repository root with Python 3.10+ and a WebGL2-capable browser.
 
-    python3 frontend/map-demo/serve.py --backend . --port 58647
+    ./start.sh
 
-Open **http://127.0.0.1:58647/**. The default Downtown plan covers 111 named streets, 523 junctions and 898 directed sections. Choose **Trucks → Change fleet size** to start a plan with 2–12 empty capacity-ten vans. The course presets retain their original 2, 3 and 5 vans. Use **Start routes**, select a truck to inspect its stops, or open **Roads** and search a street to close or reopen its sections together. Clicking the map edits an individual section. **Locations** lets you preview a change before applying it. OpenFreeMap supplies the online background tiles. The routing graph, stock, traffic scenarios and Python simulation are local.
+Open **http://127.0.0.1:8765/**. Set `PORT` to choose another port. The default Downtown plan covers 111 named streets, 523 junctions and 898 directed sections. Choose **Trucks → Change fleet size** to start a plan with 2–12 empty capacity-ten vans. The course presets retain their original 2, 3 and 5 vans. Use **Start routes**, select a truck to inspect its stops, or open **Roads** and search a street to close or reopen its sections together. Clicking the map edits an individual section. **Locations → Add on map** lets you click or tap the exact place for a new scooter location. You can preview its roadside stop before applying it. OpenFreeMap supplies the online background tiles. The routing graph, stock, traffic scenarios and Python simulation are local.
 
 The geographic dashboard focuses on dispatch. Compare algorithms with the benchmark runner:
 
     python3 -m benchmarks.runner --scenario-dir frontend/map-demo/scenarios --scenario manhattan_easy,manhattan_medium,manhattan_hard --algorithm greedy,hill,anneal --seed 11,23,47 --budget 60 --out artifacts/manhattan
 
+## Project folders
+
+| Folder | Purpose |
+|---|---|
+| `frontend/map-demo/` | Main Manhattan dispatcher, road data, map controls and location editor. |
+| `frontend/classic/` | Optional offline interface for the schematic course scenarios. |
+| `frontend/examples/taxi/` | Original third-party rendering example with its sample data and licenses. |
+| `backend/` | The routing, allocation and simulation engine used by both interfaces. |
+| `benchmarks/` | Reproducible scenarios, the independent validator and measured results. |
+| `presentation/`, `docs/` | The team’s defense, evidence and technical documentation. |
+| `tests/`, `frontend/tests/`, `scripts/` | Automated checks and reproduction commands. |
+| `orchestration/` | Development decisions and task records. |
+
 ## Classic offline dispatcher
 
 Python 3.10 or later and a current browser are sufficient. From this checkout run:
 
-    ./start.sh
+    ./start.sh --classic
 
 Open **http://127.0.0.1:8765**. Set PORT to choose another port. The app serves its own street graph, scripts and map assets. The three cities are original schematic networks. No account, external map, database, build or API key is required. Each local server controls one shared simulation.
 
@@ -48,7 +61,7 @@ The release default pairs A* road search with hill climbing over a feasible tran
 | Model and implementation | [math](docs/mathematical-model.md) · [search](docs/algorithm-design.md) · [architecture](docs/architecture.md) · [contracts](docs/contracts.md) |
 | Research | [course evidence](docs/research/course-algorithm-compliance.md) · [literature](docs/research/algorithm-research.md) · [six-project comparison](docs/research/competitive-analysis.md) |
 | Acceptance | [release checks](orchestration/GATES.md) · [adversarial tests](docs/qa-adversarial.md) · [rubric mapping](docs/requirements-traceability.md) |
-| Submission | [official requirements](docs/requirements.md) · [deadlines, bonus inquiry and private GitLab handoff](docs/submission.md) |
+| Submission | [official requirements](docs/requirements.md) · [deadlines, bonus inquiry and source access](docs/submission.md) |
 
 ## Reproduce the checks
 
@@ -72,7 +85,7 @@ For the classic offline fallback, run the browser check with Playwright and an i
     CHROMIUM=/path/to/chromium node tests/defense-browser.cjs
     python3 scripts/defense_replay.py
 
-Before the Moodle export, confirm the registered team name, individual contributions and course GitLab link on slide 12. One team member submits the PDF under the registered team name. [Submission details](docs/submission.md)
+The PDF is named for team CoachБратаны. Slide 12 lists the five presenters, their assigned defense topics and the GitHub source link. Confirm each member’s actual contribution for grading. [Submission details](docs/submission.md)
 
 ## Limits
 

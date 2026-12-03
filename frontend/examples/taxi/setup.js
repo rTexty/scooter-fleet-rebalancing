@@ -1,4 +1,4 @@
-import { Map as GLMap, NavigationControl } from '../vendor/maplibre/maplibre-gl.mjs';
+import { Map as GLMap, NavigationControl } from '../../vendor/maplibre/maplibre-gl.mjs';
 import { createTripsOverlay } from './trips.js';
 
 const $ = selector => document.querySelector(selector);

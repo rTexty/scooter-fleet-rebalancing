@@ -2,7 +2,7 @@
 
 ## Owner-selected replacement foundation
 
-The owner selected deck.gl + MapLibre + OpenFreeMap. The map uses the ready-made Dark style and a 45-degree camera. The owner explicitly requested no buildings: remove the extruded layer and hide basemap building footprints. The live surface now shows actual Python simulation state on an OSM road graph, with explicitly modeled fleet demand. The original taxi example remains separate at `map-demo/sample.html`.
+The owner selected deck.gl + MapLibre + OpenFreeMap. The map uses the ready-made Dark style and a 45-degree camera. The owner explicitly requested no buildings: remove the extruded layer and hide basemap building footprints. The live surface now shows actual Python simulation state on an OSM road graph, with explicitly modeled fleet demand. The original taxi example remains separate at `examples/taxi/index.html`.
 
 Mode: Operate. Preserve the approved map presentation. The owner approved the map-first UI critique on 2026-12-03 and requested Unslop and Emil design engineering for implementation.
 

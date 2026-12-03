@@ -1,4 +1,4 @@
-import { escapeHTML as esc, number, signed, colorFor, icon, ALGORITHMS, PERIODS, remainingRows, executionRows, operationSummary, inventoryStates, benchmarkRows, COLORS, stationName } from './format.js';
+import { escapeHTML as esc, number, signed, colorFor, icon, ALGORITHMS, PERIODS, remainingRows, executionRows, operationSummary, inventoryStates, benchmarkRows, COLORS, stationName } from '../format.js';
 
 const $ = selector => document.querySelector(selector);
 const detail = (label, value, unit = '') => `<div><dt>${label}</dt><dd>${value}${unit ? ` <small>${unit}</small>` : ''}</dd></div>`;

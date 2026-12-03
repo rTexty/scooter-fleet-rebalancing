@@ -1,5 +1,7 @@
 # Frontend acceptance evidence
 
+The Downtown location editor is covered by the [current interaction report](point-editor-report.json), [desktop capture](points-draft-desktop.png) and [mobile capture](points-mobile.png). The editor waits for the map click or tap, keeps the camera still and applies the chosen spot independently of the van’s roadside stop. The sections below also include earlier design and offline-interface tests.
+
 Captured and reviewed on 2026-12-02 in installed Chromium, using Playwright. Switchyard screenshots use the explicitly labeled **browser test fixture**, confined to `frontend/tests/`. They are not measurements of the production solver.
 
 ## Passing checks

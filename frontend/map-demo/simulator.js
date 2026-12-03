@@ -275,7 +275,7 @@ $('#tilt').addEventListener('click', event => { if (!map) return; const tilted =
 document.addEventListener('pointerdown', () => { document.documentElement.dataset.input = 'pointer'; }, true);
 document.addEventListener('keydown', () => { document.documentElement.dataset.input = 'keyboard'; }, true);
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
-document.addEventListener('keydown', event => { if (event.key === 'Escape') { if (editor.active) { if (!editor.saving) editor.close(); controls(); return; } pause(); if (!$('#roads-panel').hidden) { closeRoads(); $('#roads').focus(); } selection = null; $('#details-panel').hidden = true; $('#configuration-panel').hidden = true; $('#configuration').setAttribute('aria-expanded', 'false'); if (snapshot) render(); } });
+document.addEventListener('keydown', event => { if (event.key === 'Escape') { if (editor.active) { if (editor.placing) { editor.setPlacing(false); $('#place-point').focus(); } else if (!editor.saving) editor.close(); controls(); return; } pause(); if (!$('#roads-panel').hidden) { closeRoads(); $('#roads').focus(); } selection = null; $('#details-panel').hidden = true; $('#configuration-panel').hidden = true; $('#configuration').setAttribute('aria-expanded', 'false'); if (snapshot) render(); } });
 window.addEventListener('pagehide', event => { pause(); if (!event.persisted) map?.destroy(); });
 
 async function initializeMap() {

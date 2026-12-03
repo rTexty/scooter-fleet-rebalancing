@@ -52,7 +52,9 @@ def create_server(backend_root, port=58647):
             self._send_json(payload)
 
         def _resolve_static(self, path):
-            if path in {"/", "/map-demo/"}:
+            if path == "/map-demo/sample.html":
+                path = "/examples/taxi/index.html"
+            elif path in {"/", "/map-demo", "/map-demo/"}:
                 path = "/map-demo/index.html"
             return super()._resolve_static(path)
 
@@ -67,7 +69,8 @@ def create_server(backend_root, port=58647):
             super().send_header(keyword, value)
 
     frontend = Path(__file__).resolve().parents[1]
-    httpd = server.create_server(port=port, frontend_dir=frontend, scenario_dir=frontend / "map-demo" / "scenarios")
+    httpd = server.create_server(port=port, frontend_dir=frontend, scenario_dir=frontend / "map-demo" / "scenarios",
+                                 entry_document="map-demo/index.html")
     httpd.RequestHandlerClass = MapHandler
     return httpd
 

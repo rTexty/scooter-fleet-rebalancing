@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { afterEach, test } from 'node:test';
-import { createTripsOverlay } from '../map-demo/trips.js';
+import { createTripsOverlay } from '../examples/taxi/trips.js';
 
 const originals = Object.fromEntries(['deck', 'requestAnimationFrame', 'cancelAnimationFrame'].map(key => [key, globalThis[key]]));
 afterEach(() => {
