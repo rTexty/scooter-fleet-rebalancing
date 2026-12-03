@@ -21,31 +21,12 @@ The geographic dashboard focuses on dispatch. Compare algorithms with the benchm
 | Folder | Purpose |
 |---|---|
 | `frontend/map-demo/` | Main Manhattan dispatcher, road data, map controls and location editor. |
-| `frontend/classic/` | Optional offline interface for the schematic course scenarios. |
 | `frontend/examples/taxi/` | Original third-party rendering example with its sample data and licenses. |
-| `backend/` | The routing, allocation and simulation engine used by both interfaces. |
+| `backend/` | The routing, allocation and simulation engine for the Manhattan dispatcher and benchmark runner. |
 | `benchmarks/` | Reproducible scenarios, the independent validator and measured results. |
 | `presentation/`, `docs/` | The team’s defense, evidence and technical documentation. |
 | `tests/`, `frontend/tests/`, `scripts/` | Automated checks and reproduction commands. |
 | `orchestration/` | Development decisions and task records. |
-
-## Classic offline dispatcher
-
-Python 3.10 or later and a current browser are sufficient. From this checkout run:
-
-    ./start.sh --classic
-
-Open **http://127.0.0.1:8765**. Set PORT to choose another port. The app serves its own street graph, scripts and map assets. The three cities are original schematic networks. No account, external map, database, build or API key is required. Each local server controls one shared simulation.
-
-### Reproduce the classic junction demonstration
-
-1. Open Operations and select **Canal junction**. The two capacity-ten vans start empty.
-2. Click **Step** once. Van v0 holds six scooters and is halfway along AB. Select directed road B → D, leave both directions enabled, and click **Close road**.
-3. Inspect the old and new plan, the load, and the measured replanning time. Continue to minute six. The van finishes AB, then takes BC and CD. It unloads once at campus.
-4. The open-road control takes 2 km and 4 minutes. The closure run takes 3.6 km and 6 minutes. Open the vehicle ledger to inspect the actual services and paths.
-5. The Benchmark tab runs fresh simulations alongside the live dispatch. Select scenarios, algorithms and seeds, then export the comparison. Change the period on an original city to compare target inventories and traffic.
-
-The release default pairs A* road search with hill climbing over a feasible transfer plan. Greedy construction and seeded simulated annealing use the same graph, execution engine and independent validator.
 
 ## Evidence
 
@@ -54,7 +35,7 @@ The release default pairs A* road search with hill climbing over a feasible tran
 | Grading readiness | [Current audit against the Week 14 rubric](presentation/dispatch-2026/rubric.md) |
 | Downtown release evidence | [Live dispatch trace and economy control](presentation/dispatch-2026/evidence/downtown-defense.json) · [9 economy-mode runs](benchmarks/results/manhattan-downtown.csv) · [economy route sheets](presentation/dispatch-2026/evidence/downtown-route-sheets.zip) · [rerun the Liberty Street closure and fleet-size experiment](presentation/dispatch-2026/downtown_replay.py) |
 | Original geographic benchmarks | [27 runs](presentation/dispatch-2026/evidence/manhattan-runs.csv) · [complete route sheets](presentation/dispatch-2026/evidence/manhattan-route-sheets.zip) · [rerun the Church Street incident](presentation/dispatch-2026/replay.py) |
-| Offline fallback | [recorded junction replay](presentation/backup/junction.html) · [integrated captures](presentation/backup/) |
+| Offline fallback | [Downtown geographic replay](presentation/dispatch-2026/downtown_replay.py) · [recorded Canal junction trace](presentation/backup/junction.html) |
 | Original shareable benchmark | [standalone ZIP](benchmarks/switchyard-benchmarks.zip) · [schemas and instructions](benchmarks/README.md) |
 | Local benchmark outputs | [27 matched city runs](benchmarks/results/base/summary.csv) · [10 stress cases](benchmarks/results/stress/summary.csv) |
 | External cross-check | [3,000 results](benchmarks/results/common-v2.csv) · [all executed route exports and external evaluations](benchmarks/results/common-v2-evidence.zip) |
@@ -66,6 +47,7 @@ The release default pairs A* road search with hill climbing over a feasible tran
 ## Reproduce the checks
 
     python3 -m unittest discover -s tests -v
+    BACKEND_ROOT="$PWD" python3 -m unittest discover -s frontend/tests
     node --test frontend/tests/*.test.mjs
     python3 -m benchmarks.generate --check
     python3 -m benchmarks.runner --suite base --algorithm greedy,hill,anneal --seed 11,23,47 --budget 60 --out artifacts/base
@@ -80,10 +62,7 @@ For the geographic defense, reproduce the open-road run and the Liberty Street c
 
     python3 presentation/dispatch-2026/downtown_replay.py
 
-For the classic offline fallback, run the browser check with Playwright and an installed Chromium, then regenerate the recorded junction replay.
-
-    CHROMIUM=/path/to/chromium node tests/defense-browser.cjs
-    python3 scripts/defense_replay.py
+The [Manhattan browser checks](frontend/map-demo/README.md#verification) exercise the live dispatcher, vehicle movement and scooter location editor.
 
 The PDF is named for team CoachБратаны. Slide 12 lists the five team members, their development roles and the GitHub source link. Confirm each member’s actual contribution for grading. [Submission details](docs/submission.md)
 

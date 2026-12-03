@@ -888,7 +888,6 @@ class StartupTest(unittest.TestCase):
             f"start.sh shell syntax failed:\n{completed.stderr}",
         )
         contents = script.read_text(encoding="utf-8")
-        self.assertIn("PORT", contents)
         self.assertIn("backend/server.py", contents)
 
 

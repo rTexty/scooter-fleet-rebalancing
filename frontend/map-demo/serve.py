@@ -12,8 +12,13 @@ def create_server(backend_root, port=58647):
     sys.path.insert(0, str(root))
     sys.path.insert(0, str(Path(__file__).parent))
     from backend import server
+    frontend = Path(__file__).resolve().parents[1]
+    return server.create_server(port=port, frontend_dir=frontend, scenario_dir=frontend / "map-demo" / "scenarios",
+                                entry_document="map-demo/index.html")
+
+
+def geographic_handler(server, data_dir):
     from point_layout import approach, build_layout
-    data_dir = Path(__file__).parent
     original_buildings = json.loads((data_dir / "osm-buildings.json").read_text())["buildings"]
     downtown_buildings = json.loads((data_dir / "downtown-buildings.json").read_text())["buildings"]
 
@@ -68,11 +73,7 @@ def create_server(backend_root, port=58647):
                 )
             super().send_header(keyword, value)
 
-    frontend = Path(__file__).resolve().parents[1]
-    httpd = server.create_server(port=port, frontend_dir=frontend, scenario_dir=frontend / "map-demo" / "scenarios",
-                                 entry_document="map-demo/index.html")
-    httpd.RequestHandlerClass = MapHandler
-    return httpd
+    return MapHandler
 
 
 if __name__ == "__main__":

@@ -4,15 +4,6 @@
     "ignoreFiles": [],
     "ignoreValues": [
       {
-        "rule": "overused-font",
-        "value": "inter",
-        "files": [
-          "frontend/classic/styles.css"
-        ],
-        "createdAt": "2026-12-02T16:01:12.420Z",
-        "reason": "Frontend owner chose local system sans with tabular figures for the offline dispatcher in frontend/DESIGN.md."
-      },
-      {
         "rule": "pulsing-dot",
         "value": "*",
         "files": [
@@ -20,24 +11,6 @@
         ],
         "createdAt": "2026-12-03T01:49:43.594Z",
         "reason": "Release review: the detector matches the bundled MapLibre geolocation selector. None of these three pages enables GeolocateControl. Chromium found zero matching markers or pulse animations after each map loaded."
-      },
-      {
-        "rule": "overused-font",
-        "value": "inter",
-        "files": [
-          "frontend/classic/index.html"
-        ],
-        "createdAt": "2026-12-03T03:31:59.308Z",
-        "reason": "Previously approved offline dispatcher font stack, recorded in commit 789ee56. Chromium at 1440 and 390 px confirmed the local fallbacks and no font requests."
-      },
-      {
-        "rule": "pulsing-dot",
-        "value": "*",
-        "files": [
-          "frontend/classic/index.html"
-        ],
-        "createdAt": "2026-12-03T03:31:59.335Z",
-        "reason": "Release review exception for the renamed classic page. The finding is the bundled MapLibre geolocation selector. Chromium at 1440 and 390 px found no geolocation elements or pulse animations."
       },
       {
         "rule": "pulsing-dot",

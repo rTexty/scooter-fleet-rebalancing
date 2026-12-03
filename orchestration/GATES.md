@@ -13,7 +13,7 @@ Local verification on 2 December 2026 in Innopolis time. The release ran from a 
 | G6 Defense | English PDF rendered and inspected at 14 pages, 960 × 540 pt. Timed notes, Q&A, verified numerical claims, actual desktop/mobile images and a recorded offline incident demonstration accompany it. Actual student contributions, registered team name and GitLab URL remain open. |
 | G7 Local release | The clean checkout started with ./start.sh and /health returned ok. Extracted standalone benchmark package replayed a real route without the product. Manifest hashes and ZIP CRCs passed. The external evidence archive contains 3,000 route sheets, 3,000 evaluator outputs and the two result tables. External submissions require the team. |
 
-## Selected commands
+## Commands used for the [archived release](https://github.com/rTexty/scooter-fleet-rebalancing/tree/4c343a7)
 
     ./scripts/test.sh
     node --experimental-test-coverage --test frontend/tests/*.test.mjs

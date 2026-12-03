@@ -1,5 +1,5 @@
 # Architecture
-A browser and one loopback Python process run the demo. Local assets and road data make the presentation reproducible without a map service. Each reset starts one independent simulation. The browser requests explicit clock advances; pause means no more advances. GET state reads the current state without advancing time. Event and step mutations share the server lock. A benchmark uses private simulation instances so experiment resets cannot interrupt the projection.
+A browser and one loopback Python process run the demo. The Manhattan dispatcher runs routing and playback on bundled road data. Its background tiles come from OpenFreeMap. The command-line replay runs offline. Each reset starts one independent simulation. The browser requests explicit clock advances; pause means no more advances. GET state reads the current state without advancing time. Event and step mutations share the server lock. A benchmark uses private simulation instances so experiment resets cannot interrupt the projection.
 
 | Component | Responsibility | Handoff |
 |---|---|---|

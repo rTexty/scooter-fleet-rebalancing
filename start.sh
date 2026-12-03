@@ -15,10 +15,9 @@ if ! "$PYTHON_BIN" -c 'import sys; raise SystemExit(0 if sys.version_info >= (3,
   exit 1
 fi
 
-PORT=${PORT:-8765}
-export PORT
-case "${1:-}" in
-  "") exec "$PYTHON_BIN" -u frontend/map-demo/serve.py --backend "$ROOT" --port "$PORT" ;;
-  --classic) exec "$PYTHON_BIN" -u backend/server.py ;;
-  *) echo "Usage: ./start.sh [--classic]" >&2; exit 2 ;;
-esac
+if [ "$#" -ne 0 ]; then
+  echo "Usage: ./start.sh" >&2
+  exit 2
+fi
+
+exec "$PYTHON_BIN" -u backend/server.py

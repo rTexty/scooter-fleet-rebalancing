@@ -66,13 +66,18 @@ try {
   await page.locator('#both-directions').waitFor();
   await page.locator('#close-details').click();
 
-  await page.evaluate(() => advanceForTest()); await idle();
-  const before = await state();
-  assert.equal(before.minute, 1);
+  let before = initial;
+  let occupied;
+  while (!occupied && ['ready', 'running'].includes(before.status) && before.minute < before.scenario.deadline_minutes) {
+    await page.evaluate(() => advanceForTest()); await idle();
+    const next = await state();
+    assert.ok(next.minute > before.minute, 'the simulation clock advances');
+    before = next;
+    occupied = before.vehicles.find(v => v.edge_id && v.load > 0);
+  }
+  assert.ok(occupied, 'close a real road while its truck is carrying scooters');
   assert.match(await page.locator('#distance').innerText(), new RegExp(before.metrics.traveled_km.toFixed(2).replace('.', '\\.')));
   await capture('desktop');
-  const occupied = before.vehicles.find(v => v.edge_id && v.load > 0);
-  assert.ok(occupied);
   const streetName = before.scenario.edges.find(e => e.id === occupied.edge_id).name;
   await page.locator('#roads').click();
   await page.locator('#road-search').fill('no matching road 123');
@@ -108,7 +113,7 @@ try {
   await page.locator('#close-details').click();
   await page.locator('#speed').selectOption('4');
   await page.locator('#play').click();
-  await page.waitForFunction(() => Number(document.querySelector('#map-host').dataset.minute) >= 1.5);
+  await page.waitForFunction(start => Number(document.querySelector('#map-host').dataset.minute) >= start + .5, before.minute);
   await page.locator('#play').click(); await idle();
   const paused = await state();
   await page.waitForTimeout(500);

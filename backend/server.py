@@ -35,8 +35,8 @@ from backend.catalog import (
 
 ALGORITHMS = ["greedy", "hill", "anneal"]
 DEFAULT_PORT = 8765
-DEFAULT_SCENARIO_DIR = ROOT / "benchmarks" / "scenarios"
 DEFAULT_FRONTEND_DIR = ROOT / "frontend"
+DEFAULT_SCENARIO_DIR = DEFAULT_FRONTEND_DIR / "map-demo" / "scenarios"
 
 MAX_BODY_BYTES = 64 * 1024
 MAX_STEP_MINUTES = 600.0
@@ -732,7 +732,7 @@ def create_server(
     scenario_path = Path(scenario_dir) if scenario_dir is not None else DEFAULT_SCENARIO_DIR
     assets = Path(frontend_dir) if frontend_dir is not None else DEFAULT_FRONTEND_DIR
     if entry_document is None:
-        entry_document = "classic/index.html" if (assets / "classic/index.html").is_file() else "index.html"
+        entry_document = "map-demo/index.html" if frontend_dir is None else "index.html"
     frontend_path = validate_frontend(assets, entry_document)
 
     if simulation_factory is None or benchmark_runner is None:
@@ -749,7 +749,14 @@ def create_server(
         autostart=True,
     )
     try:
-        return SwitchyardHTTPServer((host, port), SwitchyardHandler, service, frontend_path, entry_document)
+        handler = SwitchyardHandler
+        if entry_document == "map-demo/index.html":
+            map_module_dir = str(DEFAULT_FRONTEND_DIR / "map-demo")
+            if map_module_dir not in sys.path:
+                sys.path.insert(0, map_module_dir)
+            from serve import geographic_handler
+            handler = geographic_handler(sys.modules[__name__], frontend_path / "map-demo")
+        return SwitchyardHTTPServer((host, port), handler, service, frontend_path, entry_document)
     except OSError as exc:
         if exc.errno == errno.EADDRINUSE:
             raise StartupError(
@@ -771,7 +778,7 @@ def main() -> int:
         return 2
 
     actual_port = httpd.server_address[1]
-    print(f"Switchyard serving offline at http://127.0.0.1:{actual_port}/ (Ctrl+C to stop)")
+    print(f"Switchyard Manhattan at http://127.0.0.1:{actual_port}/ (Ctrl+C to stop)")
     try:
         httpd.serve_forever(poll_interval=0.2)
     except KeyboardInterrupt:

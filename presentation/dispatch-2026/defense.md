@@ -50,7 +50,7 @@ For an offline, deterministic replay of the exact slides 5–7 experiment on the
 python3 presentation/dispatch-2026/downtown_replay.py
 ```
 
-The command runs the live and economy controls, four live fleet sizes and the matched street closure. It verifies the event prefix, every vehicle’s position and load, Van 02’s next leg, the absence of new entries into the closed street and the independently replayed totals. The [saved evidence](evidence/downtown-defense.json) contains the open-road event log, before-and-after paths and fleet totals. The illustrated map on slide 6 remains available offline. The classic dispatcher launched by `./start.sh --classic` also provides an interactive offline demonstration on a separate schematic graph. The in-room defense still requires a working demonstration.
+The command runs the live and economy controls, four live fleet sizes and the matched street closure. It verifies the event prefix, every vehicle’s position and load, Van 02’s next leg, the absence of new entries into the closed street and the independently replayed totals. The [saved evidence](evidence/downtown-defense.json) contains the open-road event log, before-and-after paths and fleet totals. The illustrated map on slide 6 remains available offline. The in-room defense still requires a working demonstration.
 
 ## Five-minute Q&A
 

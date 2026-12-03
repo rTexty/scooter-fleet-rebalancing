@@ -114,6 +114,6 @@ The focused motion regression also measures rendered marker centers against MapL
 
 ## Implementation review
 
-Owner: one direct agent, under the explicit no-nested-agent rule. Scope: geographic inputs, a thin backend launcher, trace/geometry adapter, deck.gl overlay, accessible controls and existing API/format helpers. Existing backend APIs and old offline UI remain unchanged.
+Owner: one direct agent, under the explicit no-nested-agent rule. Scope: geographic inputs, a thin backend launcher, trace/geometry adapter, deck.gl overlay, accessible controls and existing API/format helpers.
 
 Decision review: transplanting local coordinates over Manhattan would misrepresent streets; the selected approach uses genuine OSM geometry and explicitly modeled demand. Reimplementing the solver or proxying writes would duplicate state/security rules; the launcher reuses the actual server. GPU animation must not interpolate directly across intersections: every animated coordinate is derived from entered/exited road geometry and committed timestamps. The strongest limitation is the bounded modeled graph, which is declared in the UI and above.
